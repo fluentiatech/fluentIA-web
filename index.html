@@ -361,10 +361,20 @@ h2{
   font-weight:600;letter-spacing:-.035em;word-spacing:.14em;line-height:1;
   text-transform:uppercase;margin:0;
 }
-@media(min-width:1024px){#inicio h1{font-size:min(calc(3vh + 4.2vw),9rem);}}
-@media(min-width:1441px){#inicio h1{font-size:min(calc(5.2vh + 4vw),9rem);}}
+/* Cada línea tiene que caber entera: el tamaño se limita al ancho disponible según
+   lo que mide la línea más larga en el idioma actual (--h1-k lo calcula
+   ajustarTitular, con margen porque las palabras engordan al pasar el ratón).
+   Sin esto «EMPRESA.» saltaba a una tercera línea arrastrando la sangría. */
+@media(min-width:600px){
+  #inicio h1{font-size:min(clamp(2.4rem,4vh + 4vw,9rem),calc((100vw - 2*var(--gutter))*var(--h1-k,.06)));}
+  #inicio .h1-line{white-space:nowrap;}
+}
+@media(min-width:1024px){#inicio h1{font-size:min(calc(3vh + 4.2vw),9rem,calc((100vw - 2*var(--gutter))*var(--h1-k,.06)));}}
+@media(min-width:1441px){#inicio h1{font-size:min(calc(5.2vh + 4vw),9rem,calc((100vw - 2*var(--gutter))*var(--h1-k,.06)));}}
 .h1-line{display:block;}
 .h1-line + .h1-line{padding-left:4%;}
+/* En el móvil no cabe en dos líneas: se parte, sin sangría y en trozos equilibrados */
+@media(max-width:599px){#inicio .h1-line + .h1-line{padding-left:0;}#inicio .h1-line{text-wrap:balance;}}
 .h1-line .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em;margin:0 -.02em;}
 .h1-line .w>span{display:inline-block;transform:translateY(112%);will-change:transform;font-variation-settings:'wght' 600;transition:font-variation-settings var(--dur) var(--ease);}
 .h1-line .w.on>span{transform:none;}
@@ -2054,7 +2064,24 @@ function trocearTitular(){
     l.innerHTML=palabras.map(function(p){return '<span class="w"><span>'+p+'</span></span>';}).join(' ');
     if(heroMostrado)l.querySelectorAll('.w').forEach(function(w){w.classList.add('on');});
   });
+  ajustarTitular();
 }
+/* cuánto puede crecer la letra para que cada línea quepa entera (va en --h1-k):
+   la línea más larga, medida en em, más la sangría de la segunda */
+function ajustarTitular(){
+  var h=document.querySelector('#inicio h1');if(!h)return;
+  var fs=parseFloat(getComputedStyle(h).fontSize),k=.06;
+  h.querySelectorAll('.h1-line').forEach(function(l,i){
+    var ws=l.querySelectorAll('.w');if(!ws.length)return;
+    var antes=l.style.whiteSpace;l.style.whiteSpace='nowrap';     /* medida en una sola línea, también en el móvil */
+    var em=(ws[ws.length-1].getBoundingClientRect().right-ws[0].getBoundingClientRect().left)/fs;
+    l.style.whiteSpace=antes;
+    if(em>0)k=Math.min(k,(i?.91:.95)/em/1.06);
+  });
+  h.style.setProperty('--h1-k',k.toFixed(4));
+}
+/* la medida vale con la letra de verdad: se repite cuando terminan de cargar las fuentes */
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustarTitular);
 function animarTitular(){
   heroMostrado=true;
   trocearTitular();
@@ -2305,6 +2332,13 @@ window.addEventListener('scroll',function(){
    Sin pantalla de carga ni escena 3D: la portada entra directa.
 ================================================ */
 window.addEventListener('DOMContentLoaded',function(){
+  /* si GSAP no llega (red cortada, bloqueador...) la portada se ve igual, sin animar:
+     antes se rompía el script y el hero se quedaba en blanco */
+  if(!window.gsap||!window.ScrollTrigger){
+    document.querySelectorAll('.sc').forEach(function(el){el.style.opacity='1';el.style.transform='none';});
+    animarTitular();
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger);
 
   /* ---- CONTENT SCROLL ANIMATIONS ---- */
