@@ -29,6 +29,11 @@
       "source": "/servicios/software",
       "destination": "/capacidades/software-e-integraciones",
       "permanent": true
+    },
+    {
+      "source": "/capacidades/tecnologias-emergentes",
+      "destination": "/soluciones",
+      "permanent": true
     }
   ]
 }
