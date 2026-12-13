@@ -1,0 +1,92 @@
+/* ===================================================================
+   MARCA fluentIA · capa para las páginas interiores (diciembre 2026)
+   Se carga la última, después de /public/marca.css, en el blog, sus
+   artículos, capacidades, sectores, servicios, soluciones, nosotros,
+   contacto y soberanía.
+
+   Esas páginas siguen usando su CSS de contenido (base.css, piel.css,
+   interior.css, capacidad.css, blog.css...). En vez de reescribirlo,
+   aquí se reasignan las variables de la piel anterior a la marca nueva
+   y se ganan en especificidad las reglas viejas de la barra y del pie.
+   Guía: _marca/MARCA.md
+=================================================================== */
+
+/* ---------- Variables de la piel anterior -> marca nueva ---------- */
+:root{
+  --bg:#0c0b0d;
+  --text:#f5f2ef;
+  --muted:#b4ada5;
+  --border:rgba(245,242,239,.14);
+  --pink:#d4145a;
+  --pink-dim:rgba(212,20,90,.16);
+  --font-head:'Bricolage Grotesque',system-ui,sans-serif;
+  --font-serif:'Fraunces',Georgia,'Times New Roman',serif;
+}
+html,body{background:var(--ink)!important}
+/* marca.css fija 16 px; aquí vuelve el tamaño fluido que usan estas páginas */
+body{color:var(--bone);font-size:var(--fs-body,16px)}
+
+/* ---------- Titulares: Bricolage en caja baja ---------- */
+body :is(h1,h2,h3,h4){font-family:var(--display)!important;text-transform:none}
+body :is(h1,h2){font-weight:700;letter-spacing:-.03em}
+body :is(h1,h2) em,.h1-pink{font-family:var(--serif)!important;font-style:italic;font-weight:400;color:var(--fucsia)}
+
+/* ---------- Remates en serif: Fraunces en cursiva ---------- */
+.ideas-hero p,.idea-feature p,.post-sub,.post-punch,.post-body blockquote p,.post-banner p,.serif-lead{
+  font-family:var(--serif)!important;font-style:italic;font-weight:400}
+
+/* ---------- Rosa en letra pequeña ----------
+   El rosa de firma sobre tinta da 3,8:1; en texto pequeño va el tono vivo (5,9:1). */
+.cap-kicker,.cap-steps small,.founder-role,.pcard .rd,.wproc .st .n,.section-label,.hf-consent a{color:var(--fucsia-hi)!important}
+
+/* ---------- Barra nueva: gana a nav#navbar de base.css y piel.css ----------
+   Aquí la barra sigue siendo fija (lo marca base.css): las cabeceras de
+   estas páginas ya dejan su hueco con base-nav.css. */
+body nav#navbar{background:var(--ink);border-bottom:1px solid var(--line);height:var(--nav-h);
+  padding:0 var(--gutter);gap:clamp(16px,3vw,44px);backdrop-filter:none;-webkit-backdrop-filter:none}
+body #navbar .nav-links{gap:6px}
+body #navbar .nav-links > li > a{font:500 15px/1 var(--body);letter-spacing:0;color:var(--bone-dim);padding:8px 12px}
+body #navbar .nav-links > li > a:hover,
+body #navbar .nav-links > li > a[aria-current="page"]{color:var(--bone)}
+body #navbar .nav-cta{padding:10px 18px}
+
+/* ---------- Menú móvil: base.css agranda todo enlace del menú (#mobile-menu a),
+   también el botón "Hablemos", que tiene que seguir siendo un botón ---------- */
+#mobile-menu a.btn{font:600 15px/1 var(--body)!important;letter-spacing:0;padding:14px 24px;margin-top:24px}
+/* base.css pinta de rosa todo enlace del menú al pasar: sobre el botón rosa quedaba 1,6:1 */
+#mobile-menu a.btn:hover{color:#fff!important}
+
+/* ---------- Auditoría impeccable (14 dic 2026) ----------
+   Rosa de firma en letra pequeña -> tono vivo (5,9:1 sobre tinta). */
+.us-kicker,.role,.sol-eslogan,.s-kicker,.fit-item .a,.svc-badge,.svc-link,.svc-link *,.ct-kicker,.ct-consent a{color:var(--fucsia-hi)!important}
+/* sobre la tarjeta granate del artículo, la etiqueta va en blanco */
+.post-stat .eyebrow{color:#fff!important}
+/* placeholders del formulario de contacto: 4,5:1 o más */
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:rgba(245,242,239,.6)!important}
+/* halos (sombras sin desplazamiento) de la piel anterior: fuera, salvo el anillo de foco */
+#scroll-container *:not(:focus-visible),#scroll-container *::before,#scroll-container *::after{box-shadow:none!important}
+
+/* ---------- Pie nuevo: anula el pie a pantalla completa de piel.css ---------- */
+body footer#pie{display:block;min-height:0;max-width:none;margin:0;padding:clamp(56px,7vw,96px) 0 32px;
+  border-top:0;background:#08070a}
+
+/* ---------- Sin degradados decorativos (regla anti IA) ----------
+   Auditados uno a uno: ninguno es un velo sobre foto, todos son adorno.
+   La línea del blog iba de rosa a morado a naranja, el tell más típico. */
+.grad-line{background:var(--fucsia)!important}
+.founder-card,.rsc-band,.svc-eng,.fs-card{background-image:none!important;background-color:var(--ink-2)!important}
+.ph,.sov-board{background-image:none!important;background-color:var(--ink-3)!important}
+
+/* ---------- Un solo radio: recto ----------
+   piel.css solo enderezaba ciertas clases; estas se le escapaban
+   (estadísticas, tarjetas, iconos, etiquetas, círculos numerados). */
+#scroll-container *,#scroll-container *::before,#scroll-container *::after{border-radius:0!important}
+
+/* ---------- Ningún texto por debajo de 12 px ---------- */
+.eyebrow,.section-label,.flag,.svc-badge,.proc-cta-note{font-size:12px!important}
+.eyebrow,.section-label{color:var(--fucsia-hi)!important}
+
+/* ---------- Sin cristal ni halos (regla anti IA) ---------- */
+#mobile-menu,.privacy-modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.wa-float{border-radius:0;box-shadow:none}
+.wa-float:hover{box-shadow:none}

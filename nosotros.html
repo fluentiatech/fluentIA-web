@@ -22,7 +22,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="theme-color" content="#060c1a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Nosotros | fluentIA, ingeniería de software hecha en Albacete</title>
-<meta name="description" content="Quiénes somos en fluentIA: ingeniería de software y soluciones digitales hecha en Albacete, con la IA sobre tus datos como una de nuestras especialidades. Nuestra historia, Diego Morales Parra y nuestro compromiso con el territorio.">
+<meta name="description" content="Quiénes somos en fluentIA: el equipo técnico de quien no lo tiene. Un estudio de software de Albacete que construye ecosistemas digitales para negocios: webs, tiendas, apps, software de gestión y automatizaciones conectados.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.fluentiatech.es/nosotros">
 <meta property="og:title" content="Nosotros | fluentIA, ingeniería de software hecha en Albacete">
-<meta property="og:description" content="Ingeniería de software y soluciones digitales, con la IA como especialidad. Nuestra historia y nuestro compromiso con el territorio.">
+<meta property="og:description" content="El equipo técnico de quien no lo tiene. Ecosistemas digitales para negocios, hechos en Albacete.">
 <meta property="og:image" content="https://www.fluentiatech.es/og-image.png">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="fluentIA">
@@ -109,7 +109,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* valores */
 .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px;}
 .val{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;}
-.val h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 8px;}
+.val h3,.val h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 8px;}
 .val p{font-size:14.5px;color:rgba(255,255,255,.6);margin:0;line-height:1.55;}
 /* RSC */
 .rsc-band{position:relative;border:1px solid rgba(255,255,255,.11);border-radius:24px;
@@ -129,7 +129,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .rsc-item .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
   background:rgba(212,20,90,.12);border:1px solid rgba(212,20,90,.3);}
 .rsc-item .ic svg{width:22px;height:22px;stroke:var(--pink);fill:none;stroke-width:1.7;}
-.rsc-item h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 6px;}
+.rsc-item h3,.rsc-item h4{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 6px;}
 .rsc-item p{font-size:14.5px;color:rgba(255,255,255,.62);margin:0;line-height:1.55;max-width:42ch;}
 /* CTA final */
 .us-cta{text-align:center;padding:70px 24px 90px;display:flex;flex-direction:column;align-items:center;}
@@ -151,92 +151,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/public/base-nav.css">
   <link rel="alternate" type="application/rss+xml" title="Blog de fluentIA" href="https://www.fluentiatech.es/feed.xml">
 <link rel="stylesheet" href="public/fse/fse.css">
-<link rel="stylesheet" href="/public/expedienta-nav.css">
 <link rel="stylesheet" href="/public/piel.css">
 <script src="/public/piel.js" defer></script>
+<link rel="preload" href="/public/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/public/marca.css?v=20261214c">
+<link rel="stylesheet" href="/public/marca-interior.css?v=20261214c">
 </head>
 <body>
 <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
-  <button id="mobile-close" aria-label="Cerrar menú">✕</button>
-  <img class="mob-logo" src="public/logo2.png" alt="fluentIA" width="160" height="48" loading="lazy">
-  <a href="/servicios" data-i18n="nav.que">Qué hacemos</a>
-  <a class="mob-sub" href="/capacidades/ia-y-datos">IA y datos</a>
-  <a class="mob-sub" href="/capacidades/automatizacion-y-atencion">Automatización y atención</a>
-  <a class="mob-sub" href="/capacidades/webs-y-experiencia-digital">Webs y experiencia digital</a>
-  <a class="mob-sub" href="/capacidades/software-e-integraciones">Software e integraciones</a>
-  <a class="mob-sub" href="/capacidades/formacion-en-ia">Formación en IA</a>
-  <a class="mob-sub" href="/soluciones">Catálogo de soluciones</a>
-  <a href="/blog" data-i18n="nav.ideas">Nuestras ideas</a>
-  <a href="/nosotros" data-i18n="nav.quienes">Quiénes somos</a>
-  <a class="mob-sub" href="/soberania">Soberanía del dato</a>
-  <a class="mob-sub" href="/contacto">Contacto</a>
-  <a href="/expedienta" class="mob-exp"><span class="nav-exp-dot" aria-hidden="true"></span>Expedienta</a>
-  <a href="/contacto" class="mob-cta" data-i18n="nav.cta">Hablemos</a>
+  <button type="button" class="mm-close" id="mobile-close" aria-label="Cerrar menú">&times;</button>
+  <img class="mm-logo" src="/public/logo-icon.png" alt="fluentIA" width="99" height="30">
+  <a class="mm-l" href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a>
+  <a class="mm-l" href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a>
+  <a class="mm-l" href="/nosotros" data-i18n="ft.l.nos" aria-current="page">Nosotros</a>
+  <a class="mm-l" href="/blog" data-i18n="nav.blog">Blog</a>
+  <a class="mm-l" href="/contacto" data-i18n="nav.contacto">Contacto</a>
+  <a class="btn" href="/contacto" data-i18n="nav.cta">Hablemos</a>
 </div>
-<!-- ===== NAV ===== -->
-<nav id="navbar" role="navigation" aria-label="Navegación principal">
-  <a href="/" class="nav-logo" aria-label="fluentIA — inicio">
-    <img src="public/logo-icon.png" alt="fluentIA" width="32" height="32" fetchpriority="high">
+
+<nav id="navbar" aria-label="Navegación principal">
+  <a href="/" class="nav-logo" aria-label="fluentIA, inicio">
+    <img src="/public/logo-icon.png" alt="fluentIA" width="92" height="28">
   </a>
-  <ul class="nav-links" role="list">
-    <li class="has-drop">
-      <a href="/servicios" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.que">Qué hacemos</span><svg class="caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="dropdown mega" role="menu">
-        <div class="mega-col">
-          <span class="mega-h">Capacidades</span>
-          <a href="/capacidades/ia-y-datos" role="menuitem"><span class="dd-t">IA y datos</span><span class="dd-d">Tu IA sobre tu SQL, tu SharePoint y tus documentos</span></a>
-          <a href="/capacidades/automatizacion-y-atencion" role="menuitem"><span class="dd-t">Automatización y atención</span><span class="dd-d">Chatbots de WhatsApp y web, citas, pedidos y procesos</span></a>
-          <a href="/capacidades/webs-y-experiencia-digital" role="menuitem"><span class="dd-t">Webs y experiencia digital</span><span class="dd-d">Webs premium, portales, tiendas y webs de clubes</span></a>
-          <a href="/capacidades/software-e-integraciones" role="menuitem"><span class="dd-t">Software e integraciones</span><span class="dd-d">Aplicaciones internas, integraciones y automatización</span></a>
-          <a href="/capacidades/formacion-en-ia" role="menuitem"><span class="dd-t">Formación en IA</span><span class="dd-d">Talleres prácticos para equipos de pymes</span></a>
-          <a href="/soluciones" role="menuitem" class="dd-all">Catálogo de soluciones &rarr;</a>
-          <a href="/servicios" role="menuitem" class="dd-all">Ver todo lo que hacemos &rarr;</a>
-        </div>
-        <div class="mega-col">
-          <span class="mega-h">Sectores</span>
-          <a href="/sectores/asesorias-y-gestorias" role="menuitem"><span class="dd-t">Asesorías y gestorías</span><span class="dd-d">Expedienta y copilotos para el despacho</span></a>
-          <a href="/sectores/clubes-y-deportistas" role="menuitem"><span class="dd-t">Clubes y deportistas</span><span class="dd-d">Webs oficiales y portal del aficionado</span></a>
-          <a href="/sectores/negocios-con-cita" role="menuitem"><span class="dd-t">Peluquerías, clínicas y hostelería</span><span class="dd-d">Citas y atención por WhatsApp y voz</span></a>
-          <a href="/sectores/comercio-y-artesanos" role="menuitem"><span class="dd-t">Comercio y artesanos</span><span class="dd-d">Tiendas, configuradores y vídeo de producto</span></a>
-          <a href="/sectores/industria" role="menuitem"><span class="dd-t">Industria</span><span class="dd-d">Datos de planta, mantenimiento y ERP</span></a>
-        </div>
-        <a href="/expedienta" role="menuitem" class="mega-feat">
-          <span class="mf-k">Producto</span>
-          <strong>Expedienta</strong>
-          <span class="mf-p">La IA para asesorías que responde con los expedientes del despacho y cita la fuente de cada dato.</span>
-          <span class="link-sq">Conocer Expedienta <span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span>
-        </a>
-      </div>
-    </li>
-    <li><a href="/blog" data-i18n="nav.ideas">Nuestras ideas</a></li>
-    <li class="has-drop has-mini">
-      <a href="/nosotros" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.quienes">Quiénes somos</span><svg class="caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="dropdown mini" role="menu">
-        <a href="/nosotros" role="menuitem"><span class="dd-t">Nosotros</span><span class="dd-d">Quién hay detrás de fluentIA</span></a>
-        <a href="/soberania" role="menuitem"><span class="dd-t">Soberanía del dato</span><span class="dd-d">Por qué tus datos se quedan en casa</span></a>
-        <a href="/servicios#proceso" role="menuitem"><span class="dd-t">Cómo trabajamos</span><span class="dd-d">De la idea a producción en cuatro pasos</span></a>
-        <a href="/contacto" role="menuitem"><span class="dd-t">Contacto</span><span class="dd-d">Escríbenos o llámanos</span></a>
-      </div>
-    </li>
-    <li><a href="/expedienta">Expedienta</a></li>
+  <ul class="nav-links">
+    <li><a href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a></li>
+    <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
+    <li><a href="/nosotros" data-i18n="ft.l.nos" aria-current="page">Nosotros</a></li>
+    <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
+    <li><a href="/contacto" data-i18n="nav.contacto">Contacto</a></li>
   </ul>
   <div class="nav-right">
     <div class="lang-menu" id="lang-menu">
-      <button type="button" class="lang-main" aria-haspopup="true" aria-expanded="false" aria-label="Idioma"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-cur">ES</span><svg class="caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="lang-main" aria-haspopup="true" aria-expanded="false" aria-label="Idioma"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-cur">ES</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="lang-list" role="menu">
         <button type="button" role="menuitem" class="lang-btn active" onclick="setLang('es')" data-lang="es">Español</button>
         <button type="button" role="menuitem" class="lang-btn" onclick="setLang('en')" data-lang="en">English</button>
         <button type="button" role="menuitem" class="lang-btn" onclick="setLang('fr')" data-lang="fr">Français</button>
       </div>
     </div>
-    <a href="/contacto" class="link-sq nav-talk"><span data-i18n="nav.cta">Hablemos</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></a>
+    <a href="/contacto" class="nav-cta" data-i18n="nav.cta">Hablemos</a>
+    <button type="button" class="nav-burger nav-hamburger" id="nav-burger" onclick="openMenu()" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
-  <button class="nav-hamburger" onclick="openMenu()" aria-label="Abrir menú" aria-expanded="false">
-    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </button>
 </nav>
 
 <!-- Fondo 3D ambiental (mismo cerebro Three.js del home, más tenue) -->
@@ -245,8 +202,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <header class="page-hero">
   <span class="eyebrow">Nosotros</span>
-  <h1>Ingeniería de software y soluciones digitales, hecha en <em>Albacete</em>.</h1>
-  <p class="lead">Somos ingenieros. Construimos webs, software a medida, integraciones y automatización de procesos para las empresas del territorio. Y una de nuestras especialidades es la inteligencia artificial sobre tus propios datos. Todo hecho a mano, cercano, con alguien que coge el teléfono.</p>
+  <h1>El equipo técnico de quien <em>no lo tiene</em>.</h1>
+  <p class="lead">Somos un estudio de software de Albacete. Convertimos ideas y problemas de negocio en ecosistemas digitales que funcionan: webs, tiendas online, apps, programas de gestión y automatizaciones, conectados entre sí y construidos sobre lo que ya tienes. Hecho a mano, con alguien que coge el teléfono.</p>
 </header>
 
 <div class="us-wrap">
@@ -256,7 +213,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="us-kicker">La historia</div>
     <h2>Por qué existe fluentIA</h2>
     <p>Durante años, la ingeniería de procesos y la automatización de verdad solo estaban al alcance de la banca y las grandes corporaciones. Lo vivimos desde dentro. Y vimos claro el problema: <b>esa potencia no llegaba a las empresas del territorio</b>, las que sostienen el tejido económico de Castilla-La Mancha.</p>
-    <p>fluentIA nace para cambiarlo. No somos una agencia que revende software de terceros. <b>Diseñamos y construimos la solución que cada empresa necesita</b>: su web, su software interno, la integración de sus herramientas y, cuando aporta, su propia inteligencia artificial sobre sus datos. Ingeniería artesana, cercana y honesta. La que le cuenta a un cliente lo que de verdad le conviene, no lo que más factura.</p>
+    <p>fluentIA nace para cambiarlo. No somos una agencia que revende software de terceros. <b>Diseñamos y construimos lo que cada negocio necesita</b>: su web o su tienda, su programa de gestión, la conexión entre sus herramientas y la IA solo donde aporta. Piezas que hablan entre sí y forman un ecosistema digital, en vez de una colección de programas sueltos. Ingeniería artesana, cercana y honesta, la que le cuenta a un cliente lo que de verdad le conviene y no lo que más factura.</p>
+    <p>Por eso casi todos nuestros clientes llegan porque alguien les habló de nosotros.</p>
     <div class="us-stats">
       <div class="us-stat"><div class="n">4</div><div class="l">Líneas de trabajo</div></div>
       <div class="us-stat"><div class="n">100%</div><div class="l">A medida</div></div>
@@ -291,9 +249,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="us-kicker">Cómo trabajamos</div>
     <h2>Tres cosas en las que no cedemos</h2>
     <div class="vals">
-      <div class="val"><h4>El proceso, primero</h4><p>BPMN 2.0, Six Sigma y certificación senior de Appian. No montamos una herramienta suelta: entendemos el proceso que hay detrás y luego elegimos la tecnología.</p></div>
-      <div class="val"><h4>Tus datos mandan</h4><p>Cuando la solución lleva IA, va en tus servidores o en los nuestros, aislados y en solo lectura. La soberanía no es un eslogan: se audita.</p></div>
-      <div class="val"><h4>Cercanía artesana</h4><p>Software hecho a mano en Albacete, con alguien identificable que coge el teléfono. La cercanía es parte del producto.</p></div>
+      <div class="val"><h3>El proceso, primero</h3><p>BPMN 2.0, Six Sigma y certificación senior de Appian. No montamos una herramienta suelta: entendemos el proceso que hay detrás y luego elegimos la tecnología.</p></div>
+      <div class="val"><h3>Todo conectado</h3><p>Una web, un programa y una automatización que no se hablan son tres problemas. Diseñamos cada pieza pensando en cómo encaja con las demás.</p></div>
+      <div class="val"><h3>Cercanía artesana</h3><p>Software hecho a mano en Albacete, con alguien identificable que coge el teléfono. La cercanía es parte del producto.</p></div>
     </div>
   </section>
 
@@ -306,19 +264,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="rsc-grid">
         <div class="rsc-item">
           <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/></svg></div>
-          <div><h4>Soberanía digital</h4><p>Que los datos de las empresas españolas no dependan de leyes extranjeras como el CLOUD Act. Es una misión social, no solo técnica.</p></div>
+          <div><h3>Tecnología al alcance de todos</h3><p>Que una pyme de aquí tenga software tan bien hecho como el de una gran empresa, sin pagar la estructura de una consultora.</p></div>
         </div>
         <div class="rsc-item">
           <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
-          <div><h4>Talento y tejido local</h4><p>IA hecha en Albacete, empleo cualificado en Castilla-La Mancha y freno a la fuga de talento hacia las grandes capitales.</p></div>
+          <div><h3>Talento y tejido local</h3><p>Software hecho en Albacete, empleo cualificado en Castilla-La Mancha y freno a la fuga de talento hacia las grandes capitales.</p></div>
         </div>
         <div class="rsc-item">
           <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <div><h4>IA ética y honesta</h4><p>Sin alucinaciones y sin vender humo: recomendamos lo que conviene al cliente, aunque a veces "a medida no sea la respuesta".</p></div>
+          <div><h3>Honestidad técnica</h3><p>Sin vender humo: recomendamos lo que conviene al cliente, aunque a veces la respuesta sea que no hace falta construir nada nuevo.</p></div>
         </div>
         <div class="rsc-item">
           <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg></div>
-          <div><h4>Deporte y cultura local</h4><p>El deporte y la cultura local son ejes clave para nosotros: motor de una vida sana, de comunidad y de arraigo al territorio. Apoyamos a quien los mueve en la zona y ponemos nuestra tecnología a su servicio.</p></div>
+          <div><h3>Deporte y cultura local</h3><p>El deporte y la cultura local son ejes clave para nosotros: motor de una vida sana, de comunidad y de arraigo al territorio. Apoyamos a quien los mueve en la zona y ponemos nuestra tecnología a su servicio.</p></div>
         </div>
       </div>
     </div>
@@ -333,54 +291,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <a class="btn" href="/contacto">Cuéntanos tu caso →</a>
 </section>
 
-<footer role="contentinfo">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <img class="footer-brand-logo" src="public/logo2.png" alt="fluentIA" width="140" height="42" loading="lazy">
-      <p>Tu primera empresa de inteligencia artificial hecha en Albacete.</p>
+<footer id="pie">
+  <div class="wrap">
+    <div class="pie-top">
+      <div class="pie-brand">
+        <img src="/public/logo-icon.png" alt="fluentIA" width="112" height="34" loading="lazy">
+        <p data-i18n="ft.tag">El equipo técnico de quien no lo tiene. Hecho en Albacete.</p>
+      </div>
+      <div class="pie-col">
+        <h2 data-i18n="ft.h.lqh">Lo que hacemos</h2>
+        <ul>
+          <li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="lqh.1.t">Webs y tiendas online</a></li>
+          <li><a href="/capacidades/software-e-integraciones" data-i18n="lqh.2.t">Apps y software a medida</a></li>
+          <li><a href="/capacidades/automatizacion-y-atencion" data-i18n="ft.l.auto">Automatizaciones y chatbots</a></li>
+          <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
+        </ul>
+      </div>
+      <div class="pie-col">
+        <h2 data-i18n="ft.h.rec">Recursos</h2>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/blog/web-a-medida-vs-plantilla">Web a medida o plantilla</a></li>
+          <li><a href="/blog/software-a-medida-5-motivos">Software a medida: 5 motivos</a></li>
+          <li><a href="/blog/chatbot-whatsapp-cuando-tiene-sentido">Chatbot de WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="pie-col">
+        <h2 data-i18n="ft.h.emp">Empresa</h2>
+        <ul>
+          <li><a href="/nosotros" data-i18n="ft.l.nos">Nosotros</a></li>
+          <li><a href="/expedienta">Expedienta</a></li>
+          <li><a href="mailto:diego.morales@fluentiatech.es">diego.morales@fluentiatech.es</a></li>
+          <li><a href="https://wa.me/34697947595" rel="noopener noreferrer">+34 697 947 595</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-col">
-      <h5>Servicios</h5>
-      <ul role="list">
-        <li><a href="/soluciones">Soluciones</a></li>
-        <li><a href="#svc-soberana">IA soberana sobre tus datos</a></li>
-        <li><a href="#svc-chatbot">Chatbot de soporte</a></li>
-        <li><a href="#svc-webs">Webs premium</a></li>
-        <li><a href="#servicios">Ingeniería a medida</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Recursos</h5>
-      <ul role="list">
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/blog/que-es-el-cloud-act">Qué es el CLOUD Act</a></li>
-        <li><a href="/blog/caso-cd-teruel">La web del CD Teruel</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Empresa</h5>
-      <ul role="list">
-        <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#proceso">Cómo trabajamos</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Contacto</h5>
-      <ul role="list">
-        <li><a href="/contacto">Escríbenos</a></li>
-        <li><a href="mailto:diego.morales@fluentiatech.es">diego.morales@fluentiatech.es</a></li>
-        <li><a href="https://wa.me/34697947595" rel="noopener noreferrer">+34 697 947 595</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p data-i18n="ft.copy">© 2026 fluentIA®. Todos los derechos reservados.</p>
-    <div class="footer-legal">
-      <a href="#" data-i18n="ft.legal0" onclick="openPrivacy(event,'legal-modal')">Aviso legal</a>
-      <a href="#" data-i18n="ft.legal1" onclick="openPrivacy(event,'privacy-modal-general')">Política de privacidad</a>
-      <a href="#" data-i18n="ft.legal2" onclick="openPrivacy(event,'terms-modal')">Términos de uso</a>
-      <a href="#" data-i18n="ft.legal3" onclick="openPrivacy(event,'cookies-modal')">Cookies</a>
+    <div class="pie-bottom">
+      <p data-i18n="ft.copy">© 2026 fluentIA®. Todos los derechos reservados.</p>
+      <div class="pie-legal">
+        <a href="#" data-i18n="ft.legal0" onclick="openPrivacy(event,'legal-modal')">Aviso legal</a>
+        <a href="#" data-i18n="ft.legal1" onclick="openPrivacy(event,'privacy-modal-general')">Política de privacidad</a>
+        <a href="#" data-i18n="ft.legal2" onclick="openPrivacy(event,'terms-modal')">Términos de uso</a>
+        <a href="#" data-i18n="ft.legal3" onclick="openPrivacy(event,'cookies-modal')">Cookies</a>
+      </div>
     </div>
   </div>
 </footer>

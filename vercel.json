@@ -12,7 +12,7 @@
     },
     {
       "source": "/servicios/ia-soberana",
-      "destination": "/capacidades/ia-y-datos",
+      "destination": "/expedienta",
       "permanent": true
     },
     {
@@ -33,6 +33,26 @@
     {
       "source": "/capacidades/tecnologias-emergentes",
       "destination": "/soluciones",
+      "permanent": true
+    },
+    {
+      "source": "/soberania",
+      "destination": "/expedienta",
+      "permanent": true
+    },
+    {
+      "source": "/capacidades/ia-y-datos",
+      "destination": "/expedienta",
+      "permanent": true
+    },
+    {
+      "source": "/sectores/clubes-y-deportistas",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/caso-cd-teruel",
+      "destination": "/blog",
       "permanent": true
     }
   ]
