@@ -9,6 +9,8 @@ _docs/
 _marketing/
 _proyectos/
 _assets-trabajo/
+_marca/
+.impeccable/
 
 # Proyectos de software propios (no forman parte de la web)
 fluentia-os/
