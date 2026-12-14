@@ -283,3 +283,9 @@ body.nav-up #navbar{transform:translateY(-100%)}
 }
 /* la página en la que estás, marcada dentro del desplegable */
 .nav-dd-in a[aria-current="page"] b,.nav-dd-in a.dd-all[aria-current="page"]{color:var(--fucsia-hi)}
+/* Expedienta en el menú: nuestro producto, marcado con el cuadrado rosa de la marca */
+.nav-links a.nav-exp{display:inline-flex;align-items:center;gap:8px;color:var(--bone)}
+.nav-links a.nav-exp::before{content:"";width:7px;height:7px;background:var(--fucsia);flex:none}
+.nav-links a.nav-exp:hover{color:var(--fucsia-hi)}
+#mobile-menu a.mm-exp{display:inline-flex;align-items:center;gap:14px}
+#mobile-menu a.mm-exp::after{content:"";width:12px;height:12px;background:var(--fucsia);flex:none}

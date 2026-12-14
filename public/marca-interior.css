@@ -97,3 +97,6 @@ body footer#pie{display:block;min-height:0;max-width:none;margin:0;padding:clamp
 /* desplegable de Lo que hacemos: sin el espaciado de letras de los enlaces viejos */
 body nav#navbar .nav-dd-in a,body nav#navbar .nav-dd-in a *,body nav#navbar .nav-dd-btn{letter-spacing:normal!important;text-transform:none!important}
 body nav#navbar .nav-dd-in a,body nav#navbar .nav-dd-in a *{white-space:normal!important}
+body nav#navbar .nav-links a.nav-exp{letter-spacing:normal!important;text-transform:none!important;display:inline-flex!important;align-items:center}
+body nav#navbar .nav-links a.nav-exp{color:var(--bone)!important}
+body nav#navbar .nav-links a.nav-exp:hover{color:var(--fucsia-hi)!important}
