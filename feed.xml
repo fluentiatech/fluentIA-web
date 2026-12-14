@@ -5,8 +5,17 @@
   <link>https://www.fluentiatech.es/blog</link>
   <description>Ideas claras sobre IA, software y datos, sin humo y sin tecnicismos.</description>
   <language>es-ES</language>
-  <lastBuildDate>Mon, 26 Oct 2026 09:00:00 +0100</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:00:00 +0100</lastBuildDate>
   <atom:link href="https://www.fluentiatech.es/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>La IA ya ayuda a construir la siguiente IA: qué ha dicho Anthropic y qué significa</title>
+    <link>https://www.fluentiatech.es/blog/la-ia-ya-ayuda-a-construir-la-siguiente-ia</link>
+    <guid isPermaLink="true">https://www.fluentiatech.es/blog/la-ia-ya-ayuda-a-construir-la-siguiente-ia</guid>
+    <description>Anthropic sube de «bajo» a «incierto» el riesgo de que la IA automatice la investigación en IA y retrasa su próximo modelo. Qué ha dicho exactamente y qué cambia para una empresa.</description>
+    <category>IA</category>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0100</pubDate>
+    <enclosure url="https://www.fluentiatech.es/public/blog/la-ia-ya-ayuda-a-construir-la-siguiente-ia.jpg" type="image/jpeg" length="49023"/>
+  </item>
   <item>
     <title>IA soberana para pymes: qué es, qué no es y cómo empezar sin regalar tus datos</title>
     <link>https://www.fluentiatech.es/blog/ia-soberana-pymes</link>
