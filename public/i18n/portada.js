@@ -3,7 +3,7 @@
    Copy sin guiones largos, de tú y sin jerga (ver _marca/MARCA.md). */
 window.TRANSLATIONS={
   es:{
-    'nav.lqh':'Lo que hacemos','nav.cmt':'Cómo trabajamos','nav.blog':'Blog','nav.contacto':'Contacto','nav.cta':'Hablemos',
+    'dd.1.t':"Webs y tiendas online",'dd.1.d':"Webs y tiendas hechas a mano, conectadas a tu gestión.",'dd.2.t':"Software e integraciones",'dd.2.d':"Apps y programas de gestión hechos a tu forma de trabajar.",'dd.3.t':"Automatización y atención",'dd.3.d':"Procesos que se hacen solos y chatbots de WhatsApp y web.",'dd.4.t':"Formación en IA",'dd.4.d':"Que tu equipo use la IA con criterio y sin riesgos.",'dd.all':"Ver todo lo que hacemos",'nav.lqh':'Lo que hacemos','nav.cmt':'Cómo trabajamos','nav.blog':'Blog','nav.contacto':'Contacto','nav.cta':'Hablemos',
     'hero.t':'Webs, tiendas online, apps y software <em class="r">a medida.</em>',
     'hero.sub':'Somos el equipo técnico de quien no lo tiene. Partimos de cero o de lo que ya usas y lo dejamos funcionando. Con IA cuando suma.',
     'hero.cta1':'Cuéntanos tu caso','hero.cta2':'Lo que hacemos',
@@ -35,7 +35,7 @@ window.TRANSLATIONS={
     'ft.legal0':'Aviso legal','ft.legal1':'Política de privacidad','ft.legal2':'Términos de uso','ft.legal3':'Cookies'
   },
   en:{
-    'nav.lqh':'What we do','nav.cmt':'How we work','nav.blog':'Blog','nav.contacto':'Contact','nav.cta':"Let's talk",
+    'dd.1.t':"Websites and online stores",'dd.1.d':"Hand-built websites and stores, connected to your management system.",'dd.2.t':"Software and integrations",'dd.2.d':"Apps and management software built around the way you work.",'dd.3.t':"Automation and customer service",'dd.3.d':"Processes that run themselves, and WhatsApp and web chatbots.",'dd.4.t':"AI training",'dd.4.d':"Help your team use AI with judgement and without risks.",'dd.all':"See everything we do",'nav.lqh':'What we do','nav.cmt':'How we work','nav.blog':'Blog','nav.contacto':'Contact','nav.cta':"Let's talk",
     'hero.t':'Websites, online stores, apps and software, <em class="r">made to measure.</em>',
     'hero.sub':"We are the tech team for businesses that don't have one. We start from scratch or from what you already use, and leave it working. With AI where it actually helps.",
     'hero.cta1':'Tell us about your project','hero.cta2':'What we do',
@@ -67,7 +67,7 @@ window.TRANSLATIONS={
     'ft.legal0':'Legal notice','ft.legal1':'Privacy policy','ft.legal2':'Terms of use','ft.legal3':'Cookies'
   },
   fr:{
-    'nav.lqh':'Ce que nous faisons','nav.cmt':'Notre méthode','nav.blog':'Blog','nav.contacto':'Contact','nav.cta':'Parlons-en',
+    'dd.1.t':"Sites web et boutiques en ligne",'dd.1.d':"Sites et boutiques faits main, connectés à votre gestion.",'dd.2.t':"Logiciels et intégrations",'dd.2.d':"Applis et logiciels de gestion adaptés à votre façon de travailler.",'dd.3.t':"Automatisation et service client",'dd.3.d':"Des processus qui tournent seuls et des chatbots WhatsApp et web.",'dd.4.t':"Formation à l'IA",'dd.4.d':"Pour que votre équipe utilise l'IA avec discernement et sans risques.",'dd.all':"Voir tout ce que nous faisons",'nav.lqh':'Ce que nous faisons','nav.cmt':'Notre méthode','nav.blog':'Blog','nav.contacto':'Contact','nav.cta':'Parlons-en',
     'hero.t':'Sites web, boutiques en ligne, applis et logiciels <em class="r">sur mesure.</em>',
     'hero.sub':"Nous sommes l'équipe technique de ceux qui n'en ont pas. Nous partons de zéro ou de ce que vous utilisez déjà, et nous le laissons fonctionner. Avec de l'IA quand elle apporte vraiment.",
     'hero.cta1':'Parlez-nous de votre projet','hero.cta2':'Ce que nous faisons',

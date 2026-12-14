@@ -59,8 +59,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- JS auto-alojado -->
 <script src="public/js/gsap.min.js" defer></script>
 <script src="public/js/ScrollTrigger.min.js" defer></script>
-<link rel="stylesheet" href="/public/base.css">
-<link rel="stylesheet" href="/public/base-nav.css">
+<link rel="stylesheet" href="/public/paginas-base.css?v=20261214e">
 
 <style>
 #bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
@@ -138,22 +137,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </style>
 
   <link rel="alternate" type="application/rss+xml" title="Blog de fluentIA" href="https://www.fluentiatech.es/feed.xml">
+<link rel="stylesheet" href="/public/paginas.css?v=20261214e">
 <link rel="stylesheet" href="public/fse/fse.css">
-<link rel="stylesheet" href="/public/piel.css">
-<script src="/public/piel.js" defer></script>
+<script src="/public/piel.js?v=20261214g" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org","@type":"FAQPage","@id":"https://www.fluentiatech.es/contacto#faq","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"Cada proyecto se presupuesta a medida, según su alcance: te damos un precio cerrado por escrito antes de empezar, sin sorpresas. Cuéntanos tu caso y te preparamos la propuesta sin compromiso."}},{"@type":"Question","name":"¿Cuánto tarda un proyecto?","acceptedAnswer":{"@type":"Answer","text":"El diagnóstico y la propuesta, pocos días. Los primeros resultados suelen llegar en una o dos semanas según el alcance."}},{"@type":"Question","name":"¿Qué pasa con mis datos?","acceptedAnswer":{"@type":"Answer","text":"Tu IA es privada: trabaja únicamente con tu información, que no se comparte con nadie ni se usa para entrenar modelos de terceros. Trabajamos conforme al RGPD y firmamos contrato de encargado de tratamiento cuando aplica."}},{"@type":"Question","name":"¿Funciona con mi SharePoint y mi SQL?","acceptedAnswer":{"@type":"Answer","text":"Sí, es nuestro caso favorito. Conectamos la IA a tus bases SQL, a tu SharePoint y a tus carpetas de documentos, y le preguntas en castellano. Si usas otro gestor documental, lo miramos: casi siempre hay manera."}},{"@type":"Question","name":"¿Puedo tener la IA en mis propios servidores?","acceptedAnswer":{"@type":"Answer","text":"Sí. La instalamos en tu casa, con nuestra propia IA corriendo en tu hardware, o en nuestros servidores con una conexión privada solo para ti. En ningún caso pasa por nubes americanas."}},{"@type":"Question","name":"¿Qué es eso del CLOUD Act?","acceptedAnswer":{"@type":"Answer","text":"Una ley de Estados Unidos que permite a sus autoridades pedir datos a los proveedores americanos, estén donde estén sus servidores. Si tus datos son sensibles, es un motivo de peso para no subirlos a esas plataformas. Nuestra respuesta: que nunca salgan de tu perímetro."}},{"@type":"Question","name":"¿Y si no tengo claro qué necesito?","acceptedAnswer":{"@type":"Answer","text":"Es lo normal. Hacemos un diagnóstico gratuito: vemos tu día a día, detectamos qué te roba más horas y te proponemos por dónde empezar."}},{"@type":"Question","name":"¿Trabajáis solo en Albacete?","acceptedAnswer":{"@type":"Answer","text":"Estamos en Albacete y trabajamos para toda Castilla-La Mancha y el resto de España, en remoto o presencial según el proyecto."}},{"@type":"Question","name":"¿Qué pasa después de la entrega?","acceptedAnswer":{"@type":"Answer","text":"No desaparecemos: garantía sobre lo entregado, soporte cercano, informes de rendimiento y mejora continua. Hablas siempre con quien construyó tu sistema."}}]}
 </script>
 <link rel="preload" href="/public/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/public/marca.css?v=20261214c">
-<link rel="stylesheet" href="/public/marca-interior.css?v=20261214c">
+<link rel="stylesheet" href="/public/marca.css?v=20261214g">
+<link rel="stylesheet" href="/public/marca-interior.css?v=20261214g">
 </head>
 <body>
 <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
   <button type="button" class="mm-close" id="mobile-close" aria-label="Cerrar menú">&times;</button>
   <img class="mm-logo" src="/public/logo-icon.png" alt="fluentIA" width="99" height="30">
   <a class="mm-l" href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a>
-  <a class="mm-l" href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a>
+  <ul class="mm-sub"><li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="dd.1.t">Webs y tiendas online</a></li><li><a href="/capacidades/software-e-integraciones" data-i18n="dd.2.t">Software e integraciones</a></li><li><a href="/capacidades/automatizacion-y-atencion" data-i18n="dd.3.t">Automatización y atención</a></li><li><a href="/capacidades/formacion-en-ia" data-i18n="dd.4.t">Formación en IA</a></li></ul>
   <a class="mm-l" href="/nosotros" data-i18n="ft.l.nos">Nosotros</a>
   <a class="mm-l" href="/blog" data-i18n="nav.blog">Blog</a>
   <a class="mm-l" href="/contacto" data-i18n="nav.contacto" aria-current="page">Contacto</a>
@@ -165,8 +164,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <img src="/public/logo-icon.png" alt="fluentIA" width="92" height="28">
   </a>
   <ul class="nav-links">
-    <li><a href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a></li>
-    <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-lqh"><span data-i18n="nav.lqh">Lo que hacemos</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-dd-panel" id="dd-lqh"><div class="nav-dd-in">
+        <a href="/capacidades/webs-y-experiencia-digital"><b data-i18n="dd.1.t">Webs y tiendas online</b><span data-i18n="dd.1.d">Webs y tiendas hechas a mano, conectadas a tu gestión.</span></a>
+        <a href="/capacidades/software-e-integraciones"><b data-i18n="dd.2.t">Software e integraciones</b><span data-i18n="dd.2.d">Apps y programas de gestión hechos a tu forma de trabajar.</span></a>
+        <a href="/capacidades/automatizacion-y-atencion"><b data-i18n="dd.3.t">Automatización y atención</b><span data-i18n="dd.3.d">Procesos que se hacen solos y chatbots de WhatsApp y web.</span></a>
+        <a href="/capacidades/formacion-en-ia"><b data-i18n="dd.4.t">Formación en IA</b><span data-i18n="dd.4.d">Que tu equipo use la IA con criterio y sin riesgos.</span></a>
+        <a class="dd-all" href="/servicios"><span data-i18n="dd.all">Ver todo lo que hacemos</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </li>
     <li><a href="/nosotros" data-i18n="ft.l.nos">Nosotros</a></li>
     <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
     <li><a href="/contacto" data-i18n="nav.contacto" aria-current="page">Contacto</a></li>
@@ -193,7 +200,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <header class="ct-hero">
   <div class="ct-wrap">
-    <div class="ct-kicker rv" style="display:inline-flex;">Contacto</div>
     <h1 class="rv d1">Cuéntanos qué te <em>roba tiempo</em></h1>
     <p class="rv d2">Una idea, un proceso pesado o una web que necesitas. Respondemos rápido, sin compromiso y con una propuesta honesta: si no te conviene, te lo decimos.</p>
   </div>
@@ -275,7 +281,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 ================================ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="section-inner sc">
-    <span class="section-label" data-i18n="faq.label">FAQ</span>
     <h2 id="faq-title" data-i18n="faq.h2">Preguntas frecuentes.</h2>
     <div class="faq-list">
       <details class="faq-item"><summary data-i18n="faq.q1">¿Cuánto cuesta?</summary><p data-i18n="faq.a1">Cada proyecto se presupuesta a medida, según su alcance: te damos un precio cerrado por escrito antes de empezar, sin sorpresas. Cuéntanos tu caso y te preparamos la propuesta sin compromiso.</p></details>
@@ -304,7 +309,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="lqh.1.t">Webs y tiendas online</a></li>
           <li><a href="/capacidades/software-e-integraciones" data-i18n="lqh.2.t">Apps y software a medida</a></li>
           <li><a href="/capacidades/automatizacion-y-atencion" data-i18n="ft.l.auto">Automatizaciones y chatbots</a></li>
-          <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
         </ul>
       </div>
       <div class="pie-col">

@@ -138,26 +138,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- JS auto-alojado -->
 <script src="../public/js/gsap.min.js" defer></script>
 <script src="../public/js/ScrollTrigger.min.js" defer></script>
-<link rel="stylesheet" href="/public/base.css">
+<link rel="stylesheet" href="/public/paginas-base.css?v=20261214e">
 
-<link rel="stylesheet" href="/public/articulo-antiguo.css">
 
-<link rel="stylesheet" href="/public/base-nav.css">
   <link rel="alternate" type="application/rss+xml" title="Blog de fluentIA" href="https://www.fluentiatech.es/feed.xml">
+<link rel="stylesheet" href="/public/paginas.css?v=20261214e">
 <link rel="stylesheet" href="../public/fse/fse.css">
-<link rel="stylesheet" href="/public/piel.css">
-<link rel="stylesheet" href="/public/blog.css">
-<script src="/public/piel.js" defer></script>
+<script src="/public/piel.js?v=20261214g" defer></script>
 <link rel="preload" href="/public/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/public/marca.css?v=20261214c">
-<link rel="stylesheet" href="/public/marca-interior.css?v=20261214c">
+<link rel="stylesheet" href="/public/marca.css?v=20261214g">
+<link rel="stylesheet" href="/public/marca-interior.css?v=20261214g">
 </head>
 <body>
 <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
   <button type="button" class="mm-close" id="mobile-close" aria-label="Cerrar menú">&times;</button>
   <img class="mm-logo" src="/public/logo-icon.png" alt="fluentIA" width="99" height="30">
   <a class="mm-l" href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a>
-  <a class="mm-l" href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a>
+  <ul class="mm-sub"><li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="dd.1.t">Webs y tiendas online</a></li><li><a href="/capacidades/software-e-integraciones" data-i18n="dd.2.t">Software e integraciones</a></li><li><a href="/capacidades/automatizacion-y-atencion" data-i18n="dd.3.t">Automatización y atención</a></li><li><a href="/capacidades/formacion-en-ia" data-i18n="dd.4.t">Formación en IA</a></li></ul>
   <a class="mm-l" href="/nosotros" data-i18n="ft.l.nos">Nosotros</a>
   <a class="mm-l" href="/blog" data-i18n="nav.blog" aria-current="page">Blog</a>
   <a class="mm-l" href="/contacto" data-i18n="nav.contacto">Contacto</a>
@@ -169,8 +166,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <img src="/public/logo-icon.png" alt="fluentIA" width="92" height="28">
   </a>
   <ul class="nav-links">
-    <li><a href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a></li>
-    <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-lqh"><span data-i18n="nav.lqh">Lo que hacemos</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-dd-panel" id="dd-lqh"><div class="nav-dd-in">
+        <a href="/capacidades/webs-y-experiencia-digital"><b data-i18n="dd.1.t">Webs y tiendas online</b><span data-i18n="dd.1.d">Webs y tiendas hechas a mano, conectadas a tu gestión.</span></a>
+        <a href="/capacidades/software-e-integraciones"><b data-i18n="dd.2.t">Software e integraciones</b><span data-i18n="dd.2.d">Apps y programas de gestión hechos a tu forma de trabajar.</span></a>
+        <a href="/capacidades/automatizacion-y-atencion"><b data-i18n="dd.3.t">Automatización y atención</b><span data-i18n="dd.3.d">Procesos que se hacen solos y chatbots de WhatsApp y web.</span></a>
+        <a href="/capacidades/formacion-en-ia"><b data-i18n="dd.4.t">Formación en IA</b><span data-i18n="dd.4.d">Que tu equipo use la IA con criterio y sin riesgos.</span></a>
+        <a class="dd-all" href="/servicios"><span data-i18n="dd.all">Ver todo lo que hacemos</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </li>
     <li><a href="/nosotros" data-i18n="ft.l.nos">Nosotros</a></li>
     <li><a href="/blog" data-i18n="nav.blog" aria-current="page">Blog</a></li>
     <li><a href="/contacto" data-i18n="nav.contacto">Contacto</a></li>
@@ -209,7 +214,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </aside>
   </header>
   <div class="grad-line" aria-hidden="true"></div>
-  <figure class="post-cover"><img src="../public/blog/ia-soberana-pymes.jpg" alt="" width="1600" height="686" loading="eager" fetchpriority="high"></figure>
+  <figure class="post-cover"><img src="../public/blog/ia-soberana-pymes.webp?v=2" alt="" width="1600" height="686" loading="eager" fetchpriority="high"></figure>
 
   <div class="post-main">
     <article class="post-body">
@@ -290,7 +295,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section class="post-more">
     <span class="eyebrow">Sigue leyendo</span>
-    <div class="idea-grid tres"><a href="/blog/chatbot-whatsapp-cuando-tiene-sentido" class="idea" data-tipo="Punto de vista"><img src="../public/blog/chatbot-whatsapp-cuando-tiene-sentido.jpg" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>Chatbot de WhatsApp: cuándo tiene sentido para tu negocio</h3><p>WhatsApp es donde ya te escriben tus clientes. Te contamos cuándo un chatbot compensa, qué puede hacer de verdad y la diferencia entre el nativo de Meta y uno a medida.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a><a href="/blog/web-a-medida-vs-plantilla" class="idea idea-light" data-tipo="Punto de vista"><img src="../public/blog/web-a-medida-vs-plantilla.jpg" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>Web a medida vs. plantilla: qué diferencia hay de verdad</h3><p>Una plantilla es barata y rápida, pero se nota. Te contamos cuándo compensa una web a medida y en qué se traduce esa diferencia para tu marca.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a><a href="/blog/software-a-medida-5-motivos" class="idea" data-tipo="Punto de vista"><img src="../public/blog/software-a-medida-5-motivos.jpg" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>5 motivos para desarrollar software a medida (y cuándo no)</h3><p>El software enlatado te obliga a cambiar tu forma de trabajar, y esa forma suele ser lo que te diferencia. Cinco razones para desarrollar a medida, con honestidad.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a></div>
+    <div class="idea-grid tres"><a href="/blog/chatbot-whatsapp-cuando-tiene-sentido" class="idea" data-tipo="Punto de vista"><img src="../public/blog/chatbot-whatsapp-cuando-tiene-sentido.webp?v=2" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>Chatbot de WhatsApp: cuándo tiene sentido para tu negocio</h3><p>WhatsApp es donde ya te escriben tus clientes. Te contamos cuándo un chatbot compensa, qué puede hacer de verdad y la diferencia entre el nativo de Meta y uno a medida.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a><a href="/blog/web-a-medida-vs-plantilla" class="idea idea-light" data-tipo="Punto de vista"><img src="../public/blog/web-a-medida-vs-plantilla.webp?v=2" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>Web a medida vs. plantilla: qué diferencia hay de verdad</h3><p>Una plantilla es barata y rápida, pero se nota. Te contamos cuándo compensa una web a medida y en qué se traduce esa diferencia para tu marca.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a><a href="/blog/software-a-medida-5-motivos" class="idea" data-tipo="Punto de vista"><img src="../public/blog/software-a-medida-5-motivos.webp?v=2" alt="" width="1600" height="900" loading="lazy"><span class="eyebrow">Punto de vista</span><h3>5 motivos para desarrollar software a medida (y cuándo no)</h3><p>El software enlatado te obliga a cambiar tu forma de trabajar, y esa forma suele ser lo que te diferencia. Cinco razones para desarrollar a medida, con honestidad.</p><span class="more">Ampliar<span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a></div>
   </section>
 </main>
 
@@ -307,7 +312,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="lqh.1.t">Webs y tiendas online</a></li>
           <li><a href="/capacidades/software-e-integraciones" data-i18n="lqh.2.t">Apps y software a medida</a></li>
           <li><a href="/capacidades/automatizacion-y-atencion" data-i18n="ft.l.auto">Automatizaciones y chatbots</a></li>
-          <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
         </ul>
       </div>
       <div class="pie-col">

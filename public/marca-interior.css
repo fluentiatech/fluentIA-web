@@ -90,3 +90,9 @@ body footer#pie{display:block;min-height:0;max-width:none;margin:0;padding:clamp
 #mobile-menu,.privacy-modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .wa-float{border-radius:0;box-shadow:none}
 .wa-float:hover{box-shadow:none}
+
+/* título de la tarjeta de ingeniería: hueso, como el resto de títulos */
+.svc-eng h3{color:var(--bone)!important}
+
+/* desplegable de Lo que hacemos: sin el espaciado de letras de los enlaces viejos */
+body nav#navbar .nav-dd-in a,body nav#navbar .nav-dd-in a *,body nav#navbar .nav-dd-btn{letter-spacing:normal!important;text-transform:none!important}

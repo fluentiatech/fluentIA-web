@@ -111,8 +111,29 @@ body.nav-up #navbar{transform:translateY(-100%)}
 .lang-btn{text-align:left;padding:11px 12px;font:500 14px/1 var(--body);color:var(--bone-dim)}
 .lang-btn:hover{color:var(--bone);background:rgba(245,242,239,.06)}
 .lang-btn.active{color:var(--bone);background:var(--fucsia-dim)}
+/* Desplegable de Lo que hacemos: se abre al pasar el ratón, con un clic o con el teclado */
+.nav-dd{position:relative}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;font:500 15px/1 var(--body);color:var(--bone-dim);transition:color .2s}
+.nav-dd-btn:hover,.nav-dd.open .nav-dd-btn{color:var(--bone)}
+.nav-dd-btn .caret{width:10px;height:10px;transition:transform var(--dur) var(--ease)}
+.nav-dd.open .nav-dd-btn .caret{transform:rotate(180deg)}
+/* el padding-top hace de puente: el ratón baja al panel sin que se cierre */
+.nav-dd-panel{position:absolute;top:100%;left:0;padding-top:14px;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+.nav-dd.open .nav-dd-panel{opacity:1;visibility:visible;transform:none}
+.nav-dd-in{width:min(560px,calc(100vw - 2 * var(--gutter)));background:var(--ink-2);border:1px solid var(--line-strong);
+  display:grid;grid-template-columns:1fr 1fr}
+.nav-dd-in a{display:block;padding:18px 20px;border-bottom:1px solid var(--line);color:var(--bone);transition:background .2s}
+.nav-dd-in a:nth-child(odd){border-right:1px solid var(--line)}
+.nav-dd-in a:hover{background:rgba(245,242,239,.05)}
+.nav-dd-in a b{display:block;font:600 16px/1.2 var(--display);letter-spacing:-.01em}
+.nav-dd-in a span{display:block;margin-top:6px;font:400 13.5px/1.45 var(--body);color:var(--bone-dim)}
+.nav-dd-in a:hover b{color:var(--fucsia-hi)}
+.nav-dd-in a.dd-all{grid-column:1/-1;border:0;display:flex;justify-content:space-between;align-items:center;
+  font:600 14px/1 var(--body);color:var(--bone);padding:16px 20px}
+.nav-dd-in a.dd-all:hover{color:var(--fucsia-hi)}
 .nav-burger{display:none;padding:8px;color:var(--bone)}
-/* con cinco enlaces, por debajo de ~1040 px se juntan con el idioma: pasa a hamburguesa */
+/* por debajo de ~1040 px el menú se junta con el idioma: pasa a hamburguesa */
 @media(max-width:1040px){
   .nav-links{display:none}
   .nav-burger{display:block}
@@ -130,6 +151,26 @@ body.nav-up #navbar{transform:translateY(-100%)}
 #mobile-menu a.mm-l{font:700 clamp(1.8rem,8vw,2.6rem)/1.15 var(--display);letter-spacing:-.03em;padding:8px 0;color:var(--bone)}
 #mobile-menu a.mm-l:hover{color:var(--fucsia-hi)}
 #mobile-menu .btn{align-self:flex-start;margin-top:24px}
+/* los cuatro servicios, colgando de Lo que hacemos */
+#mobile-menu .mm-sub{list-style:none;margin:0 0 8px;padding:0 0 0 16px;border-left:2px solid var(--fucsia)}
+#mobile-menu .mm-sub a{display:block;padding:7px 0;font:500 16px/1.3 var(--body);color:var(--bone-dim)}
+#mobile-menu .mm-sub a:hover{color:var(--bone)}
+@media(max-height:640px){#mobile-menu{justify-content:flex-start;overflow-y:auto;padding-top:72px}}
+
+/* ---------- Imagen de cabecera de servicios y sectores ---------- */
+.cap-hero.con-fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cap-fig{margin:0}
+.cap-fig img{display:block;width:100%;height:auto;border:1px solid var(--line-strong)}
+.cap-fig figcaption{margin-top:12px;font:400 13px/1.45 var(--body);color:var(--bone-dim)}
+@media(max-width:960px){.cap-hero.con-fig{grid-template-columns:1fr}}
+/* Formación: el temario como esquema, en lugar de una foto */
+.cap-temario{border:1px solid var(--line-strong);background:var(--ink-2)}
+.cap-temario ol{list-style:none;margin:0;padding:0}
+.cap-temario li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cap-temario li:last-child{border-bottom:0}
+.cap-temario .n{grid-row:span 2;font:italic 400 22px/1 var(--serif);color:var(--fucsia-hi)}
+.cap-temario b{font:600 17px/1.25 var(--display);color:var(--bone)}
+.cap-temario span{font:400 14px/1.45 var(--body);color:var(--bone-dim)}
 
 /* ---------- Banda cinética ---------- */
 .marquee{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink)}
@@ -219,9 +260,26 @@ body.nav-up #navbar{transform:translateY(-100%)}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
-/* ---------- Movimiento reducido ---------- */
+/* ---------- Movimiento reducido: una alternativa, no un apagón ----------
+   Nada se desplaza, se desliza ni gira en bucle; los cambios de estado
+   se siguen notando con fundidos cortos de color u opacidad (150-200 ms). */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.15s!important;animation-iteration-count:1!important}
+  /* el contenido está desde el principio, sin entrar desde abajo */
+  .js .rv{opacity:1;transform:none;transition:none}
+  /* la barra no se esconde al bajar */
+  #navbar{transition:none}
   body.nav-up #navbar{transform:none}
+  /* sin empujones ni huecos que crecen: solo cambia el color */
+  .btn:active,.wa-float:hover{transform:none}
+  .lk:hover{gap:10px}
+  .ci-direct a:hover{padding-left:0}
+  /* menú móvil, idioma y WhatsApp aparecen y se van con un fundido */
+  #mobile-menu{transform:none;opacity:0;transition:opacity .2s linear,visibility .2s!important}
+  #mobile-menu.open{opacity:1}
+  .lang-list,.lang-menu.open .lang-list,.nav-dd-panel,.nav-dd.open .nav-dd-panel{transform:none}
+  .wa-float.is-hidden{transform:none}
 }
+/* la página en la que estás, marcada dentro del desplegable */
+.nav-dd-in a[aria-current="page"] b,.nav-dd-in a.dd-all[aria-current="page"]{color:var(--fucsia-hi)}

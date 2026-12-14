@@ -28,3 +28,21 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra();});
   pinta();
 })();
+
+/* Lo que hacemos: desplegable con los servicios.
+   Ratón: se abre al pasar y se cierra al salir (con un margen para no cerrarse en el hueco).
+   Clic o teclado: el botón lo abre y lo cierra; Escape lo cierra y devuelve el foco al botón. */
+(function(){
+  document.querySelectorAll('.nav-dd').forEach(function(dd){
+    var btn=dd.querySelector('.nav-dd-btn'),t=null,porRaton=0,hover=window.matchMedia('(hover:hover)');
+    function abre(){clearTimeout(t);dd.classList.add('open');btn.setAttribute('aria-expanded','true');}
+    function cierra(){clearTimeout(t);dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    /* si el ratón acaba de abrirlo al entrar, el clic que viene detrás no lo cierra */
+    btn.addEventListener('click',function(e){e.stopPropagation();if(dd.classList.contains('open')&&Date.now()-porRaton>500)cierra();else abre();});
+    dd.addEventListener('mouseenter',function(){if(hover.matches){if(!dd.classList.contains('open'))porRaton=Date.now();abre();}});
+    dd.addEventListener('mouseleave',function(){if(hover.matches){t=setTimeout(cierra,180);}});
+    dd.addEventListener('focusout',function(e){if(!dd.contains(e.relatedTarget))cierra();});
+    dd.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){cierra();btn.focus();}});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))cierra();});
+  });
+})();

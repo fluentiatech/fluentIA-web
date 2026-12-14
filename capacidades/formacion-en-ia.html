@@ -52,29 +52,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- JS auto-alojado -->
 <script src="../public/js/gsap.min.js" defer></script>
 <script src="../public/js/ScrollTrigger.min.js" defer></script>
-<link rel="stylesheet" href="/public/base.css">
+<link rel="stylesheet" href="/public/paginas-base.css?v=20261214e">
 
-<link rel="stylesheet" href="/public/interior.css">
 
-<link rel="stylesheet" href="/public/base-nav.css">
   <link rel="alternate" type="application/rss+xml" title="Blog de fluentIA" href="https://www.fluentiatech.es/feed.xml">
+<link rel="stylesheet" href="/public/paginas.css?v=20261214e">
 <link rel="stylesheet" href="../public/fse/fse.css">
-<link rel="stylesheet" href="/public/piel.css">
-<link rel="stylesheet" href="/public/capacidad.css">
-<script src="/public/piel.js" defer></script>
+<script src="/public/piel.js?v=20261214g" defer></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://www.fluentiatech.es/capacidades/formacion-en-ia#faq", "mainEntity": [{"@type": "Question", "name": "¿Es presencial o por videollamada?", "acceptedAnswer": {"@type": "Answer", "text": "Las dos cosas: presencial en Albacete y provincia, por videollamada en el resto de España. El contenido es el mismo."}}, {"@type": "Question", "name": "¿Qué nivel hace falta?", "acceptedAnswer": {"@type": "Answer", "text": "Ninguno. Se diseña para quien usa el ordenador a diario y no sabe nada de IA, y también le sirve a quien ya la usa sin reglas."}}, {"@type": "Question", "name": "¿Qué documentos tenemos que mandar?", "acceptedAnswer": {"@type": "Answer", "text": "Tres que uséis de verdad: un contrato, un informe, un correo tipo. Anonimizados si contienen datos personales; os decimos cómo."}}, {"@type": "Question", "name": "¿Se puede bonificar?", "acceptedAnswer": {"@type": "Answer", "text": "La formación programada por las empresas puede bonificarse a través de FUNDAE; os indicamos qué documentación hace falta."}}]}
 </script>
 <link rel="preload" href="/public/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/public/marca.css?v=20261214c">
-<link rel="stylesheet" href="/public/marca-interior.css?v=20261214c">
+<link rel="stylesheet" href="/public/marca.css?v=20261214g">
+<link rel="stylesheet" href="/public/marca-interior.css?v=20261214g">
 </head>
 <body>
 <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
   <button type="button" class="mm-close" id="mobile-close" aria-label="Cerrar menú">&times;</button>
   <img class="mm-logo" src="/public/logo-icon.png" alt="fluentIA" width="99" height="30">
   <a class="mm-l" href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a>
-  <a class="mm-l" href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a>
+  <ul class="mm-sub"><li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="dd.1.t">Webs y tiendas online</a></li><li><a href="/capacidades/software-e-integraciones" data-i18n="dd.2.t">Software e integraciones</a></li><li><a href="/capacidades/automatizacion-y-atencion" data-i18n="dd.3.t">Automatización y atención</a></li><li><a href="/capacidades/formacion-en-ia" aria-current="page" data-i18n="dd.4.t">Formación en IA</a></li></ul>
   <a class="mm-l" href="/nosotros" data-i18n="ft.l.nos">Nosotros</a>
   <a class="mm-l" href="/blog" data-i18n="nav.blog">Blog</a>
   <a class="mm-l" href="/contacto" data-i18n="nav.contacto">Contacto</a>
@@ -86,8 +83,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <img src="/public/logo-icon.png" alt="fluentIA" width="92" height="28">
   </a>
   <ul class="nav-links">
-    <li><a href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a></li>
-    <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-lqh"><span data-i18n="nav.lqh">Lo que hacemos</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-dd-panel" id="dd-lqh"><div class="nav-dd-in">
+        <a href="/capacidades/webs-y-experiencia-digital"><b data-i18n="dd.1.t">Webs y tiendas online</b><span data-i18n="dd.1.d">Webs y tiendas hechas a mano, conectadas a tu gestión.</span></a>
+        <a href="/capacidades/software-e-integraciones"><b data-i18n="dd.2.t">Software e integraciones</b><span data-i18n="dd.2.d">Apps y programas de gestión hechos a tu forma de trabajar.</span></a>
+        <a href="/capacidades/automatizacion-y-atencion"><b data-i18n="dd.3.t">Automatización y atención</b><span data-i18n="dd.3.d">Procesos que se hacen solos y chatbots de WhatsApp y web.</span></a>
+        <a href="/capacidades/formacion-en-ia" aria-current="page"><b data-i18n="dd.4.t">Formación en IA</b><span data-i18n="dd.4.d">Que tu equipo use la IA con criterio y sin riesgos.</span></a>
+        <a class="dd-all" href="/servicios"><span data-i18n="dd.all">Ver todo lo que hacemos</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </li>
     <li><a href="/nosotros" data-i18n="ft.l.nos">Nosotros</a></li>
     <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
     <li><a href="/contacto" data-i18n="nav.contacto">Contacto</a></li>
@@ -112,12 +117,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <div id="scroll-container">
 <main class="cap">
-  <header class="cap-hero">
-    <span class="cap-kicker">Capacidad · Formación en IA</span>
+  <header class="cap-hero con-fig">
+    <div class="cap-hero-txt">
     <h1>Que tu equipo use la IA con criterio, no con miedo</h1>
     <p class="cap-intro">Talleres cortos y prácticos, con los documentos y los casos de tu empresa, para que el equipo sepa qué puede hacer con la IA, qué no debe hacer nunca con los datos de un cliente y cómo comprobar lo que le devuelve. Es la pieza que convierte una herramienta en un hábito.</p>
     <a href="/contacto" class="link-sq"><span>Hablemos</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></a>
   <ul class="cap-trust"><li>Con vuestros documentos, no con ejemplos de Internet</li><li>Hasta 12 personas por taller</li><li>Reglas de uso por escrito</li><li>Sin permanencia en el acompañamiento</li></ul>
+    </div>
+    <figure class="cap-fig"><div class="cap-temario"><ol><li><span class="n" aria-hidden="true">i</span><b data-i18n="tem.1.t">Taller de arranque</b><span data-i18n="tem.1.d">Tres horas con las herramientas que ya usa el equipo: qué hace bien la IA y qué no.</span></li><li><span class="n" aria-hidden="true">ii</span><b data-i18n="tem.2.t">IA y RGPD para el día a día</b><span data-i18n="tem.2.d">Qué datos se pueden pegar y cuáles no, y qué herramientas cumplen.</span></li><li><span class="n" aria-hidden="true">iii</span><b data-i18n="tem.3.t">Formación sobre tu sistema</b><span data-i18n="tem.3.d">Con sus casos reales, para quien lo usa y para quien lo mantiene.</span></li><li><span class="n" aria-hidden="true">iv</span><b data-i18n="tem.4.t">Acompañamiento mensual</b><span data-i18n="tem.4.d">Una sesión al mes para revisar, resolver dudas y decidir el siguiente paso.</span></li></ol></div><figcaption data-i18n="fig.formacion-en-ia">Así se reparte la formación: se puede contratar por partes.</figcaption></figure>
   </header>
 
   <section class="cap-sec" aria-labelledby="ahora">
@@ -169,9 +176,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <section class="cap-sec" aria-labelledby="rec">
     <h2 id="rec">Ideas y recursos</h2>
     <div class="cap-res">
-      <a href="/guias/ia-para-asesorias"><img src="../public/blog/software-a-medida-5-motivos.jpg" alt="" loading="lazy"><span class="k">Guía</span><h3>IA para asesorías: qué puede hacer hoy y qué no</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
-      <a href="/guias/ia-rgpd-asesorias"><img src="../public/blog/que-es-el-cloud-act.jpg" alt="" loading="lazy"><span class="k">Guía</span><h3>IA y RGPD: cómo usarla cumpliendo la ley</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
-      <a href="/blog/chatbot-whatsapp-cuando-tiene-sentido"><img src="../public/blog/chatbot-whatsapp-cuando-tiene-sentido.jpg" alt="" loading="lazy"><span class="k">Artículo</span><h3>Chatbot de WhatsApp: cuándo tiene sentido para tu negocio</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
+      <a href="/guias/ia-para-asesorias"><img src="../public/blog/software-a-medida-5-motivos.webp?v=2" alt="" loading="lazy"><span class="k">Guía</span><h3>IA para asesorías: qué puede hacer hoy y qué no</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
+      <a href="/guias/ia-rgpd-asesorias"><img src="../public/blog/que-es-el-cloud-act.webp?v=2" alt="" loading="lazy"><span class="k">Guía</span><h3>IA y RGPD: cómo usarla cumpliendo la ley</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
+      <a href="/blog/chatbot-whatsapp-cuando-tiene-sentido"><img src="../public/blog/chatbot-whatsapp-cuando-tiene-sentido.webp?v=2" alt="" loading="lazy"><span class="k">Artículo</span><h3>Chatbot de WhatsApp: cuándo tiene sentido para tu negocio</h3><span class="link-sq"><span>Leer</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></span></a>
     </div>
   </section>
 
@@ -223,7 +230,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="lqh.1.t">Webs y tiendas online</a></li>
           <li><a href="/capacidades/software-e-integraciones" data-i18n="lqh.2.t">Apps y software a medida</a></li>
           <li><a href="/capacidades/automatizacion-y-atencion" data-i18n="ft.l.auto">Automatizaciones y chatbots</a></li>
-          <li><a href="/servicios#proceso" data-i18n="nav.cmt">Cómo trabajamos</a></li>
         </ul>
       </div>
       <div class="pie-col">
