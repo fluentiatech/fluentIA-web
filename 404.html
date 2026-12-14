@@ -3,44 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#0c0b0d">
 <title>Página no encontrada | fluentIA</title>
-<meta name="description" content="La página que buscas no existe o ha cambiado de dirección. Vuelve a la portada de fluentIA o entra en capacidades, sectores, ideas o Expedienta.">
+<meta name="description" content="La página que buscas no existe o ha cambiado de dirección. Vuelve a la portada de fluentIA o entra en lo que hacemos, el blog o contacto.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/public/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/public/expedienta.css">
+<link rel="preload" href="/public/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/public/marca.css?v=20261214h">
 <link rel="stylesheet" href="/public/fse/fse.css">
 <style>
-.nf{min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:var(--space-lg);padding-bottom:var(--space-xl)}
-.nf strong{display:block;font:500 clamp(5rem,16vw,11rem)/.9 var(--font-head);letter-spacing:-.05em;color:var(--ink)}
-.nf h1{margin-top:20px;font-size:var(--fs-h2);font-weight:500;line-height:1.1;letter-spacing:-.025em}
-.nf p{margin:16px 0 28px;max-width:44ch;font:300 var(--fs-serif)/1.3 var(--font-serif);color:var(--ink-2)}
-.nf nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:var(--space-md)}
-.nf nav a{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--body);color:var(--ink)}
-footer.min{min-height:0;padding:var(--space-md) var(--gutter);display:flex;flex-direction:row;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.875rem;color:rgba(255,255,255,.7)}
+.nf{min-height:calc(100svh - var(--nav-h) - 120px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(56px,8vw,120px) var(--gutter)}
+.nf strong{display:block;font:700 clamp(5rem,16vw,11rem)/.9 var(--display);letter-spacing:-.05em;color:var(--fucsia)}
+.nf h1{margin-top:20px;font:700 clamp(2rem,4vw,3.2rem)/1.05 var(--display);letter-spacing:-.035em}
+.nf p{margin:16px 0 28px;max-width:44ch;color:var(--bone-dim);font-size:17px}
+.nf-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;list-style:none;padding:0}
+.nf-links a{font:500 15px/1 var(--body);color:var(--bone);border-bottom:1px solid var(--line-strong);padding-bottom:4px}
+.nf-links a:hover{color:var(--fucsia-hi);border-color:var(--fucsia-hi)}
+.pie-min{padding:24px var(--gutter);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--bone-dim)}
 </style>
 </head>
 <body>
-<nav id="navbar" role="navigation" aria-label="Navegación principal">
-  <div class="nav-brand"><a href="/" class="home" aria-label="fluentIA, portada"><img src="/public/logo-color.png" alt="fluentIA" width="98" height="28"></a></div>
-  <div class="nav-right"><a href="/contacto" class="link-sq"><span>Hablemos</span><span class="arrow-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></span></a></div>
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <button type="button" class="mm-close" id="mobile-close" aria-label="Cerrar menú">&times;</button>
+  <img class="mm-logo" src="/public/logo-icon.png" alt="fluentIA" width="99" height="30">
+  <a class="mm-l" href="/servicios" data-i18n="nav.lqh">Lo que hacemos</a>
+  <ul class="mm-sub"><li><a href="/capacidades/webs-y-experiencia-digital" data-i18n="dd.1.t">Webs y tiendas online</a></li><li><a href="/capacidades/software-e-integraciones" data-i18n="dd.2.t">Software e integraciones</a></li><li><a href="/capacidades/automatizacion-y-atencion" data-i18n="dd.3.t">Automatización y atención</a></li><li><a href="/capacidades/formacion-en-ia" data-i18n="dd.4.t">Formación en IA</a></li></ul>
+  <a class="mm-l" href="/nosotros" data-i18n="ft.l.nos">Nosotros</a>
+  <a class="mm-l" href="/blog" data-i18n="nav.blog">Blog</a>
+  <a class="mm-l" href="/contacto" data-i18n="nav.contacto">Contacto</a>
+  <a class="btn" href="/contacto" data-i18n="nav.cta">Hablemos</a>
+</div>
+
+<nav id="navbar" aria-label="Navegación principal">
+  <a href="/" class="nav-logo" aria-label="fluentIA, inicio">
+    <img src="/public/logo-icon.png" alt="fluentIA" width="92" height="28" fetchpriority="high">
+  </a>
+  <ul class="nav-links">
+    <li class="nav-dd">
+      <button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="dd-lqh"><span data-i18n="nav.lqh">Lo que hacemos</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-dd-panel" id="dd-lqh"><div class="nav-dd-in">
+        <a href="/capacidades/webs-y-experiencia-digital"><b data-i18n="dd.1.t">Webs y tiendas online</b><span data-i18n="dd.1.d">Webs y tiendas hechas a mano, conectadas a tu gestión.</span></a>
+        <a href="/capacidades/software-e-integraciones"><b data-i18n="dd.2.t">Software e integraciones</b><span data-i18n="dd.2.d">Apps y programas de gestión hechos a tu forma de trabajar.</span></a>
+        <a href="/capacidades/automatizacion-y-atencion"><b data-i18n="dd.3.t">Automatización y atención</b><span data-i18n="dd.3.d">Procesos que se hacen solos y chatbots de WhatsApp y web.</span></a>
+        <a href="/capacidades/formacion-en-ia"><b data-i18n="dd.4.t">Formación en IA</b><span data-i18n="dd.4.d">Que tu equipo use la IA con criterio y sin riesgos.</span></a>
+        <a class="dd-all" href="/servicios"><span data-i18n="dd.all">Ver todo lo que hacemos</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></div>
+    </li>
+    <li><a href="/nosotros" data-i18n="ft.l.nos">Nosotros</a></li>
+    <li><a href="/blog" data-i18n="nav.blog">Blog</a></li>
+    <li><a href="/contacto" data-i18n="nav.contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/contacto" class="nav-cta" data-i18n="nav.cta">Hablemos</a>
+    <button type="button" class="nav-burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
 </nav>
-<main class="wrap nf">
+
+<main class="nf">
   <strong>404</strong>
   <h1>Esta página no existe</h1>
   <p>Puede que el enlace haya cambiado de dirección. Esto es lo que suele buscarse:</p>
-  <a href="/" class="btn btn-primary">Ir a la portada</a>
-  <nav aria-label="Enlaces útiles">
-    <a href="/servicios">Qué hacemos</a>
-    <a href="/soluciones">Catálogo de soluciones</a>
-    <a href="/blog">Nuestras ideas</a>
-    <a href="/expedienta">Expedienta</a>
-    <a href="/contacto">Contacto</a>
-  </nav>
+  <a href="/" class="btn">Ir a la portada</a>
+  <ul class="nf-links" aria-label="Enlaces útiles">
+    <li><a href="/servicios">Lo que hacemos</a></li>
+    <li><a href="/soluciones">Catálogo de soluciones</a></li>
+    <li><a href="/blog">Blog</a></li>
+    <li><a href="/expedienta">Expedienta</a></li>
+    <li><a href="/contacto">Contacto</a></li>
+  </ul>
 </main>
-<footer class="min" role="contentinfo"><span>© 2026 fluentIA® · FLUENTIA DIGITAL, S.L. · Albacete</span><span>diego.morales@fluentiatech.es</span></footer>
+<footer class="pie-min"><span>© 2026 fluentIA® · FLUENTIA DIGITAL, S.L. · Albacete</span><a href="mailto:diego.morales@fluentiatech.es">diego.morales@fluentiatech.es</a></footer>
 <div class="fse-pie" aria-label="Financiación europea">
   <div class="fse-logos">
     <img src="/public/fse/logo-ue.png" alt="Cofinanciado por la Unión Europea" width="604" height="160" loading="lazy">
@@ -49,5 +84,16 @@ footer.min{min-height:0;padding:var(--space-md) var(--gutter);display:flex;flex-
   </div>
   <div class="fse-franja" aria-hidden="true"><span></span><span></span></div>
 </div>
+<script src="/public/piel.js?v=20261214h" defer></script>
+<script>
+(function(){
+  var m=document.getElementById('mobile-menu'),abre=document.getElementById('nav-burger'),cierra=document.getElementById('mobile-close');
+  if(!m||!abre)return;
+  function open(){m.classList.add('open');abre.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';cierra.focus();}
+  function close(){m.classList.remove('open');abre.setAttribute('aria-expanded','false');document.body.style.overflow='';abre.focus();}
+  abre.addEventListener('click',open);cierra.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+})();
+</script>
 </body>
 </html>
