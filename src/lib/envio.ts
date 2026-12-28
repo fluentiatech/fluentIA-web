@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import { SITIO } from './seo';
 
+const FORMSUBMIT = 'formsubmit.co';
+
 export const RUTA_SIMULADA = '/_simulado/envio';
 
 // «development» es «npm run dev» y «simulado», «npm run build:local». Vite reserva el nombre «local».
@@ -20,6 +22,8 @@ function motivo(url: string): string | undefined {
   if (host === 'localhost' || host.startsWith('[') || /^\d+(\.\d+){3}$/.test(host)) return 'apunta a este equipo o a una IP';
   if (/\.(local|localhost|test|example|invalid)$/.test(host)) return 'usa un dominio reservado para pruebas';
   if (!host.includes('.')) return 'el dominio no lleva punto';
+  // Con la de «ajax», quien no tiene JavaScript vería el JSON en vez de la confirmación.
+  if ((host === FORMSUBMIT || host.endsWith(`.${FORMSUBMIT}`)) && !/^https:\/\/formsubmit\.co\/(?!ajax$)[^/?#]+$/.test(url)) return 'la de FormSubmit es https://formsubmit.co/<destino>';
   return undefined;
 }
 
@@ -33,6 +37,24 @@ export function direccionEnvio({ modo, url }: { modo: string; url: string | unde
     );
   }
   return direccion;
+}
+
+/**
+ * La dirección para el envío con JavaScript. FormSubmit contesta en JSON en «/ajax/<destino>» y con una página en
+ * «/<destino>», que es la del envío normal.
+ */
+export function direccionAjax(accion: string): string {
+  if (!URL.canParse(accion)) return accion;
+  const url = new URL(accion);
+  if (url.hostname !== FORMSUBMIT || url.pathname.startsWith('/ajax/')) return accion;
+  url.pathname = `/ajax${url.pathname}`;
+  return url.href;
+}
+
+/** Lo que FormSubmit lee para montar el correo. No son datos del visitante. Otro servicio, o el simulado, no lleva nada. */
+export function ajustesServicio(accion: string): Record<string, string> {
+  if (!URL.canParse(accion) || new URL(accion).hostname !== FORMSUBMIT) return {};
+  return { _subject: 'Nueva petición desde fluentiatech.es', _template: 'table', _captcha: 'false' };
 }
 
 /** Si la salida es «dist/» o una carpeta de dentro. En Windows «DIST» es la misma carpeta. */

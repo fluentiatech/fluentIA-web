@@ -13,7 +13,7 @@ import sobre from '../assets/maquina/g/sobre.webp';
 import rueda from '../assets/metodo/rueda-engranaje.webp';
 import { CORREO, enlaceWhatsApp, telefono } from '../data/contacto';
 import type { es } from '../data/textos/es';
-import { direccionEnvio, direccionRetorno } from '../lib/envio';
+import { ajustesServicio, direccionAjax, direccionEnvio, direccionRetorno } from '../lib/envio';
 import { CAMPOS_TECNICOS, LIMITES, PATRON_EMAIL } from '../lib/formulario';
 import type { Idioma } from '../lib/seo';
 import Boton from './Boton.astro';
@@ -58,7 +58,7 @@ const retorno = direccionRetorno({ modo, ruta: rutas.recibido });
   {!suelto && <Ranura class="ranura" />}
   <div class="hoja">
     <slot />
-    <form method="post" action={accion} data-recibido={rutas.recibido} data-enviando={textos.enviando} data-peticion-pagina={peticion}>
+    <form method="post" action={accion} data-ajax={direccionAjax(accion)} data-recibido={rutas.recibido} data-enviando={textos.enviando} data-peticion-pagina={peticion}>
       <fieldset id="campo-necesidad" class="campo necesidad" role="radiogroup" aria-labelledby="etiqueta-necesidad" aria-describedby="error-necesidad">
         <legend id="etiqueta-necesidad">{campos.necesidad.etiqueta}</legend>
         {/* Encima de las piezas: debajo, en móvil, queda fuera de la pantalla. */}
@@ -180,6 +180,7 @@ const retorno = direccionRetorno({ modo, ruta: rutas.recibido });
       <input type="hidden" name={CAMPOS_TECNICOS.peticion} value={peticion} data-tecnico />
       <input type="hidden" name={CAMPOS_TECNICOS.idioma} value={idioma} data-tecnico />
       <input type="hidden" name={CAMPOS_TECNICOS.retorno} value={retorno} data-tecnico />
+      {Object.entries(ajustesServicio(accion)).map(([name, value]) => <input type="hidden" name={name} value={value} data-servicio />)}
 
       <!-- La trampa: fuera de la vista y de la lectura. Solo la rellena un robot. -->
       <div class="trampa" aria-hidden="true" data-trampa>

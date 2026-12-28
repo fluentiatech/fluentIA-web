@@ -10,6 +10,6 @@ npm run preview        # sirve dist-local/ con las redirecciones
 npm run build          # compila para publicar, en dist/
 ```
 
-`npm run build` falla si `PUBLIC_ENVIO_URL` no tiene la dirección `https` del servicio que recibe el formulario. No es un secreto: se lee en el HTML.
+`npm run build` falla si `PUBLIC_ENVIO_URL` no tiene la dirección del servicio que recibe el formulario (FormSubmit: `https://formsubmit.co/<destino>`). No es un secreto: se lee en el HTML.
 
 En Vercel, producción usa `npm run build` y las vistas previas, `build:local`: en ellas el formulario no entrega nada.

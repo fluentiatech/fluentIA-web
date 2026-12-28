@@ -67,16 +67,16 @@ Recibimos tu dirección, el nombre que muestre tu cuenta, lo que escribas y los 
 [PENDIENTE: por completar]
 
 ### Cuánto tiempo guardamos tus datos
-**Si no llegamos a trabajar juntos:** guardamos la petición del formulario 12 meses y después la borramos, tanto del servicio de envío como de nuestro correo. [PENDIENTE: por completar]
+**Si no llegamos a trabajar juntos:** guardamos la petición del formulario en nuestro correo 12 meses y después la borramos. FormSubmit, el servicio que nos la entrega, indica que guarda una copia 30 días. [PENDIENTE: por completar]
 
 **Si empezamos a trabajar juntos:** guardamos tus datos mientras dure la relación y, después, durante los plazos que marque la ley.
 
-Puedes pedirnos que los borremos antes. Si la ley nos obliga a conservar alguno, te diremos cuál y por qué.
+Puedes pedirnos que los borremos antes. [PENDIENTE: por completar] Si la ley nos obliga a conservar alguno, te diremos cuál y por qué.
 
 ### Quién más puede ver tus datos
 No cedemos tus datos a terceros para sus propios fines comerciales. [PENDIENTE: por completar] Sí los tratan las empresas que nos prestan un servicio necesario para recibir y guardar tu petición:
 
-- **Envío del formulario:** [PENDIENTE: por completar]
+- **Envío del formulario:** FormSubmit, un servicio de Devro LABS que recibe lo que envías y nos lo manda por correo. [PENDIENTE: por completar]
 - **Correo electrónico:** [PENDIENTE: por completar]
 - **Alojamiento de la web:** [PENDIENTE: por completar]
 - **Otros encargados:** [PENDIENTE: por completar]
@@ -129,4 +129,4 @@ No se publica. Nombres exactos de `CAMPOS` y `CAMPOS_TECNICOS` en `docs/designs/
 | Idioma de la página | `data-tecnico-declarado="idioma"` |
 | Página de vuelta | `data-tecnico-declarado="_next"` |
 
-El campo trampa `notas_internas` no se declara porque llega vacío, como fija ese diseño.
+El campo trampa `_honey` no se declara porque llega vacío, como fija ese diseño.

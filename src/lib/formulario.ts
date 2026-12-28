@@ -5,12 +5,12 @@ export type CodigoError = 'obligatorio' | 'formato' | 'largo';
 /** Los datos del visitante, en el orden de la página. */
 export const CAMPOS: readonly Campo[] = ['necesidad', 'nombre', 'email', 'mensaje', 'privacidad'];
 
-/** Los name de lo que escribe la página. Si el servicio elegido usa otros, se cambian aquí. */
+/** Los name de lo que escribe la página. «_next» y «_honey» son los de FormSubmit. */
 export const CAMPOS_TECNICOS = {
   peticion: 'peticion',
   idioma: 'idioma',
   retorno: '_next',
-  trampa: 'notas_internas',
+  trampa: '_honey',
 } as const;
 
 export const LIMITES = { nombre: 120, email: 254, necesidad: 80, mensaje: 2000 } as const;

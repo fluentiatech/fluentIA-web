@@ -90,7 +90,7 @@ export function iniciarFormulario(form: HTMLFormElement): void {
     const plazo = setTimeout(() => corte.abort(), PLAZO);
     let resultado: 'ok' | 'fallo' = 'fallo';
     try {
-      const respuesta = await fetch(form.action, {
+      const respuesta = await fetch(form.dataset.ajax ?? form.action, {
         method: 'POST',
         body: cuerpo,
         headers: { Accept: 'application/json' },

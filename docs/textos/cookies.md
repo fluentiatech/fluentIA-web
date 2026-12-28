@@ -35,7 +35,7 @@ Las letras, las imágenes y el código de las páginas salen del mismo dominio q
 
 Hay dos momentos en los que sí interviene otro servicio, y los decides tú:
 
-- **Cuando envías el formulario,** tus datos pasan por el servicio que nos lo entrega. [PENDIENTE: por completar]
+- **Cuando envías el formulario,** tus datos pasan por FormSubmit, el servicio que nos los entrega. La página los manda sin cookies y no acepta las suyas. Si tu navegador no ejecuta JavaScript, el envío pasa por la página de FormSubmit, que puede usar cookies.
 - **Cuando pulsas un enlace externo,** como el de WhatsApp, sales de esta web. A partir de ahí se aplican las cookies y las condiciones de ese servicio.
 
 Nuestro proveedor de alojamiento recibe los datos de conexión necesarios para mostrarte la página. [PENDIENTE: por completar]
