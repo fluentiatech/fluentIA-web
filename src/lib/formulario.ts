@@ -48,16 +48,18 @@ function leido(tipo: string, cuerpo: unknown): unknown {
 
 /**
  * Qué ha pasado con un envío. Un captcha o un aviso de error pueden llegar con un 200:
- * darlos por buenos pierde la petición en silencio.
+ * darlos por buenos pierde la petición en silencio. FormSubmit anuncia como HTML su JSON: solo vale si dice que sí.
  */
 export function interpretar(estado: number, tipo: string, cuerpo: unknown): 'ok' | 'fallo' {
-  if (estado < 200 || estado > 299 || /html/i.test(tipo)) return 'fallo';
+  if (estado < 200 || estado > 299) return 'fallo';
   const respuesta = leido(tipo, cuerpo);
   if (respuesta === ILEGIBLE || Array.isArray(respuesta)) return 'fallo';
+  let confirmado = false;
   if (respuesta && typeof respuesta === 'object') {
     if ('error' in respuesta) return 'fallo';
     const { ok, success } = respuesta as { ok?: unknown; success?: unknown };
     if ([ok, success].some((v) => v !== undefined && v !== true && v !== 'true')) return 'fallo';
+    confirmado = ok !== undefined || success !== undefined;
   }
-  return 'ok';
+  return /html/i.test(tipo) && !confirmado ? 'fallo' : 'ok';
 }

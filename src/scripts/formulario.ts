@@ -1,7 +1,8 @@
 // La mejora con JavaScript del formulario. Sin él, el navegador valida y envía un POST normal.
 import { CAMPOS, CAMPOS_TECNICOS, interpretar, validar, type Campo, type CodigoError } from '../lib/formulario';
 
-const PLAZO = 15_000;
+// FormSubmit ha llegado a tardar 46 s en contestar (28 dic 2026): cortar antes da por perdido un envío que quizá llega.
+const PLAZO = 90_000;
 
 type Control = HTMLInputElement | HTMLTextAreaElement;
 
