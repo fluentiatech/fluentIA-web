@@ -1,0 +1,157 @@
+---
+/** El programa donde trabaja el equipo: una tabla de ejemplo. Estrecha, cada fila pasa a ser una ficha. */
+import Ejemplo from './Ejemplo.astro';
+
+interface Fila {
+  celdas: readonly string[];
+  /** «marcada» es el pedido que se está contando; «fuera», el que se aparta. */
+  estado?: string;
+}
+
+interface Props {
+  titulo: string;
+  rotulo: string;
+  columnas: readonly string[];
+  filas: readonly Fila[];
+  fondo?: 'tinta' | 'grafito';
+}
+
+const { titulo, rotulo, columnas, filas, fondo = 'tinta' } = Astro.props;
+---
+
+<div class:list={['gestion', fondo]}>
+  <div class="cabeza">
+    <p>{titulo}</p>
+    <Ejemplo texto={rotulo} />
+  </div>
+  <table role="table" aria-label={titulo}>
+    <thead role="rowgroup">
+      <tr role="row">{columnas.map((c) => <th role="columnheader" scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        filas.map((fila) => (
+          <tr role="row" class={fila.estado}>
+            {fila.celdas.map((celda, i) => (
+              <td role="cell" data-columna={columnas[i]}>
+                {celda}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .gestion {
+    --raya: var(--color-grafito);
+
+    container-type: inline-size;
+    min-width: 0;
+    padding: calc(var(--space-md) - var(--space-xs));
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .grafito {
+    --raya: var(--color-tinta);
+
+    background: var(--color-grafito);
+  }
+
+  .cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .cabeza > p:first-child {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(var(--font-subtitulo-size), 8cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: calc(var(--space-sm) + 2px) var(--space-sm);
+    border-bottom: 2px solid var(--raya);
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    color: var(--color-gris);
+    font-size: var(--font-pie-size);
+  }
+
+  .marcada {
+    background: var(--color-rosa);
+    font-weight: 700;
+  }
+
+  .fuera {
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .gestion {
+      padding-inline: calc(var(--space-sm) - 4px);
+    }
+  }
+
+  @container (max-width: 34em) {
+    th,
+    td {
+      padding: calc(var(--space-sm) - 4px) 6px;
+      font-size: var(--font-pie-size);
+    }
+  }
+
+  /* Ni tres columnas caben: cada celda con el nombre de su columna. */
+  @container (max-width: 15em) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid var(--raya);
+    }
+
+    td {
+      padding-block: 2px;
+      border: 0;
+    }
+
+    td::before {
+      content: attr(data-columna) ': ';
+      font-weight: 400;
+    }
+  }
+</style>

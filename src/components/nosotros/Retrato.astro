@@ -1,0 +1,64 @@
+---
+/** La foto como copia en papel, pegada con cinta rosa (lámina «nosotros-b»). */
+import FotoDiego from './FotoDiego.astro';
+
+interface Props {
+  textos: { alt: string; nombre: string; cargo: string };
+  prioritaria?: boolean;
+}
+
+const { textos, prioritaria } = Astro.props;
+---
+
+<figure class="retrato">
+  <FotoDiego alt={textos.alt} ancho={280} prioritaria={prioritaria} />
+  <figcaption>
+    <b>{textos.nombre}</b>
+    <span>{textos.cargo}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .retrato {
+    position: relative;
+    width: 100%;
+    max-width: 308px;
+    margin: 0;
+    padding: 14px 14px 16px;
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .retrato::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 84px;
+    height: 26px;
+    margin-left: -42px;
+    background: var(--color-rosa);
+  }
+
+  figcaption {
+    padding-top: 12px;
+    border-top: 2px solid var(--color-papel-tinta);
+    font-size: var(--font-pie-size);
+    line-height: 1.4;
+  }
+
+  b,
+  span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  b {
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.0625rem;
+  }
+
+  span::first-letter {
+    text-transform: uppercase;
+  }
+</style>

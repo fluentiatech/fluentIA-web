@@ -1,0 +1,34 @@
+---
+/** Una línea de texto con sus negritas, enlaces y huecos pendientes. */
+import type { Trozo } from '../lib/legal';
+
+interface Props {
+  trozos: Trozo[];
+}
+
+const { trozos } = Astro.props;
+---
+
+{
+  trozos.map((t) =>
+    t.tipo === 'fuerte' ? (
+      <strong>{t.texto}</strong>
+    ) : t.tipo === 'enlace' ? (
+      <a href={t.href}>{t.texto}</a>
+    ) : t.tipo === 'hueco' ? (
+      <mark class="hueco">{t.texto}</mark>
+    ) : (
+      t.texto
+    ),
+  )
+}
+
+<style>
+  /* El dato que falta se ve como lo que es: un hueco por rellenar. */
+  /* Sin relleno lateral: al partir la línea no queda sangrada. La banda que sea rosa cambia el fondo. */
+  .hueco {
+    background: var(--fondo-hueco, var(--color-rosa-palido));
+    box-decoration-break: clone;
+    color: var(--color-papel-tinta);
+  }
+</style>

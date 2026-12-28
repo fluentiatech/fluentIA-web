@@ -1,0 +1,17 @@
+---
+// El índice no tiene lámina: un archivador con las piezas de la casa. Textos: docs/textos/guias.md.
+import Archivo from '../../components/guias/Archivo.astro';
+import Cierre from '../../components/guias/Cierre.astro';
+import { listaDeGuias } from '../../components/guias/lista';
+import { es } from '../../data/textos/es';
+import { textos as expedienta } from '../../data/textos/expedienta';
+import { textos } from '../../data/textos/guias';
+import Base from '../../layouts/Base.astro';
+
+const guias = await listaDeGuias();
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} ruta={textos.ruta}>
+  <Archivo titular={textos.titular} cabecera={textos.cabecera} leer={textos.leer} aviso={textos.aviso} guias={guias} />
+  <Cierre textos={textos.cierre} demo={{ boton: expedienta.cabecera.boton, ruta: expedienta.demo.ruta }} diagnostico={es.diagnostico} />
+</Base>

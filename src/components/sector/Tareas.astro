@@ -1,0 +1,178 @@
+---
+/** Las tareas del oficio en filas: de tres a seis, cada una con su módulo y quién la resuelve. */
+import '../fichas/fichas.css';
+import type { Banda } from '../../data/textos/sectores/tipos';
+import type { DestinosConNombre, Servicio } from '../../data/textos/tipos';
+import Modulo from '../servicios/Modulo.astro';
+import Resuelve from './Resuelve.astro';
+
+interface Props {
+  id: string;
+  banda: Extract<Banda, { tipo: 'tareas' }>;
+  destinos: DestinosConNombre;
+  loResuelve: string;
+  varios: { antes: string; y: string };
+}
+
+const { id, banda, destinos, loResuelve, varios } = Astro.props;
+const filas = banda.tareas.map((tarea) => ({
+  ...tarea,
+  servicios: [tarea.servicio, tarea.tambien].filter((s): s is Servicio => !!s),
+}));
+---
+
+<section class="banda-ficha tareas" aria-labelledby={id}>
+  <div class="reticula-ficha">
+    <div class="columna encabezado">
+      <h2 id={id}>{banda.titulo}</h2>
+    </div>
+    <ul>
+      {
+        filas.map((tarea) => (
+          <li class="partible">
+            <div class="columna nombre">
+              <h3>{tarea.titulo}</h3>
+            </div>
+            <div class="columna texto">
+              {tarea.hoy && (
+                <p class="hoy">
+                  <b>{banda.rotulos?.hoy}</b> {tarea.hoy}
+                </p>
+              )}
+              <p>
+                {banda.rotulos && <b>{banda.rotulos.texto}</b>} {tarea.texto}
+              </p>
+            </div>
+            <div class="quien">
+              <span class="piezas" aria-hidden="true">
+                {tarea.servicios.map((servicio) => (
+                  <span class="pieza">
+                    <Modulo servicio={servicio} sizes="64px" />
+                  </span>
+                ))}
+              </span>
+              <Resuelve servicios={tarea.servicios} destinos={destinos} loResuelve={loResuelve} varios={varios} />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tareas {
+    --color-foco: var(--color-papel-tinta);
+
+    container: tareas / inline-size;
+    background: var(--color-crema);
+  }
+
+  .encabezado {
+    grid-column: 1 / 5;
+    margin-bottom: calc(var(--space-lg) - var(--space-sm));
+  }
+
+  ul {
+    display: grid;
+    gap: calc(var(--space-md) - var(--space-xs));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    padding: calc(var(--space-md) - var(--space-xs)) var(--space-md);
+    border-top: 14px solid var(--color-tinta);
+    background: white;
+  }
+
+  .nombre {
+    grid-column: 1 / 3;
+  }
+
+  h3 {
+    font-size: min(clamp(1.25rem, 2.3vw, 2.125rem), 9cqi);
+  }
+
+  .texto {
+    grid-column: 3 / 5;
+  }
+
+  .hoy {
+    margin-bottom: var(--space-xs);
+    color: var(--color-papel-gris);
+  }
+
+  .quien {
+    display: grid;
+    grid-column: 5;
+    justify-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .piezas {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--space-xs) / 2);
+    max-width: 100%;
+  }
+
+  .pieza {
+    flex: 0 1 64px;
+    width: 64px;
+    min-width: 0;
+  }
+
+  @container tareas (max-width: 54em) {
+    .encabezado,
+    ul {
+      grid-column: 1 / -1;
+    }
+
+    .encabezado {
+      margin-bottom: var(--space-md);
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: calc(var(--space-sm) - 4px);
+      padding: calc(var(--space-sm) + 4px) var(--space-sm);
+    }
+
+    .nombre,
+    .texto,
+    .quien {
+      grid-column: 1;
+    }
+
+    .quien {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--space-sm) - 4px);
+      text-align: left;
+    }
+
+    .piezas {
+      flex: none;
+    }
+
+    .pieza {
+      flex: none;
+      width: 44px;
+    }
+  }
+
+  /* Solo con la letra muy grande en un móvil: el módulo, que es decorativo, deja el ancho al servicio. */
+  @container tareas (max-width: 13em) {
+    .piezas {
+      display: none;
+    }
+  }
+</style>

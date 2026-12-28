@@ -1,0 +1,121 @@
+---
+/** Lo que hace el programa y lo que sigue haciendo el despacho, en dos columnas de distinto peso. */
+import type { textos as Textos } from '../../data/textos/expedienta';
+
+interface Props {
+  textos: (typeof Textos)['manos'];
+}
+
+const { textos } = Astro.props;
+const { expedienta, despacho } = textos.reparto;
+---
+
+<section class="banda-ficha manos" aria-labelledby="manos-titulo">
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="manos-titulo">{textos.titulo}</h2>
+      <p>{textos.texto}</p>
+    </div>
+    <div class="columna reparto">
+      <div class="partes">
+        {
+          [expedienta, despacho].map(({ titulo, lista }) => (
+            <div class="parte">
+              <h3>{titulo}</h3>
+              <ul>
+                {lista.map((punto) => (
+                  <li>{punto}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manos {
+    container-type: inline-size;
+    background: var(--color-crema);
+  }
+
+  .dicho {
+    grid-column: 1 / 3;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .dicho p {
+    margin-top: var(--space-md);
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.55;
+  }
+
+  .reparto {
+    grid-column: 3 / -1;
+  }
+
+  .partes {
+    display: grid;
+    height: 100%;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .parte {
+    container-type: inline-size;
+    min-width: 0;
+    padding: var(--space-md);
+  }
+
+  .parte:first-child {
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .parte:last-child {
+    border-top: 14px solid var(--color-rosa);
+    background: white;
+  }
+
+  h3 {
+    margin-bottom: var(--space-sm);
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 10cqi);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: calc(var(--space-sm) - var(--space-xs) / 2) 0;
+    border-bottom: 2px solid var(--color-gris);
+    font-weight: 700;
+  }
+
+  @container (max-width: 54em) {
+    .dicho,
+    .reparto {
+      grid-column: 1 / -1;
+    }
+
+    .reparto {
+      margin-top: var(--space-md);
+    }
+  }
+
+  @container (max-width: 34em) {
+    .partes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .parte {
+      padding: calc(var(--space-md) - var(--space-xs)) var(--space-sm);
+    }
+  }
+</style>

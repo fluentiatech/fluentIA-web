@@ -1,0 +1,374 @@
+---
+/** Los cuatro sitios, como carpetas de un cajón con la pestaña cada vez más a la derecha. */
+import type { textos as Textos } from '../../data/textos/expedienta';
+import Ejemplo from '../fichas/Ejemplo.astro';
+
+interface Props {
+  textos: (typeof Textos)['donde'];
+  ejemplo: string;
+}
+
+const { textos, ejemplo } = Astro.props;
+const [archivo, norma, convenio, ayudas] = textos.sitios;
+const { ficheros, redacciones, tabla, convocatoria } = textos.escenas;
+---
+
+<section class="banda-ficha sitios" aria-labelledby="sitios-titulo">
+  <div class="reticula-ficha">
+    <div class="columna">
+      <h2 id="sitios-titulo">{textos.titulo}</h2>
+
+      <article class="carpeta archivo">
+        <p class="pestana">{archivo.pestana}</p>
+        <div class="cuerpo">
+          <div class="texto">
+            <h3>{archivo.nombre}</h3>
+            <p>{archivo.texto}</p>
+          </div>
+          <div class="escena" data-escena>
+            <ul class="ficheros">
+              {
+                ficheros.map(({ nombre, clase, usado }) => (
+                  <li class:list={{ usado }}>
+                    <b>{nombre}</b>
+                    <span>{clase}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <Ejemplo texto={ejemplo} />
+          </div>
+        </div>
+      </article>
+
+      <article class="carpeta norma">
+        <p class="pestana">{norma.pestana}</p>
+        <div class="cuerpo">
+          <div class="texto">
+            <h3>{norma.nombre}</h3>
+            <p>{norma.texto}</p>
+          </div>
+          <div class="escena" data-escena>
+            <ul class="redacciones">
+              {
+                redacciones.map((redaccion, i) => (
+                  <li class:list={{ usado: i === 1 }}>
+                    <b>{redaccion}</b>
+                    <i style="width: 90%" aria-hidden="true" />
+                    <i style="width: 70%" aria-hidden="true" />
+                  </li>
+                ))
+              }
+            </ul>
+            <Ejemplo texto={ejemplo} />
+          </div>
+        </div>
+      </article>
+
+      <article class="carpeta convenio">
+        <p class="pestana">{convenio.pestana}</p>
+        <div class="cuerpo">
+          <div class="texto">
+            <h3>{convenio.nombre}</h3>
+            <p>{convenio.texto}</p>
+          </div>
+          <div class="escena" data-escena>
+            <!-- Decorativa: el párrafo de al lado ya dice lo que hay. -->
+            <table aria-hidden="true">
+              <thead>
+                <tr>{tabla.columnas.map((columna) => <th scope="col">{columna}</th>)}</tr>
+              </thead>
+              <tbody>
+                {
+                  tabla.grupos.map((grupo, i) => (
+                    <tr class:list={{ usado: i === 1 }}>
+                      <td>{grupo}</td>
+                      <td>
+                        <i style="width: 80%" />
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+            <Ejemplo texto={ejemplo} />
+          </div>
+        </div>
+      </article>
+
+      <article class="carpeta ayudas">
+        <p class="pestana">{ayudas.pestana}</p>
+        <div class="cuerpo">
+          <div class="texto">
+            <h3>{ayudas.nombre}</h3>
+            <p>{ayudas.texto}</p>
+          </div>
+          <div class="escena" data-escena>
+            <div class="convocatoria">
+              <p>
+                <b>{convocatoria.nombre}</b>
+                <span>{convocatoria.sello}</span>
+              </p>
+              <i style="width: 92%" aria-hidden="true"></i>
+              <i style="width: 76%" aria-hidden="true"></i>
+              <i style="width: 40%" aria-hidden="true"></i>
+            </div>
+            <Ejemplo texto={ejemplo} />
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sitios {
+    background: var(--color-crema);
+  }
+
+  h2 {
+    margin-bottom: var(--space-md);
+  }
+
+  .carpeta {
+    --fondo: var(--color-hueso);
+    --letra: var(--color-papel-tinta);
+    --sangria: 0%;
+
+    margin-top: calc(-1 * var(--space-xs));
+    position: relative;
+  }
+
+  .norma {
+    --fondo: var(--color-rosa-palido);
+    --sangria: 20%;
+  }
+
+  .convenio {
+    --fondo: var(--color-grafito);
+    --letra: var(--color-hueso);
+    --sangria: 40%;
+  }
+
+  .ayudas {
+    --fondo: var(--color-tinta);
+    --letra: var(--color-hueso);
+    --sangria: 60%;
+  }
+
+  .pestana {
+    display: inline-block;
+    margin-left: var(--sangria);
+    padding: var(--space-xs) var(--space-md) 4px;
+    background: var(--fondo);
+    color: var(--letra);
+    font-weight: 700;
+  }
+
+  .cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: calc(var(--space-md) - var(--space-xs));
+    padding: var(--space-md) var(--space-md) calc(var(--space-md) + var(--space-xs));
+    background: var(--fondo);
+    color: var(--letra);
+  }
+
+  .texto,
+  .escena {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .texto {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  h3 {
+    margin-bottom: var(--space-sm);
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 10cqi);
+  }
+
+  .escena {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  i {
+    display: block;
+    height: 10px;
+    margin: 10px 0;
+    background: var(--color-gris);
+    opacity: 0.6;
+  }
+
+  .ficheros {
+    display: grid;
+    gap: calc(var(--space-xs) - 2px);
+  }
+
+  .ficheros li {
+    /* Los topes por ancho solo actúan con la letra ampliada: ninguna palabra se parte. */
+    font-size: min(var(--font-texto-size), 11cqi);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    border-left: 14px solid var(--color-gris);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .ficheros b,
+  .ficheros span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ficheros span {
+    color: var(--color-papel-gris);
+  }
+
+  .ficheros .usado {
+    border-color: var(--color-rosa);
+    background: var(--color-rosa-palido);
+  }
+
+  .ficheros .usado span {
+    color: var(--color-papel-tinta);
+  }
+
+  .redacciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-xs);
+    padding-block: var(--space-sm);
+  }
+
+  .redacciones li {
+    padding: var(--space-sm);
+    background: white;
+    color: var(--color-papel-tinta);
+    line-height: 1.35;
+  }
+
+  .redacciones .usado {
+    margin-block: calc(-1 * var(--space-sm));
+    padding-block: var(--space-md);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: var(--color-papel-tinta);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 2px solid var(--color-crema);
+  }
+
+  th {
+    width: 50%;
+    color: var(--color-papel-gris);
+    font-size: var(--font-pie-size);
+  }
+
+  td i {
+    margin: 0;
+  }
+
+  tr.usado {
+    background: var(--color-rosa-palido);
+    font-weight: 700;
+  }
+
+  .convocatoria {
+    padding: calc(var(--space-md) - var(--space-xs) - var(--space-xs) / 2);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .convocatoria p {
+    font-size: min(var(--font-texto-size), 9cqi);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .convocatoria span {
+    padding: 2px 10px;
+    border: 3px solid var(--color-rosa);
+    color: var(--color-rosa);
+    font-weight: 700;
+    rotate: -5deg;
+  }
+
+  @container (max-width: 44em) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr);
+      padding: calc(var(--space-md) - var(--space-xs)) var(--space-sm) var(--space-md);
+    }
+
+    .pestana {
+      margin-left: calc(var(--sangria) * 0.75);
+      padding-inline: var(--space-md);
+    }
+  }
+
+  @container (max-width: 26em) {
+    /* Con la letra ampliada no sobra sitio para el filo ni para el margen. */
+    .ficheros li {
+      border-left-width: var(--space-xs);
+      padding-inline: var(--space-xs);
+    }
+
+    .redacciones {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 0;
+    }
+
+    .redacciones .usado {
+      margin-block: 0;
+      padding-block: var(--space-sm);
+    }
+
+    th,
+    td {
+      padding-inline: var(--space-xs);
+    }
+
+    th {
+      font-size: max(12px, min(var(--font-pie-size), 4.4cqi));
+    }
+
+    td {
+      font-size: min(var(--font-texto-size), 8cqi);
+      white-space: nowrap;
+    }
+
+    .pestana {
+      margin-left: 0;
+    }
+  }
+</style>

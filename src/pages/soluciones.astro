@@ -1,0 +1,36 @@
+---
+// Lámina «soluciones-b», tres objetos. Textos: docs/textos/soluciones.md.
+import Atajos from '../components/soluciones/Atajos.astro';
+import Cierre from '../components/soluciones/Cierre.astro';
+import Citas from '../components/soluciones/Citas.astro';
+import Oficina from '../components/soluciones/Oficina.astro';
+import Pedido from '../components/soluciones/Pedido.astro';
+import Tablon from '../components/soluciones/Tablon.astro';
+import { TEXTOS } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, fichas, soluciones: textos } = TEXTOS[idioma];
+
+/** Los problemas van en orden: cuatro por grupo. */
+const delGrupo = (i: number) => textos.problemas.slice(i * 4, i * 4 + 4);
+const [pedidos, citas, papeles] = textos.grupos;
+const indice = textos.grupos.map((grupo, i) => ({ ...grupo, problemas: delGrupo(i) }));
+const comun = { escenas: textos.escenas, loResuelve: textos.loResuelve, ejemplo: textos.ejemplo, destinos: fichas };
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={textos.ruta}>
+  <Tablon {...textos.cabecera} grupos={indice} />
+  <!-- La barra de grupos acompaña a los tres y no sigue sobre el cierre. -->
+  <div>
+    <Atajos etiqueta={textos.atajos} grupos={textos.grupos} />
+    <Pedido id={pedidos.ancla} titulo={pedidos.encabezado} problemas={delGrupo(0)} {...comun} />
+    <Citas id={citas.ancla} titulo={citas.encabezado} problemas={delGrupo(1)} {...comun} />
+    <Oficina id={papeles.ancla} titulo={papeles.encabezado} problemas={delGrupo(2)} {...comun} />
+  </div>
+  <Cierre {...textos.cierre} diagnostico={es.diagnostico} />
+</Base>

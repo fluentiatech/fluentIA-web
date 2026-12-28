@@ -1,0 +1,150 @@
+---
+/** Lo que no cuadra: la fila se sale físicamente de la tabla y llega el aviso. */
+import './fichas.css';
+import type { textos as Textos } from '../../data/textos/servicios/automatizacion';
+import Papel from './Papel.astro';
+import TablaGestion from './TablaGestion.astro';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  textos: (typeof Textos)['dudoso'];
+  escena: (typeof Textos)['escena'];
+}
+
+const { textos, escena } = Astro.props;
+---
+
+<section class="banda-ficha dudoso" aria-labelledby="dudoso-titulo">
+  <!-- El detalle firma: la ranura con la hoja, en la unión con la banda de arriba. -->
+  <Ranura class="ranura-hoja" hoja />
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="dudoso-titulo">{textos.titulo}</h2>
+      {textos.parrafos.map((p) => <p>{p}</p>)}
+      <div class="salidas" data-escena>
+        <Papel titulo={escena.factura.titulo} rotulo={escena.rotulo}>
+          <p>
+            <mark class="resaltado">{escena.factura.producto}</mark>
+          </p>
+          <span class="linea" aria-hidden="true"></span>
+          <span class="linea" aria-hidden="true"></span>
+          <span class="linea corta" aria-hidden="true"></span>
+          <p>
+            <b>{escena.factura.nota}</b>
+          </p>
+        </Papel>
+        <Papel titulo={escena.cliente.titulo} rotulo={escena.rotulo}>
+          <p>{escena.cliente.texto}</p>
+        </Papel>
+      </div>
+    </div>
+    <div class="programa" data-escena>
+      <TablaGestion {...escena.gestion} rotulo={escena.rotulo} />
+      <Papel rotulo={escena.rotulo} filo="rosa" class="aviso">
+        <p class="motivo">{escena.apartado}</p>
+      </Papel>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dudoso {
+    overflow-x: clip;
+    background: var(--color-rosa-palido);
+  }
+
+  .ranura-hoja {
+    --ranura-izquierda: 21%;
+    --ranura-ancho: 220px;
+    --hoja-alto: 50px;
+  }
+
+  .dicho {
+    grid-column: 1 / 3;
+  }
+
+  h2 {
+    margin-bottom: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .dicho > p + p {
+    margin-top: var(--space-sm);
+  }
+
+  .salidas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+    align-items: start;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  .salidas :global(.titulo) {
+    font-size: min(1.125rem, 9cqi);
+  }
+
+  .linea {
+    display: block;
+    height: 10px;
+    margin-block: 9px;
+    background: var(--color-gris);
+  }
+
+  .corta {
+    width: 60%;
+  }
+
+  .programa {
+    grid-column: 3 / -1;
+  }
+
+  .programa :global(td) {
+    padding-block: var(--space-md);
+  }
+
+  /* El pedido apartado sale de la fila. */
+  .programa :global(.fuera) {
+    translate: var(--space-md) 0;
+    outline: 8px solid var(--color-rosa);
+  }
+
+  .programa :global(.aviso) {
+    z-index: 2;
+    width: min(100%, 460px);
+    margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-sm)) 0 auto;
+    rotate: 2deg;
+  }
+
+  .motivo {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(clamp(1.25rem, 2vw, 1.75rem), 8cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 900px) {
+    .dicho,
+    .programa {
+      grid-column: 1 / -1;
+    }
+
+    .programa {
+      margin-top: var(--space-md);
+    }
+
+    .programa :global(td) {
+      padding-block: calc(var(--space-sm) - 4px);
+    }
+
+    .programa :global(.fuera) {
+      translate: none;
+      outline-width: 4px;
+    }
+
+    .programa :global(.aviso) {
+      width: 100%;
+      margin: calc(-1 * var(--space-xs) / 2) 0 0;
+      rotate: 1deg;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+/** Con qué se conecta este servicio: los otros tres módulos, cada uno con su enlace, en escalera. */
+import './fichas.css';
+import type { Destinos, Servicio } from '../../data/textos/tipos';
+import Modulo from '../servicios/Modulo.astro';
+
+interface Props {
+  titulo: string;
+  lista: readonly { servicio: Servicio; antes: string; fuerte: string; despues: string }[];
+  fondo: 'crema' | 'hueso' | 'grafito';
+  destinos: Destinos;
+}
+
+const { titulo, lista, fondo, destinos } = Astro.props;
+---
+
+<section class:list={['banda-ficha', 'conexiones', fondo]} aria-labelledby="conexiones-titulo">
+  <div class="reticula-ficha">
+    <div class="columna titulo">
+      <h2 id="conexiones-titulo">{titulo}</h2>
+      <slot />
+    </div>
+    <ul>
+      {
+        lista.map((c) => (
+          <li>
+            <div class="modulo-mini">
+              <Modulo servicio={c.servicio} sizes="80px" />
+            </div>
+            <p>
+              {c.antes}
+              <b>{c.fuerte}</b>
+              {c.despues}
+            </p>
+            <a href={destinos[c.servicio].ruta}>{destinos[c.servicio].ver}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .crema {
+    background: var(--color-crema);
+  }
+
+  .hueso {
+    background: var(--color-hueso);
+  }
+
+  .grafito {
+    --color-foco: var(--color-hueso);
+
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .titulo {
+    grid-column: 1 / 3;
+  }
+
+  ul {
+    container-type: inline-size;
+    display: grid;
+    align-content: start;
+    grid-column: 3 / -1;
+    gap: calc(var(--space-xs) / 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: calc(var(--space-md) - var(--space-xs));
+    padding: var(--space-sm) calc(var(--space-md) - var(--space-xs));
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  li:nth-child(2) {
+    margin-left: calc(var(--space-md) + var(--space-sm));
+  }
+
+  li:nth-child(3) {
+    margin-left: calc(var(--space-lg) + var(--space-md));
+  }
+
+  .modulo-mini {
+    justify-self: center;
+    width: 80px;
+  }
+
+  li p {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  li a {
+    color: var(--color-papel-tinta);
+    outline-color: var(--color-papel-tinta);
+  }
+
+  @container (max-width: 38em) {
+    li {
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: calc(var(--space-xs) / 2) var(--space-sm);
+      margin-left: 0;
+      padding: var(--space-sm);
+    }
+
+    li:nth-child(n) {
+      margin-left: 0;
+    }
+
+    .modulo-mini {
+      grid-row: 1 / 3;
+      width: 60px;
+    }
+
+    li a {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  @container (max-width: 16em) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modulo-mini,
+    li a {
+      grid-row: auto;
+      grid-column: 1;
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .titulo {
+      grid-column: 1 / -1;
+    }
+
+    ul {
+      grid-column: 1 / -1;
+      margin-top: var(--space-md);
+    }
+  }
+</style>

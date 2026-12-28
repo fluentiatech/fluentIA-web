@@ -1,59 +1,86 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
-  "installCommand": null,
+  "installCommand": "npm ci",
+  "buildCommand": "if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run build; else npm run build:local && mv dist-local dist; fi",
+  "outputDirectory": "dist",
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/fluentia",
-      "destination": "/",
-      "permanent": true
+      "source": "/capacidades/formacion-en-ia",
+      "destination": "/capacidades/inteligencia-artificial",
+      "statusCode": 301
     },
     {
-      "source": "/servicios/ia-soberana",
-      "destination": "/expedienta",
-      "permanent": true
+      "source": "/guias/ia-soberana",
+      "destination": "/guias/ia-rgpd-asesorias",
+      "statusCode": 301
     },
     {
-      "source": "/servicios/chatbots",
-      "destination": "/capacidades/automatizacion-y-atencion",
-      "permanent": true
+      "source": "/blog/ia-soberana-pymes",
+      "destination": "/guias/ia-rgpd-asesorias",
+      "statusCode": 301
     },
     {
-      "source": "/servicios/webs",
-      "destination": "/capacidades/webs-y-experiencia-digital",
-      "permanent": true
+      "source": "/blog/que-es-el-cloud-act",
+      "destination": "/guias/ia-rgpd-asesorias",
+      "statusCode": 301
     },
     {
-      "source": "/servicios/software",
-      "destination": "/capacidades/software-e-integraciones",
-      "permanent": true
-    },
-    {
-      "source": "/capacidades/tecnologias-emergentes",
-      "destination": "/soluciones",
-      "permanent": true
-    },
-    {
-      "source": "/soberania",
-      "destination": "/expedienta",
-      "permanent": true
-    },
-    {
-      "source": "/capacidades/ia-y-datos",
-      "destination": "/expedienta",
-      "permanent": true
-    },
-    {
-      "source": "/sectores/clubes-y-deportistas",
-      "destination": "/",
-      "permanent": true
+      "source": "/blog/rag-sharepoint-sql",
+      "destination": "/capacidades/inteligencia-artificial",
+      "statusCode": 301
     },
     {
       "source": "/blog/caso-cd-teruel",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/fluentia",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sectores/clubes-y-deportistas",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicios/webs",
+      "destination": "/capacidades/webs-y-experiencia-digital",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicios/software",
+      "destination": "/capacidades/software-e-integraciones",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicios/chatbots",
+      "destination": "/capacidades/automatizacion-y-atencion",
+      "statusCode": 301
+    },
+    {
+      "source": "/servicios/ia-soberana",
+      "destination": "/expedienta",
+      "statusCode": 301
+    },
+    {
+      "source": "/soberania",
+      "destination": "/expedienta",
+      "statusCode": 301
+    },
+    {
+      "source": "/capacidades/ia-y-datos",
+      "destination": "/expedienta",
+      "statusCode": 301
+    },
+    {
+      "source": "/capacidades/tecnologias-emergentes",
+      "destination": "/soluciones",
+      "statusCode": 301
     }
   ]
 }

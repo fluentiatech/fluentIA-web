@@ -1,0 +1,25 @@
+/* Lo que comparten el índice y el artículo: la retícula de 5 columnas y la lámina de la ilustración. */
+.reticula-blog {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: calc(var(--space-md) - var(--space-xs));
+  max-width: calc(var(--ancho) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.reticula-blog > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* El negro de la ilustración no es el de la marca: «lighten» lo iguala al fondo. */
+.lamina-tinta {
+  background: var(--color-tinta);
+}
+
+.lamina-tinta img {
+  width: 100%;
+  mix-blend-mode: lighten;
+}

@@ -1,0 +1,207 @@
+---
+/** La cabecera es el índice: las doce frases en tiras sobre un tablón, y cada una salta a su problema. */
+import { Image } from 'astro:assets';
+import hoja from '../../assets/maquina/g/hoja.webp';
+
+interface Props {
+  titular: string;
+  texto: string;
+  grupos: { nombre: string; problemas: { numero: number; titulo: string }[] }[];
+}
+
+const { titular, texto, grupos } = Astro.props;
+---
+
+<section class="tablon" aria-labelledby="soluciones-titulo">
+  <div class="reticula-ficha cabeza">
+    <div class="columna titular">
+      <h1 id="soluciones-titulo">{titular}</h1>
+    </div>
+    <div class="columna entrada">
+      <Image class="hoja" src={hoja} alt="" widths={[200, 345]} sizes="200px" loading="eager" />
+      <p>{texto}</p>
+    </div>
+  </div>
+  <div class="reticula-ficha">
+    {
+      grupos.map((grupo, i) => (
+        <div class="racimo">
+          <div class="columna nombre">
+            <h2 id={`grupo-${i + 1}`}>{grupo.nombre}</h2>
+          </div>
+          <div class="tiras">
+            <ul aria-labelledby={`grupo-${i + 1}`}>
+              {grupo.problemas.map(({ numero, titulo }) => (
+                <li>
+                  <a href={`#problema-${numero}`}>
+                    <span>{numero}</span> {titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .tablon {
+    padding-block: var(--space-lg) calc(var(--space-lg) + var(--space-xs));
+    background: var(--color-rosa-palido);
+  }
+
+  .cabeza .titular {
+    grid-column: 1 / 4;
+  }
+
+  h1 {
+    font-size: min(clamp(2.25rem, 5.2vw, 4.75rem), 11cqi);
+    line-height: 1;
+  }
+
+  .cabeza .entrada {
+    grid-column: 4 / -1;
+    align-self: end;
+  }
+
+  .entrada p {
+    font-size: min(1.25rem, 8vw);
+    line-height: 1.55;
+  }
+
+  /* En el flujo: en escritorio estrecho el texto es alto y, colgada encima, se metía bajo la cabecera. */
+  .entrada .hoja {
+    width: min(200px, 14vw);
+    margin: 0 0 var(--space-xs) auto;
+    rotate: 6deg;
+  }
+
+  .racimo {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    align-items: start;
+    margin-top: var(--space-md);
+    padding-top: calc(var(--space-sm) - 2px);
+    border-top: 14px solid var(--color-tinta);
+  }
+
+  .racimo:first-child {
+    margin-top: calc(var(--space-md) + var(--space-sm));
+  }
+
+  /* Con la clase delante gana al titular de columna de las fichas, que es mucho mayor. */
+  .racimo h2 {
+    font-size: min(1.25rem, 10cqi);
+    line-height: 1.25;
+    letter-spacing: normal;
+  }
+
+  .tiras {
+    container-type: inline-size;
+    grid-column: 2 / -1;
+    min-width: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: calc(var(--space-sm) - 2px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    min-width: 0;
+  }
+
+  a {
+    flex: 1;
+    min-width: 0;
+    padding: calc(var(--space-sm) - 3px) calc(var(--space-sm) + 4px);
+    background: white;
+    font-family: var(--font-subtitulo-family);
+    font-size: min(clamp(1rem, 1.55vw, 1.4rem), 7cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+  }
+
+  span {
+    color: var(--color-rosa);
+  }
+
+  /* El foco de la tira negra se dibuja fuera, sobre rosa pálido: en hueso no se vería. */
+  li:nth-child(2) a:focus-visible {
+    outline-color: var(--color-rosa);
+  }
+
+  li:nth-child(2) a {
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+    rotate: -0.7deg;
+  }
+
+  li:nth-child(2) span {
+    color: var(--color-rosa-vivo);
+  }
+
+  li:nth-child(3) a {
+    background: var(--color-hueso);
+    rotate: 0.6deg;
+  }
+
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 56em) {
+    .tablon {
+      padding-block: calc(var(--space-md) + var(--space-xs));
+    }
+
+    .cabeza .titular,
+    .cabeza .entrada {
+      grid-column: 1 / -1;
+    }
+
+    .cabeza .entrada {
+      margin-top: var(--space-md);
+    }
+
+    .entrada .hoja {
+      display: none;
+    }
+
+    .racimo {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-md);
+    }
+
+    .racimo:first-child {
+      margin-top: var(--space-md);
+    }
+
+    .tiras {
+      grid-column: 1;
+      margin-top: var(--space-xs);
+    }
+
+    ul {
+      gap: 6px;
+    }
+
+    a {
+      padding: 10px calc(var(--space-sm) - 4px);
+    }
+
+    /* Apretadas, giradas se montarían unas sobre otras. */
+    li:nth-child(n) a {
+      rotate: none;
+    }
+  }
+</style>

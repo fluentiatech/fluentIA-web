@@ -1,0 +1,279 @@
+---
+/** Se entra por el problema: una pieza por servicio, cada una con su forma. */
+import { Image } from 'astro:assets';
+import sobre from '../../assets/maquina/g/sobre.webp';
+import type { es } from '../../data/textos/es';
+import Modulo from './Modulo.astro';
+
+interface Props {
+  textos: (typeof es)['paginaServicios']['problemas'];
+  /** El enlace a la lista completa de problemas. */
+  mas?: { texto: string; ruta: string };
+}
+
+const { textos, mas } = Astro.props;
+---
+
+<section class="problemas" aria-labelledby="problemas-titulo">
+  <div class="cabeza">
+    <h2 id="problemas-titulo">{textos.titulo}</h2>
+    <div class="nota">
+      <p>{textos.nota}</p>
+      {mas && <a href={mas.ruta}>{mas.texto}</a>}
+    </div>
+  </div>
+  <div class="muro">
+    {
+      textos.lista.map(({ id, problema, nombre, texto, ruta, ver }) => (
+        <article class={id} data-servicio={id}>
+          <h3>{problema}</h3>
+          <div class="respuesta">
+            <p class="por">
+              {textos.empezar} <b>{nombre}</b>
+            </p>
+            <p>{texto}</p>
+            <a href={ruta}>{ver}</a>
+          </div>
+          <div class="figura">
+            <Modulo servicio={id} sizes={id === 'medida' ? '(max-width: 900px) 150px, 440px' : '(max-width: 900px) 150px, 300px'} />
+            {id === 'web' && <Image class="sobre" src={sobre} alt="" widths={[200, 332]} sizes="(max-width: 900px) 110px, 220px" />}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .problemas {
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-crema);
+  }
+
+  .cabeza,
+  .muro {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    width: 100%;
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .cabeza h2 {
+    grid-column: 1 / 4;
+    min-width: 0;
+  }
+
+  .cabeza .nota {
+    grid-column: 4 / -1;
+    align-self: end;
+    min-width: 0;
+  }
+
+  .muro {
+    row-gap: calc(var(--space-md) - var(--space-xs));
+    margin-top: calc(var(--space-lg) - var(--space-sm));
+  }
+
+  article {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    overflow: clip;
+    padding: calc(var(--space-md) + var(--space-xs));
+  }
+
+  h3 {
+    min-width: 0;
+    font-family: var(--font-titulo-family);
+    font-size: clamp(min(1.5rem, (100vw - 80px) / 10.5), 2.5vw, 2.25rem);
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.1;
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  .respuesta {
+    min-width: 0;
+  }
+
+  .por {
+    margin-bottom: var(--space-xs);
+  }
+
+  b {
+    display: block;
+    font-family: var(--font-subtitulo-family);
+    /* A 320 px, «Automatización» cabe entera. */
+    font-size: min(var(--font-subtitulo-size), (100vw - 80px) / 11.5);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 9px;
+    /* Con la letra al doble a 320 px el nombre no cabe en una línea. */
+    overflow-wrap: anywhere;
+    font-size: min(1em, (100vw - 80px) / 7.6);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .figura {
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Web y tienda: el problema, la respuesta y, debajo, el sobre entrando en la boca. */
+  .web {
+    grid-column: 1 / 4;
+    align-content: space-between;
+    gap: var(--space-md);
+    background: var(--color-rosa-palido);
+  }
+
+  .web .respuesta p {
+    max-width: 46ch;
+  }
+
+  .web .figura {
+    justify-self: end;
+    width: min(300px, 70%);
+    margin-bottom: -24px;
+  }
+
+  .web :global(.sobre) {
+    position: absolute;
+    top: 36%;
+    left: -40%;
+    width: 74%;
+  }
+
+  .automatizacion {
+    grid-column: 4 / -1;
+    align-content: space-between;
+    gap: var(--space-md);
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .automatizacion .respuesta {
+    order: 3;
+  }
+
+  .automatizacion .figura {
+    justify-self: end;
+    width: min(240px, 100%);
+    margin-right: -12px;
+  }
+
+  .ia {
+    grid-column: 1 / 3;
+    align-content: start;
+    gap: calc(var(--space-md) - var(--space-xs));
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .ia .figura {
+    order: -1;
+    justify-self: center;
+    width: min(240px, 100%);
+  }
+
+  .medida {
+    grid-column: 3 / -1;
+    grid-template-columns: 2fr 3fr;
+    column-gap: var(--space-md);
+    align-items: center;
+    background: white;
+  }
+
+  .medida .figura {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .medida h3 {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .medida .respuesta {
+    grid-column: 2;
+    align-self: start;
+    margin-top: var(--space-sm);
+  }
+
+  /* Móvil y tableta; también escritorio con letra muy grande, que en columnas parte palabras. */
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 56em) {
+    .problemas {
+      padding-block: var(--space-lg);
+    }
+
+    .cabeza,
+    .muro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cabeza h2,
+    .cabeza .nota {
+      grid-column: 1;
+    }
+
+    .cabeza .nota {
+      margin-top: var(--space-sm);
+    }
+
+    .muro {
+      row-gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .muro article {
+      grid-column: 1;
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--space-md) - var(--space-xs) - 4px);
+      padding: calc(var(--space-md) - 4px) calc(var(--space-md) - 10px);
+    }
+
+    .muro article h3,
+    .muro article .respuesta {
+      grid-column: 1;
+      margin: 0;
+    }
+
+    .muro article .figura {
+      order: -1;
+      grid-row: auto;
+      grid-column: 1;
+      justify-self: end;
+      width: 150px;
+      margin: 0;
+    }
+
+    .web :global(.sobre) {
+      left: -55%;
+    }
+  }
+
+  /* En tableta la pieza es ancha: el módulo acompaña al texto en lugar de dejar media fila vacía. */
+  @media (min-width: 601px) and (max-width: 900px) and (min-width: 37.5625em) {
+    .muro article {
+      grid-template-columns: minmax(0, 1fr) 190px;
+      align-content: center;
+      column-gap: var(--space-md);
+    }
+
+    .muro article .figura {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      align-self: center;
+      width: 190px;
+    }
+  }
+</style>

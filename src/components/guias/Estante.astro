@@ -1,0 +1,178 @@
+---
+/** En el sector de asesorías: las tres guías como fichas de un estante, una debajo de otra, y el índice. */
+import { Image } from 'astro:assets';
+import '../blog/comun.css';
+import type { Guia } from './tipos';
+
+type Fila = Pick<Guia, 'ruta' | 'resumen' | 'imagen'> & { texto: string };
+
+interface Props {
+  titulo: string;
+  todas: { texto: string; ruta: string };
+  guias: Fila[];
+}
+
+const { titulo, todas, guias } = Astro.props;
+---
+
+<section class="estante" aria-labelledby="estante-titulo">
+  <div class="reticula-blog">
+    <div class="encabezado">
+      <h2 id="estante-titulo">{titulo}</h2>
+      <a class="todas" href={todas.ruta}>{todas.texto}</a>
+    </div>
+    <ul>
+      {
+        guias.map((g) => (
+          <li>
+            <Image src={g.imagen} alt="" widths={[120, 240, 360]} sizes="120px" />
+            <h3>
+              <a href={g.ruta}>{g.texto}</a>
+            </h3>
+            <p>{g.resumen}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .estante {
+    --color-foco: var(--color-hueso);
+
+    padding-block: calc(var(--space-lg) + var(--space-sm));
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .reticula-blog {
+    align-items: center;
+    row-gap: var(--space-md);
+  }
+
+  .encabezado {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-md);
+    overflow-wrap: break-word;
+  }
+
+  .reticula-blog > .encabezado {
+    grid-column: 1 / 3;
+  }
+
+  h2 {
+    font-size: min(clamp(1.5rem, 2.8vw, 2.5rem), 9.5cqi);
+    line-height: 1.12;
+  }
+
+  .todas {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .reticula-blog > ul {
+    grid-column: 3 / -1;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    --color-foco: var(--color-papel-tinta);
+
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-md);
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md);
+    border-top: 14px solid var(--color-tinta);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  li :global(img) {
+    width: 120px;
+    max-height: 100px;
+    object-fit: contain;
+  }
+
+  h3 {
+    min-width: 0;
+    font-size: min(1.25rem, 3.4cqi);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  h3 a {
+    text-decoration-color: var(--color-rosa);
+    text-underline-offset: 6px;
+  }
+
+  li p {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* Ficha estrecha (tableta, móvil o letra grande): el dibujo, el título y debajo lo que cuenta. */
+  @container (max-width: 40em) {
+    h3 {
+      grid-column: 2 / -1;
+      font-size: min(1.25rem, 5cqi);
+    }
+
+    li p {
+      grid-column: 1 / -1;
+    }
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  h3 a:focus-visible::after {
+    outline: var(--trazo-foco) solid var(--color-tinta);
+    outline-offset: calc(-1 * var(--space-xs));
+  }
+
+  @media (max-width: 900px) {
+    .estante {
+      padding-block: var(--space-lg);
+    }
+
+    .reticula-blog > .encabezado,
+    .reticula-blog > ul {
+      grid-column: 1 / -1;
+    }
+
+    li {
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+    }
+
+    li :global(img) {
+      width: 72px;
+    }
+  }
+</style>

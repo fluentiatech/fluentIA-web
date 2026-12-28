@@ -1,0 +1,273 @@
+---
+/** La cabecera de Automatización: los papeles cruzan la máquina de lado a lado, con los mismos datos marcados. */
+import './fichas.css';
+import type { textos as Textos } from '../../data/textos/servicios/automatizacion';
+import type { Diagnostico } from '../../data/textos/tipos';
+import Boton from '../Boton.astro';
+import Modulo from '../servicios/Modulo.astro';
+import Papel from './Papel.astro';
+
+interface Props {
+  cabecera: (typeof Textos)['cabecera'];
+  escena: (typeof Textos)['escena'];
+  diagnostico: Diagnostico;
+}
+
+const { cabecera, escena, diagnostico } = Astro.props;
+const { papeles } = escena;
+---
+
+<div class="portico">
+  <div class="reticula-ficha">
+    <div class="columna titular">
+      <h1>{cabecera.titular}</h1>
+    </div>
+    <div class="columna dicho">
+      <p>{cabecera.texto}</p>
+      <Boton href={diagnostico.ruta} cta="diagnostico">{diagnostico.boton}</Boton>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="cinta" data-escena>
+      <div class="riel" aria-hidden="true"></div>
+      {
+        papeles.map((papel, i) => (
+          <Papel titulo={papel.titulo} rotulo={escena.rotulo} nivel="h2" class={`paso paso-${i + 1}`}>
+            <dl>
+              {escena.campos.map((campo) => (
+                <div>
+                  <dt>{campo.nombre}</dt>
+                  <dd>
+                    <mark class="resaltado">{campo.valor}</mark>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p class="nota">{papel.nota}</p>
+          </Papel>
+        ))
+      }
+      <div class="motor">
+        <Modulo servicio="automatizacion" sizes="(max-width: 900px) 220px, 380px" urgente />
+      </div>
+      <Papel titulo={escena.envio.titulo} rotulo={escena.rotulo} filo="rosa" nivel="h2" class="envio">
+        <p>
+          {escena.envio.texto}{' '}
+          <mark class="resaltado">{escena.envio.marcas[0]}</mark>, <mark class="resaltado">{escena.envio.marcas[1]}</mark>.
+        </p>
+      </Papel>
+    </div>
+  </div>
+</div>
+
+<style>
+  .portico {
+    --color-foco: var(--color-hueso);
+
+    overflow: clip;
+    padding-block: var(--space-lg) calc(var(--space-xl) + var(--space-md));
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .titular {
+    grid-column: 1 / 4;
+  }
+
+  h1 {
+    font-size: min(clamp(2.375rem, 5.4vw, 5rem), 11.5cqi);
+    line-height: 1;
+  }
+
+  .dicho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: end;
+    justify-items: start;
+    grid-column: 4 / -1;
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .dicho p {
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .marco {
+    container-type: inline-size;
+    width: 100%;
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin: calc(var(--space-lg) - var(--space-xs)) auto 0;
+    padding-inline: var(--margen);
+  }
+
+  .cinta {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4fr 5fr 4fr 4fr;
+    align-items: center;
+    gap: calc(var(--space-sm) + 4px);
+  }
+
+  /* La banda por la que viajan, de borde a borde de la ventana. */
+  .riel {
+    position: absolute;
+    top: 50%;
+    right: calc(50% - 50vw);
+    left: calc(50% - 50vw);
+    height: 120px;
+    margin-top: -60px;
+    border-block: 14px solid var(--color-rosa);
+    background: var(--color-grafito);
+  }
+
+  .motor {
+    position: relative;
+    z-index: 3;
+    grid-area: 1 / 2;
+    margin-inline: calc(-1 * (var(--space-md) - var(--space-xs)));
+  }
+
+  .cinta :global(.paso),
+  .cinta :global(.envio) {
+    z-index: 2;
+  }
+
+  .cinta :global(.paso-1) {
+    grid-area: 1 / 1;
+  }
+
+  .cinta :global(.paso-2) {
+    grid-area: 1 / 3;
+    margin-top: calc(-1 * (var(--space-xl) + var(--space-lg)));
+  }
+
+  .cinta :global(.paso-3) {
+    grid-area: 1 / 4;
+    margin-top: calc(-1 * var(--space-lg));
+  }
+
+  .cinta :global(.envio) {
+    position: absolute;
+    right: var(--space-xs);
+    bottom: calc(-1 * var(--space-xl));
+    z-index: 4;
+    width: 250px;
+    rotate: -3deg;
+  }
+
+  .cinta :global(.envio .titulo) {
+    font-size: 1.125rem;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    padding-block: var(--space-xs);
+    border-bottom: 2px solid var(--color-crema);
+  }
+
+  dt {
+    color: var(--color-papel-gris);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: break-word;
+  }
+
+  .nota {
+    margin-top: calc(var(--space-sm) - 4px);
+  }
+
+  /* Sin sitio para cuatro en fila: la banda baja en vertical y los papeles se apilan sobre ella. */
+  @container (max-width: 52em) {
+    .cinta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(var(--space-md) - var(--space-xs));
+    }
+
+    .riel {
+      top: 0;
+      right: auto;
+      bottom: 0;
+      left: 50%;
+      width: 100px;
+      height: auto;
+      margin: 0 0 0 -50px;
+      border: 0;
+      border-inline: 14px solid var(--color-rosa);
+    }
+
+    .cinta :global(.paso),
+    .cinta :global(.envio),
+    .motor {
+      grid-area: auto;
+      margin: 0;
+    }
+
+    .motor {
+      order: -1;
+      justify-self: center;
+      width: 200px;
+      margin-block: var(--space-xs);
+    }
+
+    .cinta :global(.paso-1) {
+      order: -2;
+    }
+
+    .cinta :global(.envio) {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: auto;
+      rotate: -2deg;
+    }
+  }
+
+  /* En tableta, de dos en dos: el pedido entra en la máquina y salen los demás. */
+  @container (min-width: 36em) and (max-width: 52em) {
+    .cinta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-lg);
+    }
+
+    .motor {
+      width: min(240px, 100%);
+    }
+
+    .cinta :global(.envio) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(360px, 100%);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .portico {
+      padding-block: calc(var(--space-md) + var(--space-xs)) var(--space-lg);
+    }
+
+    .titular,
+    .dicho {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      margin-top: var(--space-md);
+    }
+
+    .dicho p {
+      font-size: 1.125rem;
+    }
+
+    .marco {
+      margin-top: var(--space-md);
+    }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+/** La hoja que recibe el cliente tras el diagnóstico. Es un ejemplo y siempre lo dice. */
+import type { HojaRecibida } from '../data/textos/tipos';
+
+interface Props {
+  textos: HojaRecibida;
+  nivel?: 'h2' | 'h3';
+}
+
+const { textos, nivel: Titulo = 'h2' } = Astro.props;
+const { titulo, lineas, rotulo } = textos;
+---
+
+<div class="recibe">
+  <Titulo class="titulo">{titulo}</Titulo>
+  <ul>
+    {lineas.map((linea) => <li>{linea}</li>)}
+  </ul>
+  <p class="rotulo">{rotulo}</p>
+</div>
+
+<style>
+  .recibe {
+    container-type: inline-size;
+    padding: calc(var(--space-md) + var(--space-xs)) var(--space-md) var(--space-md);
+    /* Blanco puro, como la hoja de los logos del pie. */
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .titulo {
+    margin-bottom: var(--space-md);
+    font-family: var(--font-titulo-family);
+    /* El tope por el ancho de la hoja (cqi) evita que «haríamos» se parta con la letra ampliada. */
+    font-size: min(clamp(1.25rem, 2.1vw, 1.875rem), 100cqi / 6.4);
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.15;
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  ul {
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    margin-bottom: var(--space-sm);
+    padding-left: var(--space-md);
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-rosa);
+  }
+
+  .rotulo {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    font-size: var(--font-pie-size);
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .recibe {
+      padding: var(--space-md) calc(var(--space-md) - var(--space-xs)) var(--space-md);
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+/** Diego en /contacto, en la cabecera del formulario: foto, nombre, dónde trabaja y las preguntas. */
+import type { nosotros } from '../../data/textos/nosotros';
+import FotoDiego from './FotoDiego.astro';
+
+interface Props {
+  foto: (typeof nosotros)['foto'];
+  lugar: { titulo: string; texto: string };
+  enlace: { texto: string; ruta: string };
+}
+
+const { foto, lugar, enlace } = Astro.props;
+---
+
+<div class="ficha" data-diego>
+  <FotoDiego alt={foto.alt} ancho={128} />
+  <div>
+    <p>
+      <b>{foto.nombre}</b>
+      <span>{foto.cargo}</span>
+    </p>
+    <p class="lugar">
+      <span>{lugar.titulo}</span>
+      <span>{lugar.texto}</span>
+    </p>
+    <a href={enlace.ruta}>{enlace.texto}</a>
+  </div>
+</div>
+
+<style>
+  .ficha {
+    display: flex;
+    /* Con la letra al doble, el nombre baja bajo la foto. */
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  .ficha > div {
+    flex: 1 1 10rem;
+    min-width: 0;
+  }
+
+  .lugar {
+    margin-top: var(--space-xs);
+    line-height: 1.35;
+  }
+
+  .ficha :global(.foto) {
+    flex: none;
+    width: 128px;
+  }
+
+  b,
+  span {
+    display: block;
+  }
+
+  b {
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  span::first-letter {
+    text-transform: uppercase;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  @media (max-width: 760px) {
+    .ficha {
+      align-items: flex-start;
+    }
+
+    .ficha :global(.foto) {
+      width: 104px;
+    }
+  }
+</style>

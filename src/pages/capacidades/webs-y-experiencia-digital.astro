@@ -1,0 +1,305 @@
+---
+// Lámina «ficha-web». Textos: docs/textos/web-y-tienda.md.
+import '../../components/fichas/fichas.css';
+import { Image } from 'astro:assets';
+import montada from '../../assets/maquina/carteles/montada-1393.webp';
+import montadaGrande from '../../assets/maquina/carteles/montada-2488.webp';
+import entrada from '../../assets/maquina/g/entrada.webp';
+import sobre from '../../assets/maquina/g/sobre.webp';
+import Boton from '../../components/Boton.astro';
+import CierreFicha from '../../components/fichas/CierreFicha.astro';
+import Conexiones from '../../components/fichas/Conexiones.astro';
+import Recoge from '../../components/fichas/Recoge.astro';
+import Traslado from '../../components/fichas/Traslado.astro';
+import Base from '../../layouts/Base.astro';
+import { TEXTOS } from '../../data/textos';
+import { RUTAS } from '../../lib/rutas';
+import type { Idioma } from '../../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, fichas, web: textos, enlaces } = TEXTOS[idioma];
+const { articuloWeb } = enlaces;
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.web[idioma]}>
+  <div class="portico">
+    <!-- La boca a sangre, con el sobre entrando. -->
+    <div class="boca" aria-hidden="true">
+      <div class="pieza">
+        <Image src={entrada} alt="" widths={[360, 558]} sizes="(max-width: 900px) 220px, 500px" quality="high" loading="eager" />
+        <Image class="sobre" src={sobre} alt="" widths={[200, 332]} sizes="(max-width: 900px) 140px, 300px" loading="eager" />
+      </div>
+    </div>
+    <div class="reticula-ficha">
+      <div class="columna dicho">
+        <h1>{textos.cabecera.titular}</h1>
+        <p>{textos.cabecera.texto}</p>
+        <Boton href={es.diagnostico.ruta} variante="sobre-claro" cta="diagnostico">{es.diagnostico.boton}</Boton>
+      </div>
+    </div>
+  </div>
+
+  <Traslado escena={textos.escena} />
+  <Recoge textos={textos.recoge} escena={textos.escena} />
+
+  <section class="banda-ficha arreglar" aria-labelledby="arreglar-titulo">
+    <div class="reticula-ficha">
+      <div class="columna titulo">
+        <h2 id="arreglar-titulo">{textos.arreglar.titulo}</h2>
+        <Image class="carta" src={sobre} alt="" widths={[200, 332]} sizes="300px" />
+      </div>
+      <div class="parrafos">
+        {textos.arreglar.parrafos.map((p) => <p>{p}</p>)}
+        {articuloWeb && <a class="leer" href={articuloWeb.ruta}>{articuloWeb.texto}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="banda-ficha incluye" aria-labelledby="incluye-titulo">
+    <div class="reticula-ficha">
+      <div class="columna titulo">
+        <h2 id="incluye-titulo">{textos.incluye.titulo}</h2>
+        <Image class="modulo" src={entrada} alt="" widths={[360, 558]} sizes="220px" />
+      </div>
+      <ul>
+        {
+          textos.incluye.lista.map((punto) => (
+            <li>
+              <b>{punto.nombre}</b> {punto.texto}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Conexiones titulo={textos.conexiones.titulo} lista={textos.conexiones.lista} destinos={fichas} fondo="grafito" />
+
+  <CierreFicha
+    titulo={textos.cierre.titulo}
+    texto={textos.cierre.texto}
+    diagnostico={es.diagnostico}
+    enlace={enlaces.solucionesFicha}
+    figura="maquina"
+  >
+    <Image src={montadaGrande} alt="" widths={[montada.width, montadaGrande.width]} sizes="(max-width: 900px) 100vw, 700px" />
+  </CierreFicha>
+</Base>
+
+<style>
+  .portico {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: clip;
+    min-height: min(700px, calc(100svh - var(--cabecera-alto)));
+    padding-block: var(--space-lg);
+    background: var(--color-rosa-palido);
+  }
+
+  .boca {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+  }
+
+  .pieza {
+    position: absolute;
+    top: 2%;
+    right: 12%;
+    height: 108%;
+    aspect-ratio: 558 / 872;
+  }
+
+  .pieza :global(img) {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .pieza :global(.sobre) {
+    position: absolute;
+    top: 38%;
+    left: -10%;
+    width: 60%;
+    height: auto;
+  }
+
+  .dicho {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    grid-column: 3 / -1;
+    gap: var(--space-md);
+  }
+
+  h1 {
+    font-size: min(clamp(2.375rem, 5.2vw, 4.625rem), 10.5cqi);
+    line-height: 1.02;
+  }
+
+  .dicho p {
+    max-width: 52ch;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .arreglar {
+    background: var(--color-hueso);
+  }
+
+  .arreglar .titulo,
+  .incluye .titulo {
+    grid-column: 1 / 3;
+  }
+
+  .carta {
+    width: min(80%, 332px);
+    margin: var(--space-lg) auto 0;
+    rotate: -6deg;
+  }
+
+  .parrafos {
+    grid-column: 3 / -1;
+  }
+
+  .parrafos p {
+    margin-bottom: var(--space-sm);
+    font-size: 1.1875rem;
+  }
+
+  .leer {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .incluye {
+    background: var(--color-rosa-palido);
+  }
+
+  .modulo {
+    width: min(52%, 220px);
+    margin: var(--space-md) auto 0;
+  }
+
+  .incluye ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+    align-content: start;
+    grid-column: 3 / -1;
+    column-gap: calc(var(--space-md) + var(--space-xs));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .incluye li {
+    container-type: inline-size;
+    min-width: 0;
+    padding: var(--space-sm) 0 var(--space-md);
+    border-top: 14px solid var(--color-tinta);
+  }
+
+  .incluye b {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.25;
+  }
+
+  @media (max-width: 900px) {
+    .portico {
+      display: block;
+      min-height: 0;
+      padding: 0 0 calc(var(--space-lg) - var(--space-xs));
+    }
+
+    .boca {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      margin-bottom: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .pieza {
+      top: 6%;
+      right: 18%;
+      height: 125%;
+    }
+
+    .pieza :global(.sobre) {
+      top: 36%;
+      left: -26%;
+      width: 68%;
+    }
+
+    .dicho {
+      grid-column: 1 / -1;
+      gap: var(--space-sm);
+    }
+
+    .dicho p {
+      font-size: 1.125rem;
+    }
+
+    .arreglar .titulo,
+    .incluye .titulo,
+    .parrafos,
+    .incluye ul {
+      grid-column: 1 / -1;
+    }
+
+    .carta {
+      margin-top: var(--space-md);
+    }
+
+    .parrafos {
+      margin-top: var(--space-md);
+    }
+
+    .modulo {
+      display: none;
+    }
+
+    .incluye ul {
+      margin-top: var(--space-md);
+    }
+  }
+
+  /* En tableta la boca va al lado del texto: apilada dejaba media fila vacía. */
+  @media (min-width: 601px) and (max-width: 900px) {
+    .portico {
+      display: flex;
+      min-height: 560px;
+      padding-block: var(--space-lg);
+    }
+
+    .boca {
+      position: absolute;
+      width: 40%;
+      height: auto;
+      margin: 0;
+    }
+
+    .pieza {
+      top: 14%;
+      right: 6%;
+      height: 92%;
+    }
+
+    .dicho {
+      grid-column: 3 / -1;
+    }
+  }
+</style>

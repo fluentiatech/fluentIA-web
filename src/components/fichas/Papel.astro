@@ -1,0 +1,55 @@
+---
+/** Una hoja suelta de la demostración: pedido, albarán, factura o aviso. */
+import Ejemplo from './Ejemplo.astro';
+
+interface Props {
+  /** Sin título, la hoja es solo lo que lleva dentro. */
+  titulo?: string;
+  rotulo: string;
+  filo?: 'tinta' | 'rosa';
+  /** Antes del primer h2 de la página el título es h2: sin saltos de h1 a h3. Se ve igual. */
+  nivel?: 'h2' | 'h3';
+  class?: string;
+}
+
+const { titulo, rotulo, filo = 'tinta', nivel: Titulo = 'h3', class: clase } = Astro.props;
+---
+
+<div class:list={['papel', filo, clase]}>
+  {titulo && <Titulo class="titulo">{titulo}</Titulo>}
+  <slot />
+  <div class="pie-papel">
+    <Ejemplo texto={rotulo} />
+  </div>
+</div>
+
+<style>
+  .papel {
+    container-type: inline-size;
+    position: relative;
+    min-width: 0;
+    padding: var(--space-md) calc(var(--space-md) - var(--space-xs));
+    padding-top: calc(var(--space-md) - var(--space-xs));
+    border-top: 14px solid var(--color-tinta);
+    /* Blanco puro, como la hoja de los logos del pie. */
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .rosa {
+    border-top-color: var(--color-rosa);
+  }
+
+  .titulo {
+    margin-bottom: calc(var(--space-sm) - 2px);
+    font-family: var(--font-subtitulo-family);
+    font-size: min(clamp(1.125rem, 1.7vw, var(--font-subtitulo-size)), 12cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+    letter-spacing: normal;
+  }
+
+  .pie-papel {
+    margin-top: calc(var(--space-sm) - 2px);
+  }
+</style>

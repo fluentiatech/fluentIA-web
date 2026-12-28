@@ -1,0 +1,655 @@
+---
+import { Image } from 'astro:assets';
+import engranaje from '../assets/maquina/g/engranaje.webp';
+import engranajeGrande from '../assets/maquina/engranaje-grande.webp';
+import entrada from '../assets/maquina/g/entrada.webp';
+import lente from '../assets/maquina/g/lente.webp';
+import rodillos from '../assets/maquina/g/rodillos.webp';
+import rueda from '../assets/maquina/g/rueda.webp';
+import sobre from '../assets/maquina/g/sobre.webp';
+import type { es } from '../data/textos/es';
+
+interface Props {
+  textos: (typeof es)['inicio']['servicios'];
+}
+
+const { textos } = Astro.props;
+const { web, automatizacion, ia, medida, ejemplo } = textos;
+---
+
+<!--
+  Los cuatro módulos de la máquina, uno por servicio, encajados entre sí: la pestaña de arriba de cada bloque
+  lleva el color del anterior.
+-->
+<section id="servicios" class="servicios" aria-labelledby="servicios-titulo">
+  <div class="bloque web" data-servicio="web">
+    <div class="reticula">
+      <div class="intro">
+        <h2 id="servicios-titulo">{textos.titulo}</h2>
+        <p>{textos.entradilla}</p>
+      </div>
+      <div class="pieza">
+        <Image class="modulo" src={entrada} alt="" widths={[360, 558]} sizes="(max-width: 760px) 230px, 40vw" quality="high" />
+        <Image class="sobre" src={sobre} alt="" widths={[200, 332]} sizes="(max-width: 760px) 130px, 22vw" quality="high" />
+      </div>
+      <div class="caja">
+        <h3>{web.nombre}</h3>
+        <p>{web.texto}</p>
+        <a class="ver" href={web.ruta}>{web.ver}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque automatizacion" data-servicio="automatizacion">
+    <span class="enganche" aria-hidden="true"></span>
+    <Image class="gran" src={engranajeGrande} alt="" widths={[480, 900]} sizes="(max-width: 760px) 125vw, 900px" />
+    <span class="chica" aria-hidden="true">
+      <Image src={rueda} alt="" widths={[260, 480]} sizes="230px" quality="high" />
+      <Image class="eje" src={engranaje} alt="" widths={[160, 320]} sizes="145px" quality="high" />
+    </span>
+    <div class="reticula">
+      <div class="dicho">
+        <h3>{automatizacion.nombre}</h3>
+        <p>{automatizacion.texto}</p>
+        <a class="ver" href={automatizacion.ruta}>{automatizacion.ver}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque ia" data-servicio="ia">
+    <span class="enganche" aria-hidden="true"></span>
+    <div class="reticula">
+      <h3>{ia.nombre}</h3>
+      <Image class="modulo" src={lente} alt="" widths={[360, 628]} sizes="(max-width: 760px) 230px, 370px" quality="high" />
+      <div class="detalle">
+        <p>{ia.texto}</p>
+        <a class="ver" href={ia.ruta}>{ia.ver}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque medida" data-servicio="medida">
+    <span class="enganche" aria-hidden="true"></span>
+    <div class="reticula">
+      <h3>
+        {
+          medida.nombre.map((linea) => (
+            <Fragment>
+              <span>{linea}</span>{' '}
+            </Fragment>
+          ))
+        }
+      </h3>
+      <div class="detalle">
+        <p>{medida.texto}</p>
+        <a class="ver" href={medida.ruta}>{medida.ver}</a>
+      </div>
+    </div>
+    <div class="paso">
+      <ul class="hojas">
+        {ejemplo.hojas.map((hoja) => <li translate="no">{hoja}</li>)}
+      </ul>
+      <Image class="modulo" src={rodillos} alt="" widths={[360, 630]} sizes="(max-width: 760px) 210px, 340px" quality="high" />
+      <div class="pantalla">
+        <div>
+          <p class="nombre">{ejemplo.titulo}</p>
+          <p>{ejemplo.texto}</p>
+          <p class="rotulo">{ejemplo.rotulo}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicios {
+    /* «cqw» es aquí el ancho de la página: lo que sangra hasta el borde lo mide con --lado. */
+    container-type: inline-size;
+  }
+
+  .bloque {
+    --lado: max(var(--margen), calc((100cqw - var(--ancho)) / 2));
+
+    position: relative;
+    overflow: clip;
+  }
+
+  /* Las cinco columnas de la marca, con 24 px de separación. */
+  .reticula {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  /* La pestaña con la que cada módulo se engancha al anterior. */
+  .enganche {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: 220px;
+    height: 44px;
+  }
+
+  h3 {
+    font-family: var(--font-titulo-family);
+    font-weight: var(--font-titulo-weight);
+    line-height: var(--font-titulo-line-height);
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  .ver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-sm);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Web y tienda */
+  .web {
+    padding-top: var(--space-xl);
+    background: var(--color-crema);
+  }
+
+  .web .pieza {
+    position: relative;
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+    align-self: end;
+    margin-bottom: -6px;
+  }
+
+  .web .modulo {
+    width: 96%;
+    margin-left: auto;
+  }
+
+  .web .sobre {
+    position: absolute;
+    top: 38%;
+    left: -6%;
+    width: 56%;
+  }
+
+  .web .intro {
+    grid-column: 3 / -1;
+    grid-row: 1;
+  }
+
+  .web h2 {
+    font-size: clamp(min(2.125rem, (100vw - 40px) / 10.1), 4.6vw, 4.375rem);
+  }
+
+  .web .intro p {
+    max-width: 44ch;
+    margin-top: var(--space-md);
+    font-size: 1.25rem;
+  }
+
+  .caja {
+    grid-column: 3 / -1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: var(--space-lg);
+    margin-right: calc(-1 * var(--lado));
+    padding: 48px var(--space-sm) 48px 48px;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .caja h3 {
+    color: var(--color-rosa-vivo);
+    font-size: clamp(3rem, 6vw, var(--font-display-size));
+  }
+
+  .caja p {
+    max-width: 34ch;
+    margin-top: var(--space-md);
+    font-size: 1.375rem;
+    line-height: 1.5;
+  }
+
+  /* Automatización */
+  .automatizacion {
+    display: grid;
+    align-items: center;
+    min-height: 660px;
+    padding-block: var(--space-lg);
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .automatizacion .enganche {
+    left: 12%;
+    background: var(--color-crema);
+  }
+
+  .automatizacion .dicho {
+    grid-column: 1 / 4;
+  }
+
+  .automatizacion h3 {
+    /* El tope por ancho solo actúa con la letra ampliada: «Automatización» cabe en sus tres columnas. */
+    font-size: min(clamp(2.125rem, 4.7vw, 4.375rem), 5.1vw);
+  }
+
+  .automatizacion p {
+    max-width: 28ch;
+    margin-top: var(--space-md);
+    font-size: 1.375rem;
+    line-height: 1.5;
+  }
+
+  /* A partir de la cuarta columna: el nombre nunca pisa los dientes. */
+  .gran {
+    position: absolute;
+    top: -70px;
+    left: 61%;
+    width: min(62vw, 900px);
+    max-width: none;
+  }
+
+  .chica {
+    position: absolute;
+    bottom: -6px;
+    left: calc(61% - 190px);
+    z-index: 1;
+    width: 230px;
+  }
+
+  .chica img {
+    width: 100%;
+  }
+
+  .chica .eje {
+    position: absolute;
+    top: 27.9%;
+    left: 2.15%;
+    width: 62.7%;
+  }
+
+  /* IA */
+  .ia {
+    padding-top: var(--space-xl);
+    background: var(--color-rosa-palido);
+  }
+
+  .ia .enganche {
+    left: 62%;
+    background: var(--color-grafito);
+  }
+
+  .ia h3 {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    align-self: center;
+    padding-bottom: var(--space-lg);
+    color: var(--color-rosa);
+    font-family: var(--font-display-family);
+    font-size: min(27vw, 390px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+
+  /* Invade las letras, no el texto. */
+  .ia .modulo {
+    position: relative;
+    z-index: 1;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
+    justify-self: end;
+    width: 135%;
+    max-width: 370px;
+    margin-bottom: -8px;
+  }
+
+  .ia .detalle {
+    grid-column: 4 / -1;
+    grid-row: 1;
+    align-self: center;
+    padding-bottom: var(--space-lg);
+    padding-left: var(--space-md);
+  }
+
+  .ia p {
+    max-width: 18ch;
+    font-family: var(--font-subtitulo-family);
+    /* El tope por ancho solo actúa con la letra ampliada: sin él, «documentos» se salía. */
+    font-size: min(clamp(1.5rem, 2.5vw, 2.25rem), 3.5vw);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.2;
+  }
+
+  /* En «AI» la letra estrecha va al final: el módulo se aparta para que la palabra se lea entera. */
+  @media (min-width: 761px) and (min-width: 32.01em) {
+    .ia .modulo:lang(en) {
+      translate: min(2.5vw, 36px) 0;
+    }
+  }
+
+  /* Programas a medida */
+  .medida {
+    padding-top: var(--space-xl);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .medida .enganche {
+    left: 30%;
+    background: var(--color-rosa-palido);
+  }
+
+  .medida h3 {
+    grid-column: 1 / 4;
+    font-size: clamp(2.125rem, 5.4vw, 5rem);
+  }
+
+  .medida h3 span {
+    display: block;
+  }
+
+  .medida .detalle {
+    grid-column: 4 / -1;
+    align-self: end;
+  }
+
+  .medida .detalle p {
+    max-width: 28ch;
+    font-size: 1.375rem;
+    line-height: 1.5;
+  }
+
+  .paso {
+    position: relative;
+    height: 540px;
+    margin-top: var(--space-xs);
+  }
+
+  .paso .modulo {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    z-index: 2;
+    width: 340px;
+    translate: -50% 0;
+  }
+
+  /* Las hojas de cálculo entran por la izquierda y sale una sola pantalla por la derecha. */
+  .hojas,
+  .pantalla {
+    position: absolute;
+    top: 214px;
+    bottom: 110px;
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    color: var(--color-papel-tinta);
+  }
+
+  .hojas {
+    right: calc(50% + 40px);
+    left: 0;
+    z-index: 3;
+  }
+
+  .hojas li {
+    justify-self: end;
+    width: 78%;
+    margin-right: 110px;
+    padding: 10px var(--space-md);
+    background: var(--color-hueso);
+    font-weight: 700;
+  }
+
+  .hojas li:nth-child(2) {
+    width: 66%;
+    margin-right: 140px;
+  }
+
+  .hojas li:nth-child(3) {
+    width: 72%;
+    margin-right: 124px;
+  }
+
+  .pantalla {
+    right: 0;
+    left: calc(50% + 40px);
+    z-index: 1;
+  }
+
+  .pantalla > div {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 190px;
+    padding: var(--space-md) var(--lado) var(--space-md) 150px;
+    background: var(--color-hueso);
+  }
+
+  .pantalla .nombre {
+    font-family: var(--font-subtitulo-family);
+    font-size: var(--font-subtitulo-size);
+    font-weight: var(--font-subtitulo-weight);
+  }
+
+  .pantalla .rotulo {
+    margin-top: var(--space-sm);
+    padding: 2px 10px;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    font-size: var(--font-pie-size);
+    font-weight: 700;
+  }
+
+  @media (min-width: 761px) and (max-width: 1199px) {
+    .chica {
+      display: none;
+    }
+
+    .paso .modulo {
+      width: 260px;
+    }
+
+    .ia .detalle {
+      padding-left: var(--space-xs);
+    }
+
+    .hojas li,
+    .hojas li:nth-child(n) {
+      justify-self: stretch;
+      width: auto;
+      margin: 0 100px 0 max(var(--space-md), env(safe-area-inset-left, 0px));
+      padding-inline: 12px;
+    }
+
+    .pantalla > div {
+      padding-right: max(var(--space-md), env(safe-area-inset-right, 0px));
+      padding-left: 104px;
+    }
+
+    .pantalla .nombre {
+      font-size: min(var(--font-subtitulo-size), 3.5vw);
+    }
+  }
+
+  /* En tableta la caja sangra casi sin margen: el nombre y el texto se separan del borde. */
+  @media (min-width: 761px) and (max-width: 960px) {
+    .caja {
+      padding-right: var(--lado);
+      padding-left: var(--space-md);
+    }
+  }
+
+  /* Móvil; también tableta con letra muy grande, que en columnas parte «Automatización» y «tienda». */
+  @media (max-width: 760px), (min-width: 761px) and (max-width: 32em) {
+    .reticula {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reticula > * {
+      grid-column: 1 / -1 !important;
+    }
+
+    .enganche {
+      width: 120px;
+      height: 24px;
+    }
+
+    .web {
+      padding-top: 72px;
+    }
+
+    .web h2 {
+      font-size: min(2.125rem, (100vw - 40px) / 10.1);
+    }
+
+    .web .pieza {
+      grid-row: 2;
+      justify-self: center;
+      width: 230px;
+      margin-top: var(--space-md);
+    }
+
+    .caja {
+      grid-row: 3;
+      margin-inline: calc(-1 * var(--margen));
+      padding: 40px var(--margen) 56px;
+    }
+
+    .caja h3,
+    .automatizacion h3,
+    .medida h3 {
+      /* Se descuenta el margen real: con letra grande, a media anchura es mayor de 20 px. */
+      font-size: min(2.125rem, (100vw - 2 * var(--margen)) / 10.1);
+    }
+
+    .caja p,
+    .automatizacion p,
+    .medida .detalle p {
+      font-size: 1.1875rem;
+    }
+
+    .automatizacion {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-block: 72px 48px;
+    }
+
+    .automatizacion .reticula {
+      order: -1;
+    }
+
+    .gran {
+      position: relative;
+      top: 0;
+      left: 0;
+      align-self: flex-start;
+      width: 125%;
+      margin: var(--space-md) 0 0 22%;
+    }
+
+    .chica {
+      display: none;
+    }
+
+    .ia {
+      padding-top: 56px;
+    }
+
+    .ia h3 {
+      grid-row: 1;
+      padding: 0;
+      font-size: min(52vw, 400px);
+      text-align: center;
+    }
+
+    .ia .modulo {
+      grid-row: 2;
+      justify-self: center;
+      width: 230px;
+      margin: -10vw 0 var(--space-md);
+    }
+
+    .ia .detalle {
+      grid-row: 3;
+      padding-left: 0;
+    }
+
+    .ia p {
+      max-width: none;
+      font-size: min(1.5rem, 10vw);
+    }
+
+    .medida {
+      padding-top: 72px;
+    }
+
+    .medida .detalle {
+      margin-top: var(--space-sm);
+    }
+
+    .paso {
+      height: auto;
+      margin-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+
+    .paso .modulo {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      width: 210px;
+      margin-inline: auto;
+      translate: none;
+    }
+
+    .hojas,
+    .pantalla {
+      position: static;
+    }
+
+    .hojas {
+      margin-bottom: -12px;
+      padding-inline: var(--margen);
+    }
+
+    .hojas li,
+    .hojas li:nth-child(n) {
+      justify-self: stretch;
+      width: auto;
+      margin: 0;
+    }
+
+    .pantalla {
+      margin: var(--space-sm) var(--margen) 0;
+      border-top: 14px solid var(--color-rosa);
+    }
+
+    .pantalla > div {
+      min-height: 0;
+      padding: var(--space-md) var(--margen);
+    }
+  }
+  /* En tableta, el engranaje de móvil a todo el ancho ocuparía más de una pantalla. */
+  @media (min-width: 761px) and (max-width: 32em) {
+    .gran {
+      width: 70%;
+      margin-left: auto;
+    }
+  }
+</style>

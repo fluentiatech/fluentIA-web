@@ -1,0 +1,75 @@
+---
+/** Un problema: la frase con su número, qué podemos hacer, quién lo resuelve y el enlace. */
+interface Props {
+  numero: number;
+  titulo: string;
+  texto: string;
+  loResuelve: string;
+  resuelve: { nombre: string; resto: string };
+  destino: { ruta: string; ver: string };
+}
+
+const { numero, titulo, texto, loResuelve, resuelve, destino } = Astro.props;
+---
+
+<div class="problema" id={`problema-${numero}`} data-problema={numero}>
+  <h3><span class="num">{numero}</span> {titulo}</h3>
+  <p>{texto}</p>
+  <p class="resuelve">{loResuelve} <b>{resuelve.nombre}</b>{resuelve.resto}</p>
+  <a href={destino.ruta}>{destino.ver}</a>
+</div>
+
+<style>
+  .problema {
+    container-type: inline-size;
+    min-width: 0;
+    scroll-margin-top: var(--space-md);
+  }
+
+  h3 {
+    margin-bottom: calc(var(--space-sm) - 4px);
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 8.4cqi);
+    line-height: 1.18;
+  }
+
+  .num {
+    display: inline-block;
+    min-width: 1.7em;
+    padding-inline: 0.2em;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    text-align: center;
+  }
+
+  p {
+    max-width: 58ch;
+  }
+
+  .resuelve {
+    margin-top: calc(var(--space-sm) - 4px);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: 6px;
+  }
+
+  @container (max-width: 14em) {
+    p,
+    a {
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+
+  /* La barra de grupos (52 px) queda debajo de la cabecera: el salto y el foco le dejan sitio. */
+  @media (max-width: 760px) {
+    .problema,
+    a {
+      scroll-margin-top: calc(52px + var(--space-xs));
+    }
+  }
+</style>

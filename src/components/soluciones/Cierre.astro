@@ -1,0 +1,27 @@
+---
+/** El cierre compartido, con la ranura y la hoja en la unión con la pantalla de la oficina. */
+import '../fichas/fichas.css';
+import type { Diagnostico } from '../../data/textos/tipos';
+import CierreFicha from '../fichas/CierreFicha.astro';
+import SalidaHoja from '../fichas/SalidaHoja.astro';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  titulo: string;
+  texto: string;
+  diagnostico: Diagnostico;
+}
+---
+
+<div class="cierre-soluciones">
+  <Ranura class="ranura-hoja" hoja />
+  <CierreFicha {...Astro.props}>
+    <SalidaHoja />
+  </CierreFicha>
+</div>
+
+<style>
+  .cierre-soluciones {
+    position: relative;
+  }
+</style>

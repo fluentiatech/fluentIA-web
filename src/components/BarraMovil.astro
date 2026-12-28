@@ -1,0 +1,125 @@
+---
+import { enlaceWhatsApp, telefono } from '../data/contacto';
+import type { es } from '../data/textos/es';
+import type { Idioma } from '../lib/seo';
+import Menu from './Menu.astro';
+
+interface Props {
+  textos: typeof es;
+  idioma: Idioma;
+  ruta: string;
+  /** Se quita donde la página ya ofrece WhatsApp: la barra no tapa el formulario con un segundo acceso. */
+  accesoWhatsapp?: boolean;
+}
+
+const { textos, idioma, ruta, accesoWhatsapp = true } = Astro.props;
+---
+
+<section class="barra" aria-label={textos.contacto} data-barra-movil data-opaco>
+  <Menu id="menu-movil" clase="menu-barra" textos={textos} idioma={idioma} ruta={ruta} />
+  {
+    accesoWhatsapp && (
+      <a class="whatsapp" href={enlaceWhatsApp(textos.diagnostico.mensaje)}>{textos.whatsapp} <span translate="no">{telefono(idioma)}</span></a>
+    )
+  }
+</section>
+
+<style>
+  .barra {
+    --color-foco: var(--color-hueso);
+
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 6;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--barra);
+    padding-inline: max(var(--space-sm), env(safe-area-inset-left, 0px)) max(var(--space-sm), env(safe-area-inset-right, 0px));
+    /* El alto ya cuenta este hueco: el borde de gestos del teléfono queda bajo el fondo, sin controles. */
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 6px solid var(--color-rosa);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .whatsapp {
+    display: inline-flex;
+    /* Si no cabe en una línea (letra al doble), el número baja a la segunda. */
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: var(--space-sm);
+    line-height: 1.2;
+    text-align: center;
+    background: var(--color-hueso);
+    color: var(--color-tinta);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .whatsapp:focus-visible {
+    outline-color: var(--color-hueso);
+  }
+
+  @media (max-width: 760px) {
+    .barra {
+      display: flex;
+    }
+  }
+
+  /* Con letra muy grande, a 375 o 390 px el número necesita todo el ancho. Con letra normal no se cumple nunca. */
+  @media (min-width: 361px) and (max-width: 20em) {
+    .barra {
+      gap: var(--space-xs);
+      padding-inline: max(var(--space-xs), env(safe-area-inset-left, 0px)) max(var(--space-xs), env(safe-area-inset-right, 0px));
+    }
+
+    .whatsapp {
+      padding-inline: var(--space-xs);
+    }
+
+    /* En inglés el número lleva prefijo: entero en su línea, para no salirse de la barra. */
+    .whatsapp:lang(en) {
+      font-size: min(1em, 6vw);
+    }
+
+    .whatsapp:lang(en) span {
+      white-space: nowrap;
+    }
+  }
+
+  /* A 320 px, el menú y el número caben enteros. */
+  @media (max-width: 360px) {
+    .barra {
+      gap: var(--space-xs);
+      padding-inline: max(var(--space-xs), env(safe-area-inset-left, 0px)) max(var(--space-xs), env(safe-area-inset-right, 0px));
+      font-size: var(--font-pie-size);
+    }
+
+    .whatsapp {
+      padding-inline: var(--space-xs);
+    }
+  }
+
+  /* Móvil con la letra grande: crece hasta donde cabe en los 72 px de la barra. */
+  @media (max-width: 19em) {
+    .barra {
+      font-size: min(var(--font-pie-size), 6.25vw);
+    }
+  }
+
+  @media print {
+    .barra {
+      display: none;
+    }
+  }
+</style>

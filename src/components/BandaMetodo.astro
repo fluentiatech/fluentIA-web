@@ -1,0 +1,206 @@
+---
+/** La banda del método en la portada: los cuatro pasos escritos en la hoja (lámina «metodo-a-banda»). */
+import { Image } from 'astro:assets';
+import salida from '../assets/maquina/g/salida.webp';
+import type { es } from '../data/textos/es';
+import Ranura from './Ranura.astro';
+
+interface Props {
+  textos: (typeof es)['inicio']['metodo'];
+}
+
+const { textos } = Astro.props;
+---
+
+<section id="metodo" class="metodo" aria-labelledby="metodo-titulo">
+  <div class="reticula">
+    <div class="dicho">
+      <h2 id="metodo-titulo">{textos.titulo}</h2>
+      <a href={textos.ruta}>{textos.enlace}</a>
+      <Image class="bandeja" src={salida} alt="" widths={[330, 660]} sizes="330px" quality="high" />
+    </div>
+    <div class="salida">
+      <Ranura class="ranura" />
+      <ol>
+        {
+          textos.pasos.map((paso, i) => (
+            <li data-paso={i + 1}>
+              <h3>{paso.titulo}</h3>
+              <p>{paso.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .metodo {
+    --color-foco: var(--color-papel-tinta);
+
+    overflow: clip;
+    padding-block: calc(var(--space-lg) + var(--space-sm));
+    background: var(--color-rosa-palido);
+    color: var(--color-papel-tinta);
+  }
+
+  /* Las cinco columnas de la marca, con 24 px de separación. */
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .dicho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    grid-column: 1 / 3;
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: clamp(min(1.875rem, (100vw - 40px) / 10.1), 3.1vw, 2.75rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-sm);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .bandeja {
+    width: min(330px, 100%);
+    margin-top: auto;
+    margin-bottom: -12px;
+  }
+
+  .salida {
+    grid-column: 3 / -1;
+    min-width: 0;
+  }
+
+  ol {
+    margin: 0 var(--space-sm) 0 var(--space-sm);
+    padding: var(--space-sm) clamp(var(--space-sm), 3vw, 40px);
+    /* Blanco puro, como la hoja de los logos del pie. */
+    background: white;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: calc(var(--space-md) - var(--space-xs));
+    align-items: center;
+    padding-block: calc(var(--space-md) - 4px);
+  }
+
+  /* Cada paso entra un poco más que el anterior. */
+  li:nth-child(2) {
+    padding-left: 3vw;
+  }
+
+  li:nth-child(3) {
+    padding-left: 6vw;
+  }
+
+  li:nth-child(4) {
+    padding-left: 9vw;
+  }
+
+  @media (min-width: 1360px) {
+    li:nth-child(2) {
+      padding-left: 40px;
+    }
+
+    li:nth-child(3) {
+      padding-left: 80px;
+    }
+
+    li:nth-child(4) {
+      padding-left: 120px;
+    }
+  }
+
+  /* El título cuelga de su cuadrado: al partir línea no se mete debajo. */
+  h3 {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  h3::before {
+    content: '';
+    position: absolute;
+    top: calc(0.575em - 7px);
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-rosa);
+  }
+
+  /* En una columna el título se topa por el ancho: con la letra ampliada no parte palabras. */
+  @media (max-width: 600px) {
+    h3 {
+      font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), (100vw - 120px) / 9.5);
+    }
+  }
+
+  /* Móvil y tableta; también escritorio con letra muy grande, que en columnas se corta. */
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 40em) {
+    .metodo {
+      padding-block: calc(var(--space-lg) - var(--space-xs));
+    }
+
+    .dicho,
+    .salida {
+      grid-column: 1 / -1;
+    }
+
+    .bandeja {
+      display: none;
+    }
+
+    .salida {
+      margin-top: var(--space-md);
+    }
+
+    ol {
+      margin-inline: var(--space-xs);
+      padding: 12px 18px;
+    }
+
+    li,
+    li:nth-child(n) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+      padding: 20px 0;
+    }
+
+    /* En una sola columna la frase se alinea con su título. */
+    li p {
+      padding-left: 28px;
+    }
+  }
+
+  /* En tableta la hoja es ancha: cada paso mantiene título y frase lado a lado. */
+  @media (min-width: 601px) and (max-width: 900px) {
+    li,
+    li:nth-child(n) {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    li p {
+      padding-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,203 @@
+---
+/** Los bloques de un texto largo: párrafos, listas, tablas y enlaces a otra página. */
+import type { Bloque } from '../lib/legal';
+import Trozos from './Trozos.astro';
+
+interface Props {
+  bloques: Bloque[];
+}
+
+const { bloques } = Astro.props;
+---
+
+{
+  bloques.map((bloque) =>
+    bloque.tipo === 'parrafo' ? (
+      <p>
+        <Trozos trozos={bloque.trozos} />
+      </p>
+    ) : bloque.tipo === 'subtitulo' ? (
+      <h3>{bloque.texto}</h3>
+    ) : bloque.tipo === 'lista' ? (
+      <ul>
+        {bloque.elementos.map((elemento) => (
+          <li>
+            <Trozos trozos={elemento} />
+          </li>
+        ))}
+      </ul>
+    ) : bloque.tipo === 'enlaces' ? (
+      <p class="enlaces">
+        {bloque.enlaces.map(({ texto, ruta }) => (
+          <a href={ruta}>{texto}</a>
+        ))}
+      </p>
+    ) : (
+      /* Los roles se escriben porque en móvil las filas dejan de pintarse como tabla. */
+      <table role="table" aria-label={bloque.nombre}>
+        <thead role="rowgroup">
+          <tr role="row">
+            {bloque.columnas.map((columna) => (
+              <th role="columnheader" scope="col">
+                {columna}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {bloque.filas.map((fila) => (
+            <tr role="row" data-campo-declarado={fila.campo} data-tecnico-declarado={fila.tecnico}>
+              {fila.celdas.map((celda, i) =>
+                i === 0 ? (
+                  <th role="rowheader" scope="row">
+                    <Trozos trozos={celda} />
+                  </th>
+                ) : (
+                  <td role="cell" data-etiqueta={bloque.columnas[i]}>
+                    <Trozos trozos={celda} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ),
+  )
+}
+
+<style>
+  p,
+  ul,
+  table {
+    margin: 0 0 var(--space-sm);
+  }
+
+  p,
+  ul {
+    max-width: 68ch;
+  }
+
+  /* El punto que sigue a un correo baja de línea antes que salirse de la pantalla. */
+  p,
+  li {
+    overflow-wrap: break-word;
+  }
+
+  h3 {
+    margin: var(--space-md) 0 var(--space-sm);
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    margin-bottom: var(--space-xs);
+    padding-left: var(--space-md);
+  }
+
+  /* Viñeta cuadrada, como las láminas: la marca no tiene esquinas redondas. */
+  li::before {
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--color-rosa);
+    content: '';
+  }
+
+  p a {
+    text-underline-offset: 4px;
+  }
+
+  /* Los enlaces los pinta Trozos: correos y direcciones se parten donde haga falta. */
+  p :global(a),
+  li :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    font-weight: 700;
+  }
+
+  .enlaces a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--space-sm);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  tbody th,
+  td {
+    background: var(--color-hueso);
+  }
+
+  th:first-child {
+    width: 26%;
+  }
+
+  /* En estrecho (o con letra muy grande), cada fila es una ficha: el dato arriba y cada columna con su nombre. */
+  @media (max-width: 760px), (min-width: 761px) and (max-width: 40em) {
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+      width: 100%;
+    }
+
+    th:first-child {
+      width: 100%;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      margin-bottom: var(--space-sm);
+    }
+
+    tbody th {
+      background: var(--color-tinta);
+      color: var(--color-hueso);
+    }
+
+    td::before {
+      display: block;
+      font-size: var(--font-pie-size);
+      font-weight: 700;
+      content: attr(data-etiqueta);
+    }
+  }
+</style>

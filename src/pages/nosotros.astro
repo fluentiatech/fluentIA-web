@@ -1,0 +1,19 @@
+---
+import CierreDiagnostico from '../components/CierreDiagnostico.astro';
+import Carta from '../components/nosotros/Carta.astro';
+import { TEXTOS } from '../data/textos';
+import Base from '../layouts/Base.astro';
+import { RUTAS } from '../lib/rutas';
+import type { Idioma } from '../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun, nosotros } = TEXTOS[idioma];
+---
+
+<Base titulo={nosotros.titulo} descripcion={nosotros.descripcion} idioma={idioma} ruta={RUTAS.nosotros[idioma]} pie="sin-maquina">
+  <Carta textos={nosotros} />
+  <CierreDiagnostico textos={comun.cierre} diagnostico={comun.diagnostico} />
+</Base>

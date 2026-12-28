@@ -1,0 +1,44 @@
+---
+/**
+ * La plantilla de las cuatro páginas de sector (lámina «sector-a», DEC-40): el rótulo del oficio, las bandas en el
+ * orden de su documento y el cierre. Entre sectores solo cambian los textos y las dos ilustraciones.
+ */
+import type { ImageMetadata } from 'astro';
+import type { TextosSector } from '../../data/textos/sectores/tipos';
+import type { DestinosConNombre, Diagnostico } from '../../data/textos/tipos';
+import '../fichas/fichas.css';
+import CierreFicha from '../fichas/CierreFicha.astro';
+import SalidaHoja from '../fichas/SalidaHoja.astro';
+import Detalle from './Detalle.astro';
+import Notas from './Notas.astro';
+import Portada from './Portada.astro';
+import Tareas from './Tareas.astro';
+
+interface Props {
+  textos: TextosSector;
+  /** La primera va en la cabecera; la segunda, en la banda del ejemplo. */
+  imagenes: [ImageMetadata, ImageMetadata];
+  diagnostico: Diagnostico;
+  /** Nombre y página de cada servicio. */
+  destinos: DestinosConNombre;
+}
+
+const { textos, imagenes, diagnostico, destinos } = Astro.props;
+const comun = { destinos, loResuelve: textos.loResuelve, varios: textos.varios };
+---
+
+<Portada textos={textos} imagen={imagenes[0]} diagnostico={diagnostico} />
+{
+  textos.bandas.map((banda, i) => {
+    if (banda.tipo === 'tareas') return <Tareas id={`banda-${i + 1}`} banda={banda} {...comun} />;
+    if (banda.tipo === 'ficha') {
+      return <Detalle id={`banda-${i + 1}`} banda={banda} imagen={imagenes[1]} ejemplo={textos.ejemplo} {...comun} />;
+    }
+    return <Notas id={`banda-${i + 1}`} banda={banda} ejemplo={textos.ejemplo} {...comun} />;
+  })
+}
+{/* Lo que solo tiene un sector (las guías, en asesorías) va antes del cierre. */}
+<slot />
+<CierreFicha titulo={textos.cierre.titulo} texto={textos.cierre.texto} enlace={textos.cierre.enlace} diagnostico={diagnostico}>
+  <SalidaHoja />
+</CierreFicha>

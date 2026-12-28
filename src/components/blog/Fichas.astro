@@ -1,0 +1,201 @@
+---
+/** Las demás preguntas, en hojas que salen de su ranura, sobre rosa y en dos anchos. */
+import { Image } from 'astro:assets';
+import './comun.css';
+import type { Resumen } from './tipos';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  leer: string;
+  articulos: Resumen[];
+}
+
+const { leer, articulos } = Astro.props;
+
+// Lo que mide la imagen de cada ficha según el reparto de abajo (3 o 2 de cinco columnas, dentro de 1360 px).
+const ancha = '(max-width: 900px) calc(90vw - 16px), (min-width: 1504px) 774px, calc(54vw - 42px)';
+const estrecha = '(max-width: 900px) calc(90vw - 16px), (min-width: 1504px) 498px, calc(36vw - 46px)';
+const sola = '(max-width: 900px) calc(90vw - 16px), (min-width: 1504px) 797px, calc(54vw - 19px)';
+const medida = (i: number) => {
+  if (i === articulos.length - 1 && (i % 4 === 0 || i % 4 === 2)) return sola;
+  return i % 4 === 0 || i % 4 === 3 ? ancha : estrecha;
+};
+---
+
+<div class="mas">
+  <ul>
+    {
+      articulos.map((a, i) => (
+        <li>
+          <Ranura class="ranura" />
+          <article>
+            <div class="lamina lamina-tinta">
+              <Image src={a.imagen} alt={a.alt} widths={[360, 640, 960, a.imagen.width]} sizes={medida(i)} data-ilustracion />
+            </div>
+            <div class="dicho">
+              <h2>
+                <a href={a.ruta}>{a.pregunta ?? a.titulo}</a>
+              </h2>
+              {a.pregunta && <h3>{a.titulo}</h3>}
+              <p>{a.descripcion}</p>
+              <p class="firma">{a.firma}</p>
+              {/* La ficha entera ya es el enlace del encabezado. */}
+              <span class="leer" aria-hidden="true">{leer}</span>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .mas {
+    padding-block: calc(var(--space-lg) + var(--space-sm)) calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa);
+  }
+
+  /* Tres y dos, dos y tres: las mismas cinco columnas, sin repetir fila. */
+  ul {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: calc(var(--space-md) + var(--space-sm)) calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin: 0 auto;
+    padding: 0 var(--margen);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  li:nth-child(4n + 1),
+  li:nth-child(4n) {
+    grid-column: span 3;
+  }
+
+  li:nth-child(4n + 2),
+  li:nth-child(4n + 3) {
+    grid-column: span 2;
+  }
+
+  /* La que se queda sola en su fila la llena. */
+  li:last-child:nth-child(4n + 1),
+  li:last-child:nth-child(4n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  article {
+    --color-foco: var(--color-papel-tinta);
+
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: -2px var(--space-sm) 0;
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .dicho {
+    container-type: inline-size;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    padding: 28px;
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    margin-bottom: var(--space-sm);
+    font-size: min(clamp(1.375rem, 2.4vw, 2.25rem), 9cqi);
+    line-height: 1.12;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  /* Se pulsa en cualquier punto de la ficha, y el foco la rodea entera. */
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  h2 a:focus-visible {
+    outline: none;
+  }
+
+  h2 a:focus-visible::after {
+    outline: var(--trazo-foco) solid var(--color-tinta);
+    outline-offset: var(--trazo-foco);
+  }
+
+  h3 {
+    font-size: min(1.125rem, 7cqi);
+    line-height: 1.3;
+  }
+
+  .firma {
+    color: var(--color-papel-gris);
+    font-size: 0.9375rem;
+  }
+
+  .leer {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    font-weight: 700;
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+  }
+
+  article:hover .leer {
+    text-decoration-color: var(--color-rosa);
+  }
+
+  /* La fila de una sola ficha va en horizontal: a todo lo ancho, la ilustración apilada sería enorme. */
+  @media (min-width: 901px) {
+    li:last-child:nth-child(4n + 1) article,
+    li:last-child:nth-child(4n + 3) article {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      background: white;
+    }
+
+    li:last-child:nth-child(4n + 1) .lamina,
+    li:last-child:nth-child(4n + 3) .lamina {
+      display: grid;
+      align-content: center;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .mas {
+      padding-block: calc(var(--space-md) + var(--space-md)) var(--space-lg);
+    }
+
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    li:nth-child(n) {
+      grid-column: 1;
+    }
+
+    article {
+      margin-inline: var(--space-xs);
+    }
+
+    .dicho {
+      padding: 20px 18px 24px;
+    }
+  }
+</style>

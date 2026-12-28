@@ -1,0 +1,22 @@
+---
+/** El rótulo que lleva toda demostración. */
+interface Props {
+  texto: string;
+}
+---
+
+<p class="ejemplo">{Astro.props.texto}</p>
+
+<style>
+  .ejemplo {
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
+    padding: 2px 10px;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    font-size: var(--font-pie-size);
+    font-weight: 700;
+    line-height: 1.6;
+  }
+</style>

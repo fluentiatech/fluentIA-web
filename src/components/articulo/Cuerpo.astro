@@ -1,0 +1,460 @@
+---
+/** El texto en crema, con cada título al margen de su apartado, y el dato cruzando la página hacia la mitad. */
+import type { Tramo } from '../../lib/articulo';
+
+interface Props {
+  entrada: string;
+  tramos: Tramo[];
+  dato?: { valor: string; texto: string; fuente?: { nombre: string; url: string } };
+  rotuloFuente: string;
+  rotuloCapacidades: string;
+  servicios: { nombre: string; ruta: string }[];
+  /** La entrada es un resumen (rótulo y lista): va en una hoja, con el rótulo al margen. */
+  hoja?: boolean;
+}
+
+const { entrada, tramos, dato, rotuloFuente, rotuloCapacidades, servicios, hoja = false } = Astro.props;
+// El primer párrafo va en grande; si hay más, a su lado. Uno muy largo baja de cuerpo para que no sea un muro.
+const [primero = '', ...demas] = entrada.split(/(?<=<\/p>)/);
+const resto = demas.join('').trim();
+const larga = primero.replace(/<[^>]+>/g, '').length > 240;
+const corte = Math.ceil(tramos.length / 2);
+const antes = tramos.slice(0, corte);
+const despues = tramos.slice(corte);
+// La cifra se ajusta a su columna para ir en una línea.
+const letras = dato ? Math.max(5, dato.valor.length) : 0;
+---
+
+<div class="cuerpo">
+  <div class="reticula-blog">
+    {
+      hoja ? (
+        <div class="entrada hoja" set:html={entrada} />
+      ) : (
+        <div class:list={['entrada', { larga, partida: resto }]}>
+          <div class="primero" set:html={primero} />
+          {resto && <div class="resto" set:html={resto} />}
+        </div>
+      )
+    }
+  </div>
+  {
+    antes.map((t) => (
+      <section class="reticula-blog tramo" aria-labelledby={t.id}>
+        <h2 id={t.id} set:html={t.titulo} />
+        <div class="texto" set:html={t.cuerpo} />
+      </section>
+    ))
+  }
+  {
+    dato && (
+      <aside class="dato">
+        <div class="reticula-blog">
+          <div class="cifra" style={`--letras:${letras}`}>
+            <p>{dato.valor}</p>
+          </div>
+          <div class="dicho">
+            <p>{dato.texto}</p>
+            {dato.fuente && (
+              <p class="fuente">
+                {rotuloFuente} <a href={dato.fuente.url}>{dato.fuente.nombre}</a>
+              </p>
+            )}
+          </div>
+        </div>
+      </aside>
+    )
+  }
+  {
+    despues.map((t) => (
+      <section class="reticula-blog tramo" aria-labelledby={t.id}>
+        <h2 id={t.id} set:html={t.titulo} />
+        <div class="texto" set:html={t.cuerpo} />
+      </section>
+    ))
+  }
+  {
+    servicios.length > 0 && (
+      <div class="reticula-blog">
+        <div class="capacidades">
+          <p>{rotuloCapacidades}</p>
+          {servicios.map((s) => <a href={s.ruta}>{s.nombre}</a>)}
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .cuerpo {
+    padding-block: var(--space-lg) calc(var(--space-lg) + var(--space-md));
+    font-size: 1.1875rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  .reticula-blog > .entrada {
+    grid-column: 1 / 5;
+    margin-bottom: var(--space-lg);
+  }
+
+  .primero :global(p) {
+    max-width: 30em;
+    font-family: var(--font-subtitulo-family);
+    font-size: clamp(min(1.25rem, 100vw / 14.5), 2.1vw, 1.875rem);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.45;
+  }
+
+  .larga .primero :global(p) {
+    max-width: 36em;
+    font-size: clamp(min(1.125rem, 100vw / 14.5), 1.7vw, 1.5rem);
+  }
+
+  .resto :global(p) {
+    max-width: 34em;
+    margin-top: 1.1em;
+  }
+
+  @media (min-width: 901px) {
+    .reticula-blog > .partida {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: end;
+    }
+
+    .partida .primero {
+      grid-column: 1 / 4;
+    }
+
+    .partida .resto {
+      grid-column: 4 / -1;
+    }
+
+    .resto :global(p:first-child) {
+      margin-top: 0;
+    }
+  }
+
+  /* La hoja que sale de la ranura, con el resumen. */
+  .reticula-blog > .entrada.hoja {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-column: 1 / -1;
+    align-items: start;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+    border-top: 14px solid var(--color-tinta);
+    background: white;
+  }
+
+  .hoja :global(p) {
+    font-family: var(--font-titulo-family);
+    font-size: min(clamp(1.625rem, 2.7vw, 2.5rem), 9vw);
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.12;
+  }
+
+  .hoja :global(ul) {
+    margin-top: 0;
+  }
+
+  .tramo {
+    align-items: start;
+    margin-bottom: var(--space-md);
+  }
+
+  .tramo > h2 {
+    container-type: inline-size;
+    position: sticky;
+    top: calc(var(--cabecera-alto) + var(--space-sm));
+    grid-column: 1 / 3;
+    padding-top: 20px;
+    border-top: 14px solid var(--color-tinta);
+    font-size: clamp(min(1.625rem, (100vw - 40px) / 11), 2.7vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .tramo > .texto {
+    container-type: inline-size;
+    grid-column: 3 / -1;
+    max-width: 35em;
+  }
+
+  .texto :global(p),
+  .texto :global(ul),
+  .texto :global(blockquote),
+  .texto :global(table) {
+    margin: 0 0 1.1em;
+  }
+
+  .texto :global(> :last-child) {
+    margin-bottom: 0;
+  }
+
+  /* Las listas, igual en la entrada que en los apartados. */
+  .entrada :global(:is(ul, ol)) {
+    max-width: 34em;
+    margin: 1.1em 0 0;
+  }
+
+  .entrada :global(ul),
+  .texto :global(ul) {
+    padding: 0;
+    list-style: none;
+  }
+
+  .entrada :global(ul > li),
+  .texto :global(ul > li) {
+    position: relative;
+    margin-bottom: 14px;
+    padding-left: 30px;
+  }
+
+  .entrada :global(ul > li::before),
+  .texto :global(ul > li::before) {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-rosa);
+  }
+
+  /* Las numeradas, con la cifra en la letra de los títulos y una línea entre pasos. */
+  .texto :global(ol) {
+    margin: 0 0 1.1em;
+    padding-left: 1.8em;
+  }
+
+  .entrada :global(ol) {
+    padding-left: 1.8em;
+  }
+
+  .entrada :global(ol > li),
+  .texto :global(ol > li) {
+    margin-bottom: 14px;
+    padding: 12px 0 0 6px;
+    border-top: 2px solid var(--color-gris);
+  }
+
+  .entrada :global(ol > li::marker),
+  .texto :global(ol > li::marker) {
+    font-family: var(--font-titulo-family);
+    font-weight: var(--font-titulo-weight);
+  }
+
+  .entrada :global(li > :is(ul, ol)),
+  .texto :global(li > :is(ul, ol)) {
+    margin: 14px 0 0;
+  }
+
+  /* La frase que el original destaca, en una hoja blanca. */
+  .texto :global(blockquote) {
+    padding: var(--space-md) var(--space-md) calc(var(--space-md) - var(--space-xs));
+    border-top: 14px solid var(--color-rosa);
+    background: white;
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.375rem, 6.4vw);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.45;
+  }
+
+  .texto :global(blockquote p) {
+    margin: 0;
+  }
+
+  .texto :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .texto :global(th),
+  .texto :global(td) {
+    padding: 10px var(--space-xs);
+    border-bottom: 2px solid var(--color-gris);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .texto :global(th) {
+    border-bottom-color: var(--color-tinta);
+  }
+
+  .dato {
+    margin-block: var(--space-lg) calc(var(--space-lg) + var(--space-md));
+    padding-block: var(--space-lg);
+    background: var(--color-rosa-palido);
+  }
+
+  .dato .reticula-blog {
+    align-items: center;
+  }
+
+  .dato .cifra {
+    container-type: inline-size;
+    grid-column: 1 / 3;
+  }
+
+  .cifra p {
+    font-family: var(--font-titulo-family);
+    font-size: min(6.5rem, 112cqi / var(--letras));
+    font-weight: var(--font-titulo-weight);
+    line-height: 1;
+    letter-spacing: var(--font-titulo-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .dato .dicho {
+    grid-column: 3 / -1;
+  }
+
+  .dicho p {
+    max-width: 30em;
+    font-size: 1.375rem;
+    line-height: 1.55;
+  }
+
+  .dicho .fuente {
+    margin-top: var(--space-sm);
+    color: var(--color-papel-gris);
+    font-size: var(--font-pie-size);
+  }
+
+  .fuente a {
+    display: inline-block;
+    min-height: 24px;
+  }
+
+  .reticula-blog > .capacidades {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 3 / -1;
+    gap: var(--space-xs) var(--space-md);
+    align-items: center;
+    margin-top: var(--space-sm);
+    font-size: var(--font-texto-size);
+    font-weight: 700;
+  }
+
+  .capacidades a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-underline-offset: var(--space-xs);
+  }
+
+  /* Al margen, la palabra más larga cabe en sus dos columnas también con la letra al doble. */
+  @media (min-width: 901px) {
+    .tramo > h2 {
+      font-size: min(clamp(1.625rem, 2.7vw, 2.5rem), 2.9vw, var(--ancho) * 0.031);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cuerpo {
+      padding-block: var(--space-md) var(--space-lg);
+      font-size: var(--font-texto-size);
+    }
+
+    .reticula-blog > .entrada {
+      grid-column: 1 / -1;
+      margin-bottom: var(--space-md);
+    }
+
+    .reticula-blog > .entrada.hoja {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-md) var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tramo > h2 {
+      position: static;
+      grid-column: 1 / -1;
+      margin-bottom: var(--space-md);
+    }
+
+    .tramo > .texto,
+    .reticula-blog > .capacidades,
+    .dato .cifra,
+    .dato .dicho {
+      grid-column: 1 / -1;
+    }
+
+    .dato {
+      margin-block: var(--space-md) var(--space-lg);
+      padding-block: calc(var(--space-md) + var(--space-xs));
+    }
+
+    .dato .dicho {
+      margin-top: var(--space-sm);
+    }
+
+    .dicho p {
+      font-size: 1.1875rem;
+    }
+  }
+
+  /* Sin sitio para las columnas (móvil, o letra grande en una columna estrecha), cada fila es una ficha. */
+  @container (max-width: 26em) {
+    .texto :global(thead) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .texto :global(table),
+    .texto :global(tbody),
+    .texto :global(tr),
+    .texto :global(td) {
+      display: block;
+    }
+
+    .texto :global(tr) {
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid var(--color-tinta);
+    }
+
+    .texto :global(td) {
+      padding-inline: 0;
+      border: 0;
+    }
+
+    .texto :global(td::before) {
+      content: attr(data-columna);
+      display: block;
+      font-weight: 700;
+    }
+  }
+
+  /* Solo con la letra muy grande en un móvil: sin sangrías, que las palabras largas necesitan todo el ancho. */
+  @media (max-width: 12em) {
+    .reticula-blog > .entrada.hoja {
+      padding-inline: 0;
+    }
+
+    .entrada :global(:is(ul, ol)),
+    .texto :global(:is(ul, ol)) {
+      padding-left: 0;
+      list-style-position: inside;
+    }
+
+    .entrada :global(li),
+    .texto :global(li) {
+      padding-left: 0;
+    }
+
+    /* El cuadro pasa encima de su línea. */
+    .entrada :global(ul > li::before),
+    .texto :global(ul > li::before) {
+      position: static;
+      display: block;
+    }
+  }
+</style>

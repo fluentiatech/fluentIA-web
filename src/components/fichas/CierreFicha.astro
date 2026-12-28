@@ -1,0 +1,168 @@
+---
+/** El cierre de las fichas, en rosa; de /servicios, en rosa pálido; del índice del blog, en grafito: la figura de la máquina apoyada en el borde. */
+import './fichas.css';
+import type { Diagnostico } from '../../data/textos/tipos';
+import Boton from '../Boton.astro';
+
+interface Props {
+  titulo: string;
+  texto: string;
+  diagnostico: Diagnostico;
+  tono?: 'rosa' | 'palido' | 'grafito';
+  /** Cómo se apoya la figura: una pieza junto al texto, la máquina entera a lo ancho o la hoja que sale por abajo. */
+  figura?: 'pieza' | 'maquina' | 'hoja';
+  /** Un segundo camino, en texto y bajo el botón. */
+  enlace?: { texto: string; ruta: string };
+  /** El artículo que acompaña a la ficha: va antes que el otro camino, como en su documento. */
+  leer?: { texto: string; ruta: string };
+}
+
+const { titulo, texto, diagnostico, figura = 'pieza', tono = 'rosa', enlace, leer } = Astro.props;
+const variante = ({ rosa: 'sobre-rosa', palido: 'sobre-claro', grafito: 'principal' } as const)[tono];
+---
+
+<section class:list={['cierre', tono]} aria-labelledby="cierre-titulo">
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="cierre-titulo">{titulo}</h2>
+      <p>{texto}</p>
+      <Boton href={diagnostico.ruta} variante={variante} cta="diagnostico">{diagnostico.boton}</Boton>
+      {leer && <a class="otro" href={leer.ruta}>{leer.texto}</a>}
+      {enlace && <a class="otro" href={enlace.ruta}>{enlace.texto}</a>}
+    </div>
+    <div class:list={['figura', figura]}>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre {
+    --color-foco: var(--color-hueso);
+
+    container-type: inline-size;
+    overflow: clip;
+    padding-top: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .palido {
+    --color-foco: var(--color-papel-tinta);
+
+    background: var(--color-rosa-palido);
+    color: inherit;
+  }
+
+  .grafito {
+    background: var(--color-grafito);
+  }
+
+  .dicho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / 4;
+    align-self: center;
+    justify-items: start;
+    gap: calc(var(--space-md) - var(--space-xs));
+    padding-bottom: calc(var(--space-lg) + var(--space-md));
+  }
+
+  p {
+    max-width: 46ch;
+    margin-bottom: var(--space-xs);
+    /* El tope por ancho solo actúa con la letra ampliada: «automatizaríamos» no se parte. */
+    font-size: min(1.25rem, 9vw);
+    line-height: 1.55;
+  }
+
+  .otro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    /* Con la letra al doble a 320 px no parte palabras. */
+    font-size: min(1em, 8vw);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .figura {
+    grid-column: 4 / -1;
+    align-self: end;
+  }
+
+  .figura :global(img) {
+    width: 100%;
+  }
+
+  .maquina {
+    align-self: center;
+    padding-bottom: var(--space-lg);
+  }
+
+  .maquina :global(img) {
+    width: 135%;
+    max-width: none;
+    margin-left: -18%;
+  }
+
+  /* El titular inglés llena su columna: la máquina entera no se sale hacia él y crece solo hacia el borde. */
+  @media (min-width: 901px) {
+    @container (min-width: 34.01em) {
+      .maquina :global(img:lang(en)) {
+        width: 117%;
+        margin-left: 0;
+      }
+    }
+  }
+
+  .hoja {
+    padding-inline: var(--space-sm);
+    /* La hoja sale por el borde de la banda. */
+    margin-bottom: calc(-1 * var(--space-sm));
+  }
+
+  /* Con la letra muy grande el texto pide el ancho entero: la figura baja. */
+  @container (max-width: 34em) {
+    .dicho,
+    .figura {
+      grid-column: 1 / -1;
+    }
+
+    .maquina :global(img) {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cierre {
+      padding-top: var(--space-lg);
+    }
+
+    .dicho,
+    .figura {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      padding-bottom: calc(var(--space-md) + var(--space-xs));
+    }
+
+    .pieza {
+      justify-self: center;
+      width: min(300px, 100%);
+    }
+
+    .maquina {
+      padding-bottom: var(--space-md);
+    }
+
+    .maquina :global(img) {
+      width: 112%;
+      max-width: 640px;
+      margin-inline: -6% auto;
+    }
+  }
+</style>

@@ -1,0 +1,293 @@
+---
+/** El ejemplo: el parte de trabajo en el móvil, y al lado lo que se puede hacer con la misma idea. */
+import '../fichas.css';
+import { Image } from 'astro:assets';
+import rodillos from '../../../assets/metodo/rodillos-cerca.webp';
+import type { textos as Textos } from '../../../data/textos/servicios/medida';
+import Modulo from '../../servicios/Modulo.astro';
+import Ejemplo from '../Ejemplo.astro';
+
+interface Props {
+  textos: (typeof Textos)['parte'];
+  escena: (typeof Textos)['escena'];
+}
+
+const { textos, escena } = Astro.props;
+const { movil, rotulo } = escena;
+---
+
+<section class="banda-ficha parte" aria-labelledby="parte-titulo">
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="parte-titulo">{textos.titulo}</h2>
+      <p>{textos.texto}</p>
+      <div class="pieza" aria-hidden="true">
+        <Modulo servicio="medida" sizes="220px" />
+      </div>
+    </div>
+    <div class="telefono" data-escena>
+      <div class="movil">
+        <p class="nombre">{movil.titulo}</p>
+        <dl>
+          <div>
+            <dt>{movil.trabajo.nombre}</dt>
+            <dd>{movil.trabajo.valor}</dd>
+          </div>
+          <div>
+            <dt>{movil.horas}</dt>
+            <dd><span class="linea corta"></span></dd>
+          </div>
+          <div>
+            <dt>{movil.material}</dt>
+            <dd><span class="linea"></span><span class="linea media"></span></dd>
+          </div>
+        </dl>
+        <div class="foto">
+          <Image src={rodillos} alt="" widths={[360, 640]} sizes="360px" />
+          <span>{movil.foto}</span>
+        </div>
+        <p>{movil.firma}</p>
+        <div class="firma" aria-hidden="true"></div>
+        <!-- Es parte del dibujo: no se puede pulsar. -->
+        <p class="enviar">{movil.boton}</p>
+        <Ejemplo texto={rotulo} />
+      </div>
+    </div>
+    <div class="columna mas">
+      <p>{textos.mas}</p>
+      <ul>
+        {
+          textos.lista.map((punto) => (
+            <li>
+              <b>{punto.nombre}</b> {punto.texto}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .parte {
+    --color-foco: var(--color-hueso);
+
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .dicho {
+    grid-column: 1 / 3;
+  }
+
+  .dicho > p {
+    max-width: 44ch;
+    margin-top: var(--space-md);
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .pieza {
+    width: min(55%, 220px);
+    margin: var(--space-lg) auto 0;
+  }
+
+  .telefono {
+    container-type: inline-size;
+    grid-column: 3 / 5;
+    justify-self: center;
+    width: min(100%, 400px);
+    min-width: 0;
+  }
+
+  .movil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--space-sm) - 4px);
+    padding: calc(var(--space-md) - var(--space-xs));
+    border: solid var(--color-tinta);
+    border-width: 36px 14px;
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+    overflow-wrap: break-word;
+  }
+
+  .nombre {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(var(--font-subtitulo-size), 8cqi);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: var(--space-xs);
+    padding-block: var(--space-xs);
+    border-bottom: 2px solid var(--color-crema);
+  }
+
+  dt {
+    color: var(--color-papel-gris);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .linea {
+    display: block;
+    height: 10px;
+    margin-block: 7px;
+    background: var(--color-gris);
+  }
+
+  .corta {
+    width: 30%;
+  }
+
+  .media {
+    width: 70%;
+  }
+
+  .foto {
+    position: relative;
+    height: 150px;
+    overflow: hidden;
+  }
+
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .foto span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 2px 12px;
+    background: var(--color-hueso);
+    font-weight: 700;
+  }
+
+  .firma {
+    position: relative;
+    height: 72px;
+    border: 2px dashed var(--color-papel-gris);
+  }
+
+  .firma::after {
+    content: '';
+    position: absolute;
+    right: 28%;
+    bottom: 26px;
+    left: 12%;
+    height: 3px;
+    background: var(--color-tinta);
+    rotate: -6deg;
+  }
+
+  .enviar {
+    padding: 10px 12px;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .mas {
+    grid-column: 5;
+    align-self: center;
+  }
+
+  .mas > p {
+    margin-bottom: var(--space-sm);
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: calc(var(--space-sm) - 4px);
+    border-top: 2px solid var(--color-rosa);
+    overflow-wrap: break-word;
+  }
+
+  li b {
+    display: block;
+  }
+
+  /* La quinta columna se queda estrecha antes de la tableta: la lista pasa debajo. */
+  /* Con letra muy grande, hasta más ancho: en la quinta columna se parten las palabras. */
+  @media (max-width: 1150px), (min-width: 1151px) and (max-width: 44em) {
+    .dicho {
+      grid-column: 1 / 4;
+    }
+
+    .telefono {
+      grid-column: 4 / -1;
+    }
+
+    .mas {
+      grid-column: 1 / -1;
+      margin-top: var(--space-lg);
+    }
+
+    .mas ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr));
+      column-gap: var(--space-md);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .dicho,
+    .telefono {
+      grid-column: 1 / -1;
+    }
+
+    .telefono {
+      margin-top: var(--space-md);
+    }
+
+    .dicho > p {
+      font-size: 1.125rem;
+    }
+
+    .pieza {
+      width: 180px;
+      margin-top: var(--space-md);
+    }
+
+    .mas {
+      margin-top: var(--space-md);
+    }
+  }
+
+  @container (max-width: 14em) {
+    .movil {
+      padding-inline: var(--space-xs);
+      border-inline-width: 8px;
+    }
+
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 360px) {
+    .movil {
+      padding-inline: var(--space-sm);
+    }
+  }
+</style>

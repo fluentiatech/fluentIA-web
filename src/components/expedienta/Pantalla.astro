@@ -1,0 +1,287 @@
+---
+/** La pantalla partida: a un lado la pregunta, al otro la respuesta y el documento. Composición, no captura. */
+import '../fichas/fichas.css';
+import { Image } from 'astro:assets';
+import salida from '../../assets/maquina/g/salida.webp';
+import type { textos as Textos } from '../../data/textos/expedienta';
+import Boton from '../Boton.astro';
+import Ejemplo from '../fichas/Ejemplo.astro';
+
+interface Props {
+  textos: (typeof Textos)['cabecera'];
+  demo: string;
+  ejemplo: string;
+}
+
+const { textos, demo, ejemplo } = Astro.props;
+const { escena } = textos;
+---
+
+<section class="pantalla" aria-labelledby="expedienta-titulo">
+  <div class="partes">
+    <div class="pregunta">
+      <div class="dentro">
+        <h1 id="expedienta-titulo">{textos.titular}</h1>
+        <p class="entradilla">{textos.texto}</p>
+        <div class="acciones">
+          <Boton href={demo}>{textos.boton}</Boton>
+          <p class="producto">{textos.producto}</p>
+        </div>
+        <div class="buscar" data-escena>
+          <div class="buscador">
+            <p>{escena.pregunta}</p>
+            <span>{escena.preguntar}</span>
+          </div>
+          <Ejemplo texto={ejemplo} />
+        </div>
+      </div>
+    </div>
+
+    <div class="fuente">
+      <div class="dentro">
+        <div data-escena>
+          <div class="respuesta">
+            <p class="rotulo">{escena.rotuloRespuesta}</p>
+            <p class="dicho">{escena.respuesta}</p>
+            <ul>
+              {escena.fuentes.map((fuente) => <li>{fuente}</li>)}
+            </ul>
+          </div>
+          <div class="pagina">
+            <p class="nombre">{escena.documento}</p>
+            <i style="width: 70%" aria-hidden="true"></i>
+            <i aria-hidden="true"></i>
+            <i style="width: 92%" aria-hidden="true"></i>
+            <p><mark class="resaltado">{escena.marcado}</mark></p>
+            <i style="width: 96%" aria-hidden="true"></i>
+            <i style="width: 88%" aria-hidden="true"></i>
+            <i aria-hidden="true"></i>
+            <i style="width: 54%" aria-hidden="true"></i>
+          </div>
+          <Ejemplo texto={ejemplo} />
+        </div>
+        <!-- Fuera de la escena: es la pieza de la máquina, no parte de la demostración. -->
+        <Image class="bandeja" src={salida} alt="" widths={[200, 300, 450]} sizes="(max-width: 900px) 130px, 170px" loading="eager" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pantalla {
+    container: pantalla / inline-size;
+    overflow: clip;
+  }
+
+  .partes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pregunta,
+  .fuente {
+    min-width: 0;
+    padding: var(--space-lg) var(--margen);
+  }
+
+  .pregunta {
+    --color-foco: var(--color-hueso);
+
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .fuente {
+    background: var(--color-rosa-palido);
+  }
+
+  .dentro {
+    container-type: inline-size;
+    max-width: 620px;
+  }
+
+  .pregunta .dentro {
+    margin-left: auto;
+  }
+
+  h1 {
+    margin-bottom: var(--space-md);
+    font-size: min(clamp(min(2.375rem, (100vw - 40px) / 8.5), 4.2vw, 3.875rem), 11cqi);
+    line-height: 1.04;
+    hyphens: auto;
+  }
+
+  .entradilla {
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.55;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  .producto {
+    padding: var(--space-xs) var(--space-sm);
+    border: 2px solid var(--color-rosa-vivo);
+    font-weight: 700;
+  }
+
+  .buscar {
+    margin-top: var(--space-lg);
+  }
+
+  /* La pregunta escrita, apoyada en una banda de color: no es un campo. */
+  .buscador {
+    display: flex;
+    margin-bottom: var(--space-sm);
+    border-bottom: 14px solid var(--color-rosa);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .buscador p {
+    flex: 1;
+    min-width: 0;
+    padding: calc(var(--space-sm) + var(--space-xs) / 2);
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 7cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .buscador span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-sm);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+    font-weight: 700;
+  }
+
+  .respuesta {
+    padding: calc(var(--space-md) - var(--space-xs));
+    background: white;
+  }
+
+  .rotulo {
+    color: var(--color-papel-gris);
+  }
+
+  .dicho {
+    margin: var(--space-xs) 0 var(--space-sm);
+    font-size: min(1.375rem, 8cqi);
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    /* Los topes por ancho solo actúan con la letra ampliada: ninguna palabra se parte. */
+    font-size: min(var(--font-texto-size), 7.5cqi);
+    padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+    border-top: 2px solid var(--color-crema);
+    font-weight: 700;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    left: 0;
+    width: 14px;
+    height: 18px;
+    background: var(--color-gris);
+  }
+
+  li:first-child::before {
+    background: var(--color-rosa);
+  }
+
+  .pagina {
+    position: relative;
+    margin: 0 var(--space-lg) var(--space-sm);
+    padding: var(--space-md) var(--space-md) calc(var(--space-xl) - var(--space-xs));
+    border-top: 14px solid var(--color-rosa);
+    background: var(--color-hueso);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    rotate: 1.5deg;
+  }
+
+  .pagina p {
+    font-weight: 700;
+  }
+
+  .pagina .nombre {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-subtitulo-family);
+    font-size: min(var(--font-texto-size), 8cqi);
+  }
+
+  i {
+    display: block;
+    height: 10px;
+    margin: 10px 0;
+    background: var(--color-gris);
+    opacity: 0.6;
+  }
+
+  /* Sube hasta apoyarse en la esquina del documento, frente al rótulo. */
+  .dentro > :global(.bandeja) {
+    position: relative;
+    width: 170px;
+    margin: -184px var(--space-md) 0 auto;
+  }
+
+  @container pantalla (max-width: 54em) {
+    .partes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pregunta,
+    .fuente {
+      padding: var(--space-md) max(20px, var(--margen)) calc(var(--space-md) + var(--space-xs));
+    }
+
+    .dentro,
+    .pregunta .dentro {
+      margin-inline: auto;
+    }
+
+    .buscar {
+      margin-top: var(--space-md);
+    }
+
+    .buscador {
+      flex-direction: column;
+    }
+
+    .pagina {
+      margin-inline: var(--space-xs);
+      padding: var(--space-md) var(--space-sm) var(--space-xl);
+      rotate: none;
+    }
+
+    .dentro > :global(.bandeja) {
+      width: 130px;
+      margin: -147px 0 0 auto;
+    }
+  }
+</style>

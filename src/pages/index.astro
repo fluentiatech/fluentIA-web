@@ -1,0 +1,30 @@
+---
+import BandaMetodo from '../components/BandaMetodo.astro';
+import BandaModulo from '../components/BandaModulo.astro';
+import CierreDiagnostico from '../components/CierreDiagnostico.astro';
+import HeroMaquina from '../components/HeroMaquina.astro';
+import BandaDiego from '../components/nosotros/BandaDiego.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Servicios from '../components/Servicios.astro';
+import Base from '../layouts/Base.astro';
+import { TEXTOS } from '../data/textos';
+import { RUTAS } from '../lib/rutas';
+import type { Idioma } from '../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun, nosotros, preguntas, enlaces } = TEXTOS[idioma];
+const { titulo, descripcion, hero, modulo, servicios, metodo } = comun.inicio;
+---
+
+<Base titulo={titulo} descripcion={descripcion} idioma={idioma} ruta={RUTAS.inicio[idioma]} pie="sin-maquina">
+  <HeroMaquina textos={hero} diagnostico={comun.diagnostico} />
+  <BandaModulo textos={modulo} />
+  <Servicios textos={servicios} />
+  <BandaMetodo textos={metodo} />
+  <BandaDiego textos={nosotros.banda} foto={nosotros.foto} enlace={enlaces.nosotros} />
+  <Preguntas textos={preguntas} />
+  <CierreDiagnostico textos={comun.cierre} diagnostico={comun.diagnostico} />
+</Base>

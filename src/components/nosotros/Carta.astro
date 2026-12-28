@@ -1,0 +1,533 @@
+---
+/**
+ * «Nosotros» (lámina «nosotros-b»): una sola hoja blanca que sale de la ranura y baja por cuatro superficies hasta
+ * la firma, con la foto y las piezas de la máquina al margen.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-color.png';
+import engranaje from '../../assets/maquina/g/engranaje.webp';
+import entrada from '../../assets/maquina/g/entrada.webp';
+import hoja from '../../assets/maquina/g/hoja.webp';
+import lente from '../../assets/maquina/g/lente.webp';
+import rodillos from '../../assets/maquina/g/rodillos.webp';
+import salida from '../../assets/maquina/g/salida.webp';
+import sobre from '../../assets/maquina/g/sobre.webp';
+import type { nosotros } from '../../data/textos/nosotros';
+import Retrato from './Retrato.astro';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  textos: typeof nosotros;
+}
+
+const { titular, carta, foto, linkedin, trayectoria, metodo, recibes, donde, posdata } = Astro.props.textos;
+---
+
+<article class="carta">
+  <div class="tramo cabeza">
+    <div class="reticula">
+      <Ranura class="ranura" />
+      <div class="papel">
+        <div class="membrete">
+          <Image src={logo} alt="fluentIA" width={266} format="webp" quality="max" loading="eager" />
+          <span>{carta.lugar}</span>
+        </div>
+        <h1>{titular}</h1>
+        <div class="cuerpo">
+          <p class="hola">{carta.saludo}</p>
+          {carta.parrafos.map((parrafo) => <p>{parrafo}</p>)}
+        </div>
+      </div>
+      <div class="margen">
+        <Retrato textos={foto} prioritaria />
+        <a class="enlace" href={linkedin.url}>{linkedin.texto}</a>
+        <Image class="sobre" src={sobre} alt="" widths={[300, 332]} sizes="300px" loading="eager" />
+      </div>
+    </div>
+  </div>
+
+  <section class="tramo trayectoria" aria-labelledby="trayectoria-titulo">
+    <div class="reticula">
+      <div class="papel">
+        <h2 id="trayectoria-titulo">{trayectoria.titulo}</h2>
+        <ol>
+          {
+            trayectoria.pasos.map(({ paso, texto }) => (
+              <li>
+                <h3>{paso}</h3>
+                <p>{texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="margen">
+        <Image src={salida} alt="" widths={[220, 380, 760]} sizes="(max-width: 900px) 220px, 380px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo metodo" aria-labelledby="metodo-carta-titulo">
+    <div class="reticula">
+      <div class="papel">
+        <h2 id="metodo-carta-titulo">{metodo.titulo}</h2>
+        <ul>
+          {
+            metodo.puntos.map(({ titulo, texto }) => (
+              <li>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="enlace" href={metodo.enlace.ruta}>{metodo.enlace.texto}</a>
+      </div>
+      <div class="margen">
+        <Image src={lente} alt="" widths={[230, 460]} sizes="(max-width: 900px) 30vw, 230px" />
+        <Image src={rodillos} alt="" widths={[230, 460]} sizes="(max-width: 900px) 30vw, 230px" />
+        <Image src={engranaje} alt="" widths={[280, 395]} sizes="(max-width: 900px) 30vw, 280px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="tramo recibes" aria-labelledby="recibes-titulo">
+    <div class="reticula">
+      <div class="papel">
+        <h2 id="recibes-titulo">{recibes.titulo}</h2>
+        <div class="queda">
+          {
+            recibes.cosas.map(({ cosa, texto }) => (
+              <div>
+                <h3>{cosa}</h3>
+                <p>{texto}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="donde">
+          <h2>{donde.titulo}</h2>
+          <p>{donde.texto}</p>
+        </div>
+        <p class="firma"><b>{foto.nombre}</b> <b class="cargo">{foto.cargo}</b></p>
+        <p class="posdata">{posdata.antes}<a href={posdata.ruta}>{posdata.enlace}</a>.</p>
+      </div>
+      <div class="margen">
+        <Image class="hoja" src={hoja} alt="" widths={[320, 345]} sizes="320px" />
+        <Image class="boca" src={entrada} alt="" widths={[220, 330, 558]} sizes="(max-width: 900px) 220px, 330px" />
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  .carta {
+    --color-foco: var(--color-papel-tinta);
+  }
+
+  .tramo {
+    overflow: clip;
+  }
+
+  .cabeza {
+    padding-top: calc(var(--space-md) + var(--space-xs));
+    background: var(--color-grafito);
+  }
+
+  .trayectoria,
+  .recibes {
+    background: var(--color-rosa-palido);
+  }
+
+  .metodo {
+    background: var(--color-tinta);
+  }
+
+  /* Las cinco columnas de la marca: la hoja ocupa tres y el margen, dos. */
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  /* Los titulares se topan por el ancho de la hoja (cqi): con la letra al doble no se parte ninguna palabra. */
+  .papel {
+    container-type: inline-size;
+    grid-column: 1 / 4;
+    min-width: 0;
+    padding: calc(var(--space-lg) + var(--space-xs)) var(--space-lg);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .margen {
+    display: flex;
+    grid-column: 4 / -1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: calc(var(--space-lg) + var(--space-xs));
+  }
+
+  /* El detalle firma: la ranura de la que sale la carta. */
+  .ranura {
+    grid-area: 1 / 1 / 2 / 4;
+    margin-inline: calc(-1 * var(--space-sm));
+  }
+
+  .cabeza .papel {
+    grid-row: 2;
+    padding-top: calc(var(--space-md) + var(--space-xs));
+  }
+
+  .cabeza .margen {
+    --color-foco: var(--color-hueso);
+
+    grid-row: 1 / span 2;
+    justify-content: flex-start;
+    padding-top: calc(var(--space-lg) - var(--space-xs));
+    color: var(--color-hueso);
+  }
+
+  .cabeza :global(.retrato) {
+    rotate: -2.5deg;
+  }
+
+  .sobre {
+    width: min(100%, 300px);
+    margin-top: var(--space-md);
+    rotate: 8deg;
+  }
+
+  .membrete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: calc(var(--space-lg) - var(--space-xs));
+    font-size: var(--font-pie-size);
+  }
+
+  .membrete img {
+    width: auto;
+    height: 38px;
+    min-width: 0;
+    object-fit: contain;
+  }
+
+  h1 {
+    font-size: clamp(min(2.125rem, 100cqi / 7.4), min(4.3vw, 100cqi / 7.4), 3.875rem);
+    line-height: 1.04;
+  }
+
+  h2 {
+    max-width: 16ch;
+    margin-bottom: calc(var(--space-md) + var(--space-xs));
+    font-size: clamp(min(1.875rem, 100cqi / 8.4), min(3.8vw, 100cqi / 8.4), 3.375rem);
+    line-height: 1.06;
+  }
+
+  h3 {
+    font-size: clamp(min(1.25rem, (100cqi - 38px) / 10.4), 1.7vw, var(--font-subtitulo-size));
+  }
+
+  /* «Dónde» es un apartado propio (h2) que se ve como los de su alrededor. */
+  .donde h2 {
+    max-width: none;
+    margin: 0;
+    font-family: var(--font-subtitulo-family);
+    font-size: clamp(min(1.25rem, (100cqi - 38px) / 10.4), 1.7vw, var(--font-subtitulo-size));
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+    letter-spacing: normal;
+  }
+
+  p {
+    overflow-wrap: break-word;
+  }
+
+  .cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    max-width: 54ch;
+    margin-top: calc(var(--space-md) + var(--space-xs));
+    /* Los topes por la hoja (cqi) de aquí y de abajo solo actúan con la letra ampliada. */
+    font-size: min(1.1875rem, 100cqi / 8.6);
+  }
+
+  .hola {
+    font-family: var(--font-subtitulo-family);
+    font-size: var(--font-subtitulo-size);
+    font-weight: var(--font-subtitulo-weight);
+  }
+
+  .enlace {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: var(--space-xs);
+    font-weight: 700;
+    text-align: center;
+    text-underline-offset: var(--space-xs);
+  }
+
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Las tres paradas, con el nombre en grande. */
+  .trayectoria li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-md);
+    align-items: baseline;
+    padding-block: var(--space-md);
+    border-top: 2px solid var(--color-papel-tinta);
+  }
+
+  .trayectoria h3 {
+    font-size: clamp(min(1.875rem, 100cqi / 7.6), min(3.6vw, 100cqi / 13), 3.375rem);
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.05;
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  .trayectoria li:nth-child(2) h3 {
+    padding-left: 0.5em;
+  }
+
+  .trayectoria li:nth-child(3) h3 {
+    color: var(--color-rosa);
+  }
+
+  /* Con la hoja estrecha, el nombre largo necesita más columna. */
+  @media (min-width: 901px) and (max-width: 1150px) {
+    .trayectoria li {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Con la hoja estrecha para su letra, el texto pasa debajo del nombre. */
+  @container (max-width: 24rem) {
+    .trayectoria li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trayectoria li h3 {
+      padding-left: 0;
+      font-size: min(1.875rem, 100cqi / 7.6);
+    }
+  }
+
+  .trayectoria .margen img {
+    width: min(100%, 380px);
+  }
+
+  .metodo li {
+    position: relative;
+    margin-bottom: var(--space-md);
+    padding-left: 38px;
+  }
+
+  .metodo li::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--color-rosa);
+  }
+
+  .metodo li p {
+    margin-top: var(--space-xs);
+    font-size: min(1em, (100cqi - 38px) / 6.5);
+  }
+
+  /* «demonstration» es más larga: con la letra al doble a 320 px se partía. */
+  .metodo li p:lang(en) {
+    font-size: min(1em, (100cqi - 38px) / 7.6);
+  }
+
+  .metodo .margen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    align-items: end;
+    justify-items: center;
+    gap: calc(var(--space-md) + var(--space-xs)) calc(var(--space-md) - var(--space-xs));
+  }
+
+  .metodo .margen img {
+    width: min(100%, 230px);
+  }
+
+  .metodo .margen img:last-child {
+    grid-column: 1 / -1;
+    width: min(60%, 280px);
+  }
+
+  .queda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 40%)), 1fr));
+    column-gap: var(--space-md);
+  }
+
+  .queda > div {
+    container-type: inline-size;
+    padding-block: 20px var(--space-md);
+    border-top: 4px solid var(--color-rosa);
+  }
+
+  .queda h3 {
+    font-size: clamp(min(1.25rem, 100cqi / 9.4), min(1.7vw, 100cqi / 9.4), var(--font-subtitulo-size));
+  }
+
+  .queda p,
+  .donde p {
+    margin-top: 12px;
+  }
+
+  .queda p {
+    font-size: min(1em, 100cqi / 6.5);
+  }
+
+  .donde p {
+    font-size: min(1em, (100cqi - 64px) / 6.5);
+  }
+
+  .donde {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background: var(--color-rosa-palido);
+  }
+
+  .firma {
+    margin-top: calc(var(--space-md) + var(--space-sm));
+    padding-left: var(--space-sm);
+    border-left: 14px solid var(--color-rosa);
+    font-family: var(--font-titulo-family);
+    font-size: clamp(min(1.625rem, (100cqi - 30px) / 7.4), min(3vw, (100cqi - 30px) / 7.4), 2.625rem);
+    line-height: 1.15;
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  .firma b {
+    display: block;
+  }
+
+  .cargo::first-letter {
+    text-transform: uppercase;
+  }
+
+  .posdata {
+    margin-top: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .posdata a {
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .recibes .margen {
+    justify-content: space-between;
+  }
+
+  .hoja {
+    width: min(70%, 320px);
+    rotate: -8deg;
+  }
+
+  .boca {
+    width: min(70%, 330px);
+  }
+
+  @media (max-width: 900px) {
+    .papel,
+    .margen,
+    .ranura {
+      grid-column: 1 / -1;
+    }
+
+    .papel {
+      padding: var(--space-md) 20px calc(var(--space-md) + var(--space-xs));
+    }
+
+    .margen {
+      padding-block: calc(var(--space-md) + var(--space-xs));
+    }
+
+    /* La foto va encima y la carta sale de la ranura, justo debajo. */
+    .cabeza {
+      padding-top: calc(var(--space-md) - 4px);
+    }
+
+    .ranura {
+      grid-row: 2;
+      margin-inline: calc(-1 * var(--space-xs));
+    }
+
+    .cabeza .papel {
+      grid-row: 3;
+      padding-top: 28px;
+    }
+
+    .cabeza .margen {
+      grid-row: 1;
+      gap: 12px;
+      padding-block: 12px 20px;
+    }
+
+    .cabeza :global(.retrato) {
+      max-width: 232px;
+    }
+
+    .sobre,
+    .hoja {
+      display: none;
+    }
+
+    .membrete {
+      margin-bottom: var(--space-md);
+    }
+
+    .trayectoria li {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: calc(var(--space-md) - var(--space-xs));
+    }
+
+    .trayectoria li:nth-child(2) h3 {
+      padding-left: 0;
+    }
+
+    .queda {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trayectoria .margen img,
+    .boca {
+      width: 220px;
+    }
+
+    .metodo .margen {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .metodo .margen img,
+    .metodo .margen img:last-child {
+      grid-column: auto;
+      width: min(100%, 180px);
+    }
+  }
+</style>

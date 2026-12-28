@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-icon.png';
+import type { es } from '../data/textos/es';
+import { RUTAS } from '../lib/rutas';
+import { esPaginaActual, type Idioma } from '../lib/seo';
+import Boton from './Boton.astro';
+import Menu from './Menu.astro';
+
+interface Props {
+  textos: typeof es;
+  idioma: Idioma;
+  ruta: string;
+}
+
+const { textos, idioma, ruta } = Astro.props;
+---
+
+<header class="cabecera" data-opaco>
+  <div class="dentro">
+    <a class="logo" href={RUTAS.inicio[idioma]}>
+      <Image src={logo} alt="fluentIA" width={288} format="webp" quality="max" loading="eager" />
+    </a>
+    <Menu id="menu-cabecera" clase="menu-cabecera" textos={textos} idioma={idioma} ruta={ruta} />
+    <div class="accion">
+      <Boton href={textos.diagnostico.ruta} cta="diagnostico" actual={esPaginaActual(Astro.url.pathname, textos.diagnostico.ruta)}>
+        {textos.diagnostico.boton}
+      </Boton>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    --color-foco: var(--color-hueso);
+
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: grid;
+    align-items: center;
+    min-height: var(--cabecera-alto);
+    padding-inline: var(--margen);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .dentro {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    max-width: var(--ancho);
+    margin-inline: auto;
+  }
+
+  /* El logo no se aplasta con la letra ampliada: cede el botón, en dos líneas. */
+  .logo {
+    flex-shrink: 0;
+    margin-right: auto;
+  }
+
+  .logo img {
+    width: auto;
+    height: 44px;
+  }
+
+  /* Con el menú lleno, el botón no se parte en dos líneas. */
+  @media (min-width: 761px) {
+    .accion {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 30em) {
+    .accion {
+      flex-shrink: 1;
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dentro {
+      column-gap: var(--space-xs);
+    }
+
+    .logo img {
+      height: 32px;
+    }
+
+    .accion {
+      min-width: 0;
+      font-size: var(--font-pie-size);
+    }
+
+    .accion :global(.boton) {
+      padding: var(--space-xs) calc(var(--space-sm) - var(--space-xs) / 2);
+    }
+  }
+
+  /* A 320 px, logo y botón caben en una fila. */
+  @media (max-width: 360px) {
+    .logo img {
+      height: 22px;
+    }
+
+    .accion :global(.boton) {
+      padding-inline: var(--space-xs);
+    }
+
+    /* El botón inglés es unos píxeles más largo: con menos aire sigue en una línea. */
+    .accion :global(.boton:lang(en)) {
+      padding-inline: calc(var(--space-xs) / 2);
+    }
+  }
+
+  /* Móvil con la letra grande: el botón crece hasta los 20 px, con los que la cabecera sigue en sus 72. */
+  @media (max-width: 19em) {
+    .accion {
+      font-size: min(var(--font-pie-size), 6.25vw, 20px);
+    }
+
+    .accion :global(.boton) {
+      line-height: 1.25;
+    }
+  }
+</style>

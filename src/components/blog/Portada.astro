@@ -1,0 +1,141 @@
+---
+/** La pregunta del artículo más nuevo en grande, con la boca de la máquina, su ilustración y su resumen. */
+import { Image } from 'astro:assets';
+import './comun.css';
+import boca from '../../assets/maquina/g/entrada.webp';
+import Boton from '../Boton.astro';
+import type { Resumen } from './tipos';
+
+interface Props {
+  pregunta: string;
+  leer: string;
+  articulo: Resumen;
+}
+
+const { pregunta, leer, articulo } = Astro.props;
+// Sin pregunta propia, el título va en grande y es su encabezado: no se repite debajo.
+const Grande = articulo.pregunta ? 'p' : 'h2';
+---
+
+<section class="portada">
+  <div class="reticula-blog">
+    <h1>{pregunta}</h1>
+    <Grande class="grande">
+      <a href={articulo.ruta}>{articulo.pregunta ?? articulo.titulo}</a>
+    </Grande>
+    <Image class="boca" src={boca} alt="" widths={[240, 360, boca.width]} sizes="220px" loading="eager" />
+    <div class="lamina lamina-tinta">
+      <Image
+        src={articulo.imagen}
+        alt={articulo.alt}
+        widths={[360, 640, 960, articulo.imagen.width]}
+        sizes="(max-width: 900px) 100vw, 800px"
+        loading="eager"
+        data-ilustracion
+      />
+    </div>
+    <div class="resumen">
+      {articulo.pregunta && <h2>{articulo.titulo}</h2>}
+      <p>{articulo.descripcion}</p>
+      <p class="firma">{articulo.firma}</p>
+      <Boton href={articulo.ruta} variante="sobre-claro">{leer}</Boton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portada {
+    overflow: clip;
+    padding-block: var(--space-lg);
+  }
+
+  h1 {
+    grid-column: 1 / 5;
+    margin-bottom: var(--space-md);
+    font-size: min(clamp(1.25rem, 1.8vw, 1.5rem), 6.4vw);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .grande {
+    grid-column: 1 / 5;
+    font-family: var(--font-titulo-family);
+    font-size: clamp(min(2.125rem, (100vw - 40px) / 10.8), 6.2vw, 5.75rem);
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.04;
+    letter-spacing: var(--font-titulo-letter-spacing);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .grande a {
+    text-decoration-color: transparent;
+    text-decoration-thickness: 4px;
+  }
+
+  .grande a:hover {
+    text-decoration-color: var(--color-rosa);
+  }
+
+  .reticula-blog > :global(.boca) {
+    grid-column: 5;
+    grid-row: 1 / span 2;
+    align-self: end;
+    justify-self: center;
+    width: min(78%, 220px);
+  }
+
+  .lamina {
+    grid-column: 1 / 4;
+    align-self: start;
+    margin-top: calc(var(--space-md) + var(--space-xs));
+  }
+
+  .resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 4 / -1;
+    align-self: center;
+    justify-items: start;
+    gap: var(--space-sm);
+    margin-top: calc(var(--space-md) + var(--space-xs));
+    overflow-wrap: break-word;
+  }
+
+  h2 {
+    font-size: min(clamp(1.375rem, 2.1vw, 1.875rem), 2.3vw + 0.5rem);
+    line-height: 1.12;
+  }
+
+  .firma {
+    color: var(--color-papel-gris);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 900px) {
+    .portada {
+      padding-block: var(--space-md) calc(var(--space-md) + var(--space-sm));
+    }
+
+    h1,
+    .grande,
+    .lamina,
+    .resumen {
+      grid-column: 1 / -1;
+    }
+
+    .reticula-blog > :global(.boca) {
+      display: none;
+    }
+
+    .lamina,
+    .resumen {
+      margin-top: var(--space-md);
+    }
+
+    h2 {
+      font-size: min(1.375rem, 6.4vw);
+    }
+  }
+</style>

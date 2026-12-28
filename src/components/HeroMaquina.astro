@@ -1,0 +1,774 @@
+---
+import arranque1931 from '../assets/maquina/carteles/arranque-1931.webp';
+import arranque3448 from '../assets/maquina/carteles/arranque-3448.webp';
+import arranqueMovil from '../assets/maquina/carteles/arranque-movil.webp';
+import montada1393 from '../assets/maquina/carteles/montada-1393.webp';
+import montada2488 from '../assets/maquina/carteles/montada-2488.webp';
+import montada796 from '../assets/maquina/carteles/montada-796.webp';
+import datos from '../../docs/designs/HU-001-hero/piezas.json';
+import type { es } from '../data/textos/es';
+import type { Diagnostico } from '../data/textos/tipos';
+import { MODO_SCROLL } from '../lib/maquina';
+import Boton from './Boton.astro';
+
+interface Props {
+  textos: (typeof es)['inicio']['hero'];
+  diagnostico: Diagnostico;
+}
+
+const { textos, diagnostico } = Astro.props;
+
+const servicios = textos.pasos.filter((p) => p.tipo === 'servicio');
+const resultados = textos.pasos.filter((p) => p.tipo === 'resultado');
+
+const carteles = [
+  // MODO_SCROLL es la misma condición que usan el CSS de abajo y el script.
+  { media: `${MODO_SCROLL} and (max-width: 480px)`, imagen: arranqueMovil },
+  { media: `${MODO_SCROLL} and (min-width: 900px) and (min-resolution: 1.5dppx)`, imagen: arranque3448 },
+  { media: MODO_SCROLL, imagen: arranque1931 },
+  { media: '(min-width: 900px) and (min-resolution: 1.5dppx)', imagen: montada2488 },
+  { media: '(min-width: 900px)', imagen: montada1393 },
+];
+
+// Piezas que insertará el script: van sin src para que no se descarguen solas.
+const ficheros = import.meta.glob<ImageMetadata>('../assets/maquina/{m,g}/*.webp', { eager: true, import: 'default' });
+const piezas = datos.capas.map((nombre) => {
+  const base = nombre.replace(/-(canto|\d)$/, '');
+  const { ancho, alto } = datos.piezas[base as keyof typeof datos.piezas];
+  return {
+    nombre,
+    ancho,
+    alto,
+    m: ficheros[`../assets/maquina/m/${base}.webp`]?.src,
+    g: ficheros[`../assets/maquina/g/${base}.webp`]?.src,
+  };
+});
+
+// Medidas de la máquina, en unidades de piezas.json: el cartel se coloca solo con CSS.
+const medidas = {
+  '--rueda-alto': datos.piezas.rueda.alto,
+  '--entrada-alto': datos.piezas.entrada.alto,
+  '--montada-ancho': datos.montada.ancho,
+  '--montada-alto': datos.montada.alto,
+  '--cartel-ancho': datos.carteles['arranque-1931'].lienzo[2],
+  '--cartel-movil': datos.carteles['arranque-movil'].lienzo[2],
+};
+---
+
+<section class="maquina" data-maquina style={medidas}>
+  <div class="arranque">
+    <div class="inicio" data-paso-id="arranque" data-opaco>
+      <h1 data-texto>
+        {
+          textos.titular.map((linea) => (
+            <Fragment>
+              <span class="linea">
+                {linea.map((trozo) => (
+                  <Fragment>
+                    <span class="trozo">{trozo}</span>{' '}
+                  </Fragment>
+                ))}
+              </span>{' '}
+            </Fragment>
+          ))
+        }
+      </h1>
+      <div class="propuesta">
+        <p data-texto>{textos.entradilla}</p>
+        <div data-texto>
+          <Boton href={diagnostico.ruta} variante="sobre-rosa" cta="diagnostico">{diagnostico.boton}</Boton>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="escena" data-opaco>
+    <picture>
+      {carteles.map(({ media, imagen }) => <source media={media} srcset={imagen.src} width={imagen.width} height={imagen.height} />)}
+      <img
+        class="cartel"
+        data-maquina-imagen
+        src={montada796.src}
+        width={montada796.width}
+        height={montada796.height}
+        alt={textos.altMaquina}
+        fetchpriority="high"
+      />
+    </picture>
+    <div class="camara" aria-hidden="true"></div>
+    <template data-maquina-piezas>
+      {piezas.map((p) => <img data-pieza={p.nombre} data-m={p.m} data-g={p.g} width={p.ancho} height={p.alto} alt="" />)}
+    </template>
+    <a class="saltar-maquina" href="#tras-maquina" data-saltar-maquina data-texto>{textos.saltar}</a>
+  </div>
+
+  <div class="recorrido">
+    <!-- Repite los nombres de los títulos: solo para la vista. -->
+    <div class="avance" aria-hidden="true">
+      {servicios.map((s) => <div data-avance="pendiente">{s.titulo}</div>)}
+    </div>
+    <div class="pasos">
+      <ol role="list" aria-label={textos.servicios}>
+        {
+          servicios.map((paso) => (
+            <li class="panel servicio" role="listitem" data-paso-id={paso.id} data-opaco>
+              <div class="dentro">
+                <h2 data-texto>
+                  {paso.lineas.map((linea) => (
+                    <Fragment>
+                      <span>{linea}</span>{' '}
+                    </Fragment>
+                  ))}
+                </h2>
+                <p data-texto>{paso.frase}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="resultado">
+        {
+          resultados.map((paso) => (
+            <div class="panel final" data-paso-id={paso.id} data-opaco>
+              <h2 data-texto>
+                {paso.lineas.map((linea) => (
+                  <Fragment>
+                    <span>{linea}</span>{' '}
+                  </Fragment>
+                ))}
+              </h2>
+              <div class="dentro">
+                <p data-texto>{paso.frase}</p>
+                {paso.id === 'hecho' && (
+                  <div data-texto>
+                    <Boton href={diagnostico.ruta} variante="sobre-claro" cta="diagnostico">
+                      {diagnostico.boton}
+                    </Boton>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarMaquina } from '../scripts/maquina';
+
+  const seccion = document.querySelector<HTMLElement>('[data-maquina]');
+  if (seccion) iniciarMaquina(seccion);
+</script>
+
+<style>
+  /*
+   * Sin más, este CSS pinta el modo fijo: máquina montada y todo seguido.
+   * El recorrido va entero dentro de la consulta MODO_SCROLL, más abajo.
+   */
+  .maquina {
+    --svh: 1vh;
+    --franja: calc(320px + var(--barra));
+    --escena: calc(100 * var(--svh) - var(--cabecera-alto) - var(--franja));
+    --relleno: max(24px, calc(0.12 * var(--franja)));
+    /* El margen lateral de la cabecera; «cont» es el ancho del contenido. */
+    --lado: max(var(--margen), calc((100cqw - var(--ancho)) / 2));
+    --cont: calc(100cqw - 2 * var(--lado));
+    /* Divisores de los tamaños: ancho de cada texto en veces su cuerpo. Cambian con el idioma. */
+    --div-titular: 11.6;
+    --div-titular-movil: 7.8;
+    --div-nombre: 10.1;
+    --div-frase: 16;
+    --div-entra: 7.4;
+    --div-hecho: 6.8;
+
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+    background: var(--color-hueso);
+  }
+
+  /* El inglés: mismos cuerpos, otros anchos. */
+  .maquina:lang(en) {
+    --div-titular: 12.7;
+    --div-titular-movil: 9.7;
+    --div-nombre: 7.6;
+    --div-entra: 6.6;
+    --div-hecho: 6.6;
+  }
+
+  @supports (height: 100svh) {
+    .maquina {
+      --svh: 1svh;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .maquina {
+      --franja: clamp(232px, calc(35 * var(--svh)), 360px);
+    }
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h2 span {
+    display: block;
+  }
+
+  /* Escena */
+  .escena {
+    container-type: size;
+    position: relative;
+    grid-row: 1;
+    height: max(
+      160px,
+      min(var(--escena), calc((100cqw - 14px) * var(--montada-alto) / var(--montada-ancho) + var(--space-lg)))
+    );
+    overflow: hidden;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .cartel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100cqw - 14px, 96cqh * var(--montada-ancho) / var(--montada-alto));
+    max-width: none;
+    height: auto;
+    translate: -50% -50%;
+  }
+
+  /* La cámara: el script la mueve; dentro, las piezas en sus unidades al zoom mayor. */
+  .camara {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform-origin: 0 0;
+  }
+
+  .camara img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    will-change: transform;
+  }
+
+  .camara img[data-pieza='engranaje-canto'] {
+    filter: brightness(0.5);
+  }
+
+  .saltar-maquina {
+    display: none;
+  }
+
+  /* Franja del inicio */
+  .arranque {
+    grid-row: 2;
+  }
+
+  .inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: var(--space-md);
+    padding: 20px var(--lado);
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  h1 {
+    font-size: min(42px, var(--cont) / var(--div-titular-movil));
+  }
+
+  .linea,
+  .trozo {
+    display: block;
+  }
+
+  .propuesta {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  .propuesta p {
+    max-width: 40ch;
+  }
+
+  /* Servicios sobre rosa: una, dos o cuatro columnas. */
+  ol {
+    display: grid;
+    margin: 0;
+    padding: 0 var(--lado) 0 calc(var(--lado) - var(--space-sm));
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    list-style: none;
+  }
+
+  .servicio {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .servicio .dentro {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .servicio h2 {
+    font-size: min(28px, 100cqw / var(--div-nombre));
+  }
+
+  /* El resultado, sobre la hoja. */
+  .resultado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-md) var(--lado);
+    gap: var(--space-lg);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+  }
+
+  .final {
+    container-type: inline-size;
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+  }
+
+  .final h2 {
+    color: var(--color-rosa);
+    font-size: min(42px, 100cqw / var(--div-entra));
+  }
+
+  .final .dentro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  .final p {
+    font-family: var(--font-subtitulo-family);
+    font-size: 20px;
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  /* El botón al pasar es hueso, como este panel: aquí pasa a tinta. */
+  .final :global(.boton:hover) {
+    border-color: var(--color-tinta);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .avance {
+    display: none;
+  }
+
+  @media (min-width: 600px) {
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .escena {
+      height: max(240px, var(--escena));
+    }
+
+    .cartel {
+      width: min(100cqw - 80px, 96cqh * var(--montada-ancho) / var(--montada-alto));
+    }
+
+    /* La misma composición que la primera pantalla del recorrido: escena y franja llenan la ventana. */
+    .inicio {
+      min-height: var(--franja);
+      align-content: space-evenly;
+      gap: var(--space-sm);
+      padding-block: var(--relleno);
+    }
+
+    h1 {
+      font-size: min(var(--font-display-size), 0.3 * var(--franja), var(--cont) / var(--div-titular));
+    }
+
+    .trozo {
+      display: inline;
+    }
+
+    .propuesta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .resultado {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: calc(var(--space-md) - var(--space-xs));
+      padding-block: var(--space-lg);
+    }
+
+    .final {
+      align-content: center;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .inicio {
+      grid-template-columns: minmax(0, 1fr) 306px;
+      align-content: center;
+      align-items: center;
+      gap: calc(var(--space-md) - var(--space-xs));
+    }
+
+    h1 {
+      font-size: min(var(--font-display-size), 0.3 * var(--franja), (var(--cont) - 350px) / var(--div-titular));
+    }
+
+    .propuesta {
+      display: grid;
+      gap: 18px;
+    }
+  }
+
+  /* MODO_SCROLL: la escena se queda pegada y los pasos se apilan como hojas, sin script. */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 600px) and (min-height: 37.5em) {
+    .maquina {
+      /* Cero con la letra normal. En ventanas muy altas la franja crece con la letra y los textos siguen cabiendo. */
+      --extra: max(0px, 1rem - 16px);
+      --franja: calc(320px + var(--barra) + 18 * var(--extra));
+      grid-template-rows: auto auto;
+      overflow: clip;
+    }
+
+    @media (min-width: 900px) {
+      .maquina {
+        --franja: calc(clamp(232px, calc(35 * var(--svh)), 360px) + 18 * var(--extra));
+      }
+    }
+
+    .escena {
+      position: sticky;
+      top: var(--cabecera-alto);
+      z-index: 3;
+      grid-area: 1 / 1 / span 2;
+      align-self: start;
+      height: var(--escena);
+      /* Al acabar, la escena sube con la última hoja en vez de taparla. */
+      margin-bottom: var(--franja);
+    }
+
+    /*
+     * Cartel de arranque: la esquina y el zoom del momento «Inicio» de la cámara. --z es px por unidad.
+     * Menos de 900 px: el módulo de entrada llena el alto.
+     */
+    .cartel {
+      --z: calc(100cqh / (var(--entrada-alto) + 50));
+
+      top: 22px;
+      left: 14px;
+      width: calc(var(--cartel-ancho) * var(--z));
+      translate: none;
+    }
+
+    .saltar-maquina {
+      position: absolute;
+      top: 0;
+      right: var(--lado);
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 10px;
+      background: var(--color-tinta);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: underline 2px;
+      text-underline-offset: var(--trazo-foco);
+    }
+
+    .saltar-maquina:focus-visible {
+      outline-offset: calc(-1 * var(--trazo-foco));
+    }
+
+    .arranque {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      grid-area: 1 / 1;
+      align-content: end;
+      height: calc(100 * var(--svh) - var(--cabecera-alto));
+    }
+
+    .inicio {
+      height: var(--franja);
+      min-height: 0;
+      padding-bottom: calc(20px + var(--barra));
+    }
+
+    .inicio :global(.boton) {
+      scroll-margin-top: calc(100 * var(--svh) - var(--franja));
+    }
+
+    .recorrido {
+      display: grid;
+      grid-area: 2 / 1;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .avance,
+    .pasos {
+      grid-area: 1 / 1;
+    }
+
+    ol,
+    .resultado {
+      display: contents;
+    }
+
+    /* El canto de cada hoja: se ve subir sobre la anterior. Asentada, se confunde con la escena. */
+    .panel::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--trazo-foco);
+      background: var(--color-tinta);
+    }
+
+    .panel {
+      position: sticky;
+      top: calc(100 * var(--svh) - var(--franja));
+      z-index: 0;
+      height: var(--franja);
+      scroll-margin-top: calc(100 * var(--svh) - var(--franja));
+    }
+
+    /* La misma separación que en src/lib/maquina.ts. */
+    .servicio ~ .servicio,
+    .final {
+      margin-top: max(0px, 48 * var(--svh) - var(--franja));
+    }
+
+    .pasos::after {
+      content: '';
+      display: block;
+      height: max(0px, calc(52 * var(--svh) - var(--franja)));
+    }
+
+    .servicio {
+      display: grid;
+      align-content: start;
+      padding: 20px var(--lado) calc(20px + var(--barra));
+      background: var(--color-rosa);
+      color: var(--color-hueso);
+    }
+
+    .servicio .dentro {
+      container-type: normal;
+      gap: 10px;
+    }
+
+    .servicio h2 {
+      font-size: min(42px, var(--cont) / var(--div-nombre));
+      line-height: var(--font-display-line-height);
+    }
+
+    .servicio p {
+      font-family: var(--font-subtitulo-family);
+      font-size: 20px;
+      font-weight: var(--font-subtitulo-weight);
+      line-height: 1.05;
+    }
+
+    .final {
+      container-type: normal;
+      z-index: 2;
+      align-content: center;
+      gap: 18px;
+      padding: 20px var(--lado) calc(20px + var(--barra));
+      background: var(--color-hueso);
+      color: var(--color-papel-tinta);
+    }
+
+    .final h2 {
+      font-size: min(42px, var(--cont) / var(--div-entra));
+      line-height: var(--font-display-line-height);
+    }
+
+    .final[data-paso-id='hecho'] h2 {
+      font-size: min(42px, var(--cont) / var(--div-hecho));
+    }
+
+    .final .dentro {
+      gap: var(--space-sm);
+    }
+
+    /* La máquina en pequeño: solo cuando el script la mueve (data-modo="scroll"). */
+    .maquina[data-modo='scroll'] .avance {
+      position: sticky;
+      top: calc(100 * var(--svh) - var(--franja));
+      z-index: 1;
+      display: grid;
+      align-self: start;
+      align-content: end;
+      gap: 4px;
+      height: var(--franja);
+      padding: 20px var(--lado) calc(20px + var(--barra));
+      color: var(--color-hueso);
+      font-family: var(--font-subtitulo-family);
+      font-size: var(--font-pie-size);
+      font-weight: var(--font-subtitulo-weight);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* En móvil la hoja siguiente sube por detrás: se esconde bajo la banda, sin letras entre las filas. */
+    .maquina[data-modo='scroll'] .avance::before {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: calc(4 * 27px + 3 * 4px + 20px + var(--barra) + var(--space-sm));
+      background: var(--color-rosa);
+    }
+
+    [data-avance] {
+      display: flex;
+      align-items: center;
+      height: 27px;
+      padding-inline: var(--space-sm);
+      border: 2px solid var(--color-hueso);
+      /* Opaca: la hoja siguiente pasa por detrás sin mezclar sus letras con la fila. */
+      background: var(--color-rosa);
+      transform: translateX(var(--space-sm));
+    }
+
+    [data-avance='activo'] {
+      background: var(--color-hueso);
+      color: var(--color-rosa);
+      transform: none;
+    }
+
+    [data-avance='enganchado'] {
+      border-color: var(--color-tinta);
+      background: var(--color-tinta);
+      transform: none;
+    }
+
+    @media (max-width: 480px) {
+      .cartel {
+        width: calc(var(--cartel-movil) * var(--z));
+      }
+    }
+
+    @media (min-width: 900px) {
+      /* El inicio llena el ancho; en ventanas anchas y bajas manda el ancho y, en las demás, el alto. */
+      .cartel {
+        --z: max(92cqh / var(--rueda-alto), min(100cqw / var(--cartel-ancho), 115cqh / var(--rueda-alto)));
+
+        top: 30px;
+        left: calc(0.6 * var(--lado));
+      }
+
+      .saltar-maquina {
+        top: 10px;
+      }
+
+      .inicio {
+        padding-block: var(--relleno);
+      }
+
+      .servicio {
+        grid-template-columns: minmax(0, 1fr) 316px;
+        align-content: center;
+        column-gap: 48px;
+        padding-block: var(--relleno);
+      }
+
+      .servicio .dentro {
+        gap: 12px;
+      }
+
+      .servicio h2 {
+        font-size: min(var(--font-display-size), 0.26 * var(--franja), (var(--cont) - 364px) / var(--div-nombre));
+      }
+
+      .servicio p {
+        font-size: min(56px, 0.175 * var(--franja), (var(--cont) - 364px) / var(--div-frase));
+        letter-spacing: var(--font-display-letter-spacing);
+      }
+
+      .final {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-content: center;
+        align-items: center;
+        column-gap: calc(var(--space-md) - var(--space-xs));
+        padding-block: var(--relleno);
+      }
+
+      .final h2,
+      .final[data-paso-id='hecho'] h2 {
+        font-size: min(var(--font-display-size), 0.3 * var(--franja), 0.6 * var(--cont) / var(--div-entra));
+      }
+
+      .final .dentro {
+        gap: 22px;
+      }
+
+      .final p {
+        font-size: clamp(20px, 2.36cqw, 34px);
+      }
+
+      .maquina[data-modo='scroll'] .avance {
+        justify-self: end;
+        align-content: center;
+        gap: 6px;
+        width: calc(316px + var(--lado));
+        padding: var(--relleno) calc(var(--lado) + var(--space-sm)) var(--relleno) 0;
+        font-size: 20px;
+      }
+
+      .maquina[data-modo='scroll'] .avance::before {
+        content: none;
+      }
+
+      [data-avance] {
+        height: min(52px, (var(--franja) - 2 * var(--relleno) - 18px) / 4);
+      }
+    }
+  }
+
+  @media print {
+    .avance {
+      display: none !important;
+    }
+
+    .escena {
+      position: relative !important;
+      top: 0 !important;
+    }
+
+    .inicio,
+    .panel,
+    ol,
+    .resultado,
+    h2 {
+      position: static !important;
+      height: auto !important;
+      background: none !important;
+      color: var(--color-papel-tinta) !important;
+    }
+  }
+</style>

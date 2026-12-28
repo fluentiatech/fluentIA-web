@@ -1,0 +1,55 @@
+---
+// La plantilla de artículo (lámina «articulo-b») con las guías. Textos: docs/textos/guias/.
+import { render } from 'astro:content';
+import Articulo from '../../components/articulo/Articulo.astro';
+import Cierre from '../../components/guias/Cierre.astro';
+import { listaDeGuias } from '../../components/guias/lista';
+import Otras from '../../components/guias/Otras.astro';
+import { articulo } from '../../data/textos/articulo';
+import { es } from '../../data/textos/es';
+import { textos as expedienta } from '../../data/textos/expedienta';
+import { textos } from '../../data/textos/guias';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const lista = await listaDeGuias();
+  return lista.map((guia) => ({ params: { slug: guia.entrada.id }, props: { guia, otras: lista.filter((o) => o !== guia) } }));
+}
+
+const { guia, otras } = Astro.props;
+const { entrada } = guia;
+// Solo la guía que trae preguntas invita a plantearlas en la demo.
+const cierre = guia.preguntas ? textos.cierreConPreguntas : textos.cierreGuia;
+// Compila el Markdown: sin cuerpo no se publica.
+await render(entrada);
+if (!entrada.rendered?.html) throw new Error(`La guía «${entrada.id}» no tiene texto`);
+---
+
+<Base titulo={guia.buscador} descripcion={guia.descripcion} ruta={guia.ruta}>
+  <Articulo
+    textos={{ ...articulo, indice: textos.indice }}
+    titulo={guia.titulo}
+    entradilla={guia.entradilla}
+    firma={`${textos.firma.antes} ${guia.minutos} ${textos.firma.despues}`}
+    migas={{
+      rotulo: textos.ruta_rotulo,
+      pasos: [{ texto: expedienta.nombre, ruta: expedienta.ruta }, { texto: textos.nombre, ruta: textos.ruta }, { texto: guia.corto }],
+    }}
+    imagen={guia.imagen}
+    recortada
+    hoja
+    html={entrada.rendered.html}
+    autor={articulo.autor}
+    siguientes={[]}
+  >
+    <Fragment slot="cierre">
+      <Otras
+        titulo={articulo.sigueLeyendo}
+        leer={textos.leer}
+        todas={{ texto: textos.verTodas, ruta: textos.ruta }}
+        guias={otras.map((o) => ({ ...o, resumen: o.descripcion }))}
+      />
+      <Cierre textos={cierre} demo={{ boton: expedienta.cabecera.boton, ruta: expedienta.demo.ruta }} diagnostico={es.diagnostico} />
+    </Fragment>
+  </Articulo>
+</Base>

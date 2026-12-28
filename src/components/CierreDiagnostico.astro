@@ -1,0 +1,109 @@
+---
+import montada1393 from '../assets/maquina/carteles/montada-1393.webp';
+import montada2488 from '../assets/maquina/carteles/montada-2488.webp';
+import montada796 from '../assets/maquina/carteles/montada-796.webp';
+import type { es } from '../data/textos/es';
+import type { Diagnostico } from '../data/textos/tipos';
+import Boton from './Boton.astro';
+
+interface Props {
+  textos: (typeof es)['cierre'];
+  diagnostico: Diagnostico;
+}
+
+const { textos, diagnostico } = Astro.props;
+// Los mismos ficheros del hero, sin volver a comprimirlos.
+const carteles = [montada796, montada1393, montada2488];
+---
+
+<section class="cierre" data-cierre aria-labelledby="cierre-titulo">
+  <div class="reticula">
+    <h2 id="cierre-titulo">{textos.titulo}</h2>
+    <div class="dicho">
+      <p>{textos.texto}</p>
+      <Boton href={diagnostico.ruta} variante="sobre-rosa" cta="diagnostico">
+        {diagnostico.boton}
+      </Boton>
+    </div>
+  </div>
+  <img
+    class="maquina-montada"
+    src={montada1393.src}
+    srcset={carteles.map((c) => `${c.src} ${c.width}w`).join(', ')}
+    sizes="(max-width: 760px) 100vw, 1180px"
+    width={montada2488.width}
+    height={montada2488.height}
+    alt={textos.altMaquina}
+    loading="lazy"
+    decoding="async"
+  />
+</section>
+
+<style>
+  .cierre {
+    padding-block: var(--space-xl) var(--space-lg);
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  h2 {
+    grid-column: 1 / 4;
+    font-size: clamp(min(2.125rem, (100vw - 40px) / 10.1), 5.4vw, 5.125rem);
+  }
+
+  /* En columnas y con la letra ampliada, «Cuéntanos» cabe entera. */
+  @media (min-width: 761px) {
+    h2 {
+      font-size: min(clamp(2.125rem, 5.4vw, 5.125rem), 7.5vw);
+    }
+  }
+
+  .dicho {
+    display: grid;
+    grid-column: 4 / -1;
+    align-self: end;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  p {
+    font-size: 1.25rem;
+  }
+
+  .maquina-montada {
+    width: min(100% - 2 * var(--space-xs), 1180px);
+    margin: var(--space-md) auto 0;
+  }
+
+  /* En tableta la columna es estrecha: el botón no se parte en dos líneas. */
+  @media (max-width: 960px) {
+    .dicho :global(.boton) {
+      padding-inline: var(--space-sm);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .cierre {
+      padding-block: var(--space-lg) var(--space-md);
+    }
+
+    h2,
+    .dicho {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      margin-top: var(--space-md);
+    }
+  }
+</style>

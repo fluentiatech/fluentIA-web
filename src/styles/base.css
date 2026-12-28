@@ -1,0 +1,137 @@
+:root {
+  --ancho: 1360px;
+  /* En apaisado, con «viewport-fit=cover», el margen aparta también la muesca: los fondos llegan al borde. */
+  --margen: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --trazo-foco: 3px;
+  /* Alto fijo de la cabecera pegada: el hero y los saltos cuentan con él. */
+  --cabecera-alto: 109px;
+  /* Alto de la barra fija de móvil (BarraMovil): quien llena la ventana tiene que dejarle sitio. */
+  --barra: 0px;
+  /* Cuerpo de un h2, también para el lema del pie. El mínimo deja entero «Automatización» a 320 px. */
+  --cuerpo-h2: clamp(min(2.125rem, (100vw - 40px) / 10.1), 3.9vw, var(--font-titulo-size));
+}
+
+@media (max-width: 760px) {
+  :root {
+    --cabecera-alto: 72px;
+    /* Con la letra al doble, el número de WhatsApp necesita dos líneas. */
+    --barra: calc(max(60px, 3.2rem) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Móvil con la letra grande (19em son 304 px con la normal: no entra ningún móvil): la barra no crece con ella. */
+@media (max-width: 19em) {
+  :root {
+    --barra: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* En tableta con letra muy grande, el botón de la cabecera va en dos líneas y esta crece. */
+@media (min-width: 761px) and (max-width: 30em) {
+  :root {
+    --cabecera-alto: 4.25rem;
+  }
+}
+
+/* Al imprimir no hay barra: tampoco su hueco. */
+@media print {
+  :root {
+    --barra: 0px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--cabecera-alto);
+  scroll-padding-bottom: var(--barra);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-bottom: var(--barra);
+  background: var(--color-crema);
+  color: var(--color-papel-tinta);
+  font-family: var(--font-texto-family);
+  font-size: var(--font-texto-size);
+  font-weight: var(--font-texto-weight);
+  line-height: var(--font-texto-line-height);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-family: var(--font-display-family);
+  font-size: clamp(min(2.625rem, (100vw - 40px) / 7.8), 6.1vw, var(--font-display-size));
+  font-weight: var(--font-display-weight);
+  line-height: var(--font-display-line-height);
+  letter-spacing: var(--font-display-letter-spacing);
+}
+
+h2 {
+  font-family: var(--font-titulo-family);
+  font-size: var(--cuerpo-h2);
+  font-weight: var(--font-titulo-weight);
+  line-height: var(--font-titulo-line-height);
+  letter-spacing: var(--font-titulo-letter-spacing);
+}
+
+h3 {
+  font-family: var(--font-subtitulo-family);
+  font-size: clamp(1.25rem, 1.7vw, var(--font-subtitulo-size));
+  font-weight: var(--font-subtitulo-weight);
+  line-height: var(--font-subtitulo-line-height);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: var(--trazo-foco) solid currentColor;
+  outline-offset: var(--trazo-foco);
+}
+
+.saltar {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 10;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-hueso);
+  color: var(--color-tinta);
+  font-weight: 700;
+  transform: translateY(calc(-100% - var(--space-md)));
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+/* El foco llega a <main> al saltar; no hace falta rodear toda la página. */
+main:focus {
+  outline: none;
+}

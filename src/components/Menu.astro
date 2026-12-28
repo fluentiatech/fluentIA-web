@@ -1,0 +1,143 @@
+---
+/**
+ * El menú principal, que acaba en el selector de idioma. Con una sola entrada va en línea; con más, se pliega tras
+ * un botón «Menú» (panel nativo, sin script) en la barra de móvil y, en la cabecera, por debajo de 1240 px.
+ */
+import type { es } from '../data/textos/es';
+import { cambioDeIdioma } from '../lib/rutas';
+import { marcaEnMenu, type Idioma } from '../lib/seo';
+
+interface Props {
+  id: string;
+  clase: 'menu-cabecera' | 'menu-barra';
+  textos: Pick<typeof es, 'navegacion' | 'menu' | 'abrirMenu' | 'otroIdioma'>;
+  idioma: Idioma;
+  /** La dirección de la página, para llevar a su pareja. */
+  ruta: string;
+}
+
+const { id, clase, textos, idioma, ruta: pagina } = Astro.props;
+const cambio = cambioDeIdioma(pagina, idioma);
+// El selector cuenta: basta una entrada más para plegarse.
+const plegable = textos.navegacion.length > 0;
+---
+
+<nav class:list={[clase, { plegable }]} aria-label={textos.menu}>
+  {
+    plegable && (
+      <button type="button" popovertarget={id}>
+        {textos.abrirMenu}
+      </button>
+    )
+  }
+  <ul id={id} popover={plegable ? 'auto' : undefined}>
+    {
+      textos.navegacion.map(({ texto, ruta, seccion }) => (
+        <li>
+          <a href={ruta} aria-current={marcaEnMenu(Astro.url.pathname, ruta, seccion)}>
+            {texto}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <a href={cambio.ruta} hreflang={cambio.idioma} lang={cambio.idioma} data-idioma>{textos.otroIdioma}</a>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  // El panel nativo no se cierra cuando el foco se va con el tabulador.
+  addEventListener('focusin', (e) => {
+    const abierto = document.querySelector<HTMLElement>('nav>:popover-open');
+    if (abierto && !(abierto.parentNode as Node).contains(e.target as Node)) abierto.hidePopover();
+  });
+</script>
+
+<style>
+  ul {
+    display: flex;
+    gap: clamp(var(--space-sm), 2vw, var(--space-md));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: var(--space-xs);
+  }
+
+  a:hover,
+  a[aria-current] {
+    text-decoration-color: var(--color-rosa-vivo);
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 var(--space-sm);
+    border: 2px solid currentColor;
+    border-radius: var(--radius-base);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu-barra a {
+    text-decoration-color: currentColor;
+  }
+
+  /* El panel plegado: encima de la página, sin cambiar el alto de la cabecera ni de la barra. */
+  [popover]:popover-open {
+    position: fixed;
+    inset: var(--cabecera-alto) 0 auto;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: var(--space-sm) var(--margen);
+    border: 0;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .menu-barra [popover]:popover-open {
+    inset: auto 0 var(--barra);
+  }
+
+  [popover]:not(:popover-open) {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .menu-cabecera {
+      display: none;
+    }
+  }
+
+  /* Con letra muy grande el menú en línea no cabe junto al logo: sigue plegado. */
+  @media (min-width: 1240px) and (min-width: 70em) {
+    .menu-cabecera button {
+      display: none;
+    }
+
+    .menu-cabecera [popover]:not(:popover-open) {
+      display: flex;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      background: none;
+      color: inherit;
+    }
+  }
+</style>

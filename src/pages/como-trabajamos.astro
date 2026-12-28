@@ -1,0 +1,720 @@
+---
+// Lámina A «La chapa»: cada paso con una composición distinta. Textos: docs/textos/como-trabajamos.md.
+import { Image } from 'astro:assets';
+import rodillosCerca from '../assets/metodo/rodillos-cerca.webp';
+import ruedaEngranaje from '../assets/metodo/rueda-engranaje.webp';
+import tresModulos from '../assets/metodo/tres-modulos.webp';
+import montada1393 from '../assets/maquina/carteles/montada-1393.webp';
+import montada2488 from '../assets/maquina/carteles/montada-2488.webp';
+import montada796 from '../assets/maquina/carteles/montada-796.webp';
+import entrada from '../assets/maquina/g/entrada.webp';
+import lente from '../assets/maquina/g/lente.webp';
+import sobre from '../assets/maquina/g/sobre.webp';
+import Boton from '../components/Boton.astro';
+import HojaEjemplo from '../components/HojaEjemplo.astro';
+import Base from '../layouts/Base.astro';
+import { TEXTOS } from '../data/textos';
+import { RUTAS } from '../lib/rutas';
+import type { Idioma } from '../lib/seo';
+import Ranura from '../components/Ranura.astro';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, preguntas } = TEXTOS[idioma];
+const textos = es.paginaMetodo;
+const [partimos, avanzamos, funcionando, ensenamos] = textos.pasos;
+// Los mismos ficheros del hero, sin volver a comprimirlos.
+const carteles = [montada796, montada1393, montada2488];
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.comoTrabajamos[idioma]}>
+  <div class="chapa">
+    <span class="tornillo" aria-hidden="true"></span>
+    <span class="tornillo" aria-hidden="true"></span>
+    <span class="tornillo" aria-hidden="true"></span>
+    <div class="reticula">
+      <div class="dicho">
+        <h1>{textos.titular}</h1>
+        <p>{textos.entradilla}</p>
+      </div>
+      <div class="hoja-salida">
+        <Ranura class="ranura" />
+        <HojaEjemplo textos={es.hojaEjemplo} />
+      </div>
+    </div>
+  </div>
+
+  <section class="paso uno" data-paso="1">
+    <div class="reticula">
+      <div class="dicho">
+        <h2><span class="cifra">1</span> {partimos.titulo}</h2>
+        <p>{partimos.texto}</p>
+        <dl class="trato">
+          <div><dt>{textos.pedimos}</dt> <dd>{partimos.pedimos}</dd></div>
+          <div><dt>{textos.recibes}</dt> <dd>{partimos.recibes}</dd></div>
+        </dl>
+      </div>
+      <div class="figura">
+        <Image class="boca" src={entrada} alt="" widths={[330, 558]} sizes="(max-width: 900px) 190px, 330px" quality="high" />
+        <Image class="sobre" src={sobre} alt="" widths={[200, 332]} sizes="(max-width: 900px) 130px, 260px" quality="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="paso dos" data-paso="2">
+    <div class="reticula">
+      <div class="dicho">
+        <h2><span class="cifra">2</span> {avanzamos.titulo}</h2>
+        <p>{avanzamos.texto}</p>
+        <dl class="trato">
+          <div><dt>{textos.pedimos}</dt> <dd>{avanzamos.pedimos}</dd></div>
+          <div><dt>{textos.recibes}</dt> <dd>{avanzamos.recibes}</dd></div>
+        </dl>
+      </div>
+      <div class="demo">
+        <Ranura class="ranura" />
+        <div class="notas">
+          <ul>
+            {textos.demostracion.notas.map((nota) => <li>{nota}</li>)}
+          </ul>
+          <p class="rotulo">{textos.demostracion.rotulo}</p>
+        </div>
+        <Image class="rueda" src={ruedaEngranaje} alt="" widths={[200, 400]} sizes="200px" />
+      </div>
+    </div>
+  </section>
+
+  <section class="paso tres" data-paso="3">
+    <div class="reticula">
+      <h2><span class="cifra">3</span> {funcionando.titulo}</h2>
+      <p>{funcionando.texto}</p>
+      <img
+        class="maquina"
+        src={montada1393.src}
+        srcset={carteles.map((c) => `${c.src} ${c.width}w`).join(', ')}
+        sizes="(max-width: 900px) 110vw, 1360px"
+        width={montada2488.width}
+        height={montada2488.height}
+        alt={textos.altMaquina}
+        loading="lazy"
+        decoding="async"
+      />
+      <dl class="trato">
+        <div><dt>{textos.pedimos}</dt> <dd>{funcionando.pedimos}</dd></div>
+        <div><dt>{textos.recibes}</dt> <dd>{funcionando.recibes}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="paso cuatro" data-paso="4">
+    <div class="reticula">
+      <div class="dicho">
+        <h2><span class="cifra">4</span> {ensenamos.titulo}</h2>
+        <p>{ensenamos.texto}</p>
+        <dl class="trato">
+          <div><dt>{textos.pedimos}</dt> <dd>{ensenamos.pedimos}</dd></div>
+          <div><dt>{textos.recibes}</dt> <dd>{ensenamos.recibes}</dd></div>
+        </dl>
+      </div>
+    </div>
+    <Image class="cerca" src={rodillosCerca} alt="" widths={[420, 640]} sizes="(max-width: 900px) 100vw, 640px" />
+  </section>
+
+  <div class="despues">
+    <div class="reticula">
+      <section class="mantenimiento">
+        <h2>{textos.despues.titulo}</h2>
+        {textos.despues.parrafos.map((parrafo) => <p>{parrafo}</p>)}
+        <Image src={tresModulos} alt="" widths={[360, 640, 936]} sizes="(max-width: 900px) 72vw, 560px" />
+      </section>
+      <div class="cajas">
+        {
+          [textos.donde, textos.plazo].map((caja) => (
+            <section>
+              <h2>{caja.titulo}</h2>
+              <p>{caja.texto}</p>
+              {caja === textos.plazo && (
+                <a class="preguntas" href={preguntas.enlace.ruta}>
+                  {preguntas.enlace.texto}
+                </a>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="fin" aria-labelledby="fin-titulo">
+    <div class="reticula">
+      <div class="dicho">
+        <h2 id="fin-titulo">{textos.cierre.titulo}</h2>
+        <p>{textos.cierre.texto}</p>
+        <Boton href={es.diagnostico.ruta} variante="sobre-rosa" cta="diagnostico">{es.diagnostico.boton}</Boton>
+      </div>
+      <div class="figura">
+        <Image src={lente} alt="" widths={[360, 628]} sizes="(max-width: 900px) 280px, 520px" quality="high" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Las cinco columnas de la marca, con 24 px de separación. */
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .reticula > * {
+    min-width: 0;
+  }
+
+  /* La cabecera: chapa pintada en grafito, con sus tornillos. */
+  .chapa {
+    --color-foco: var(--color-hueso);
+
+    position: relative;
+    padding-top: calc(var(--space-lg) + var(--space-xs));
+    background: var(--color-grafito) url('../assets/metodo/chapa.webp');
+    color: var(--color-hueso);
+  }
+
+  .tornillo {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 18px;
+    height: 18px;
+    background: var(--color-gris);
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+  }
+
+  .tornillo:nth-of-type(2) {
+    right: 18px;
+    left: auto;
+  }
+
+  .tornillo:nth-of-type(3) {
+    top: auto;
+    bottom: 18px;
+  }
+
+  .chapa .dicho {
+    grid-column: 1 / 4;
+    align-self: center;
+    padding-bottom: calc(var(--space-lg) + var(--space-xs));
+  }
+
+  h1 {
+    font-size: clamp(min(2.125rem, (100vw - 40px) / 8.6), 4.2vw, 3.75rem);
+    line-height: 1.04;
+  }
+
+  .chapa .dicho p {
+    max-width: 46ch;
+    margin-top: calc(var(--space-md) - var(--space-xs));
+    font-size: 1.25rem;
+  }
+
+  .hoja-salida {
+    grid-column: 4 / -1;
+    align-self: end;
+  }
+
+  .ranura {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* La boca de la hoja: la ranura sobresale y lleva un canto rosa. */
+  .hoja-salida .ranura {
+    height: 17px;
+    margin-inline: -14px;
+    border-bottom: 3px solid var(--color-rosa);
+  }
+
+  .hoja-salida :global(.recibe) {
+    margin-inline: var(--space-xs);
+    padding-bottom: calc(var(--space-lg) - var(--space-xs));
+  }
+
+  /* Los cuatro pasos */
+  .paso h2 {
+    margin-bottom: calc(var(--space-md) - var(--space-sm) / 2);
+    font-size: clamp(min(1.875rem, (100vw - 40px) / 10.1), 3.6vw, 3.25rem);
+  }
+
+  .cifra {
+    display: block;
+    color: var(--color-rosa);
+    font-size: clamp(4rem, 8vw, 7.25rem);
+    line-height: 1;
+  }
+
+  .paso .dicho > p,
+  .tres p {
+    max-width: 52ch;
+    font-size: 1.25rem;
+  }
+
+  .trato {
+    display: grid;
+    gap: 12px;
+    margin: calc(var(--space-md) - var(--space-xs) / 2) 0 0;
+  }
+
+  .trato div {
+    padding: var(--space-sm) calc(var(--space-md) - 12px);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+  }
+
+  dt {
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.125rem;
+    font-weight: var(--font-subtitulo-weight);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  /* 1: el módulo de entrada a la izquierda, con el sobre. */
+  .uno {
+    overflow: clip;
+    padding-top: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa-palido);
+  }
+
+  .uno .dicho {
+    grid-column: 3 / -1;
+    grid-row: 1;
+    padding-bottom: calc(var(--space-lg) + var(--space-sm));
+  }
+
+  .uno .trato {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .uno .figura {
+    position: relative;
+    grid-column: 1 / 3;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .uno .boca {
+    width: min(330px, 80%);
+    margin: 0 auto -14px;
+  }
+
+  .uno .sobre {
+    position: absolute;
+    top: 43%;
+    left: -2%;
+    width: 52%;
+  }
+
+  /* 2: las notas de la demostración, en su hoja. */
+  .dos {
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-crema);
+  }
+
+  .dos .dicho {
+    grid-column: 1 / 4;
+  }
+
+  .dos .trato {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .dos .trato div {
+    background: white;
+  }
+
+  .demo {
+    grid-column: 4 / -1;
+    align-self: center;
+  }
+
+  .notas {
+    margin: -4px var(--space-sm) 0;
+    padding: calc(var(--space-md) + 4px) var(--space-md) calc(var(--space-md) - var(--space-xs));
+    background: white;
+    rotate: 2deg;
+  }
+
+  .notas ul {
+    margin: 0 0 var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  .notas li {
+    position: relative;
+    margin-bottom: var(--space-sm);
+    padding-left: var(--space-md);
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.45;
+    /* Con la letra al doble, «observaciones» no cabe a 320 px. */
+    overflow-wrap: anywhere;
+  }
+
+  .notas li::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-rosa);
+  }
+
+  .rotulo {
+    display: inline-block;
+    padding: 2px 10px;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+    font-size: var(--font-pie-size);
+    font-weight: 700;
+  }
+
+  .rueda {
+    width: 200px;
+    margin: var(--space-xs) 0 calc(-1 * var(--space-lg) - var(--space-md)) auto;
+  }
+
+  /* 3: la máquina entera a todo el ancho. */
+  .tres {
+    --color-foco: var(--color-hueso);
+
+    overflow: clip;
+    padding-block: calc(var(--space-lg) + var(--space-md)) var(--space-lg);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .tres h2 {
+    grid-column: 1 / 4;
+    margin: 0;
+  }
+
+  .tres .cifra {
+    color: var(--color-rosa-vivo);
+  }
+
+  .tres p {
+    grid-column: 4 / -1;
+    align-self: end;
+    font-size: 1.1875rem;
+  }
+
+  .maquina {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .tres .trato {
+    grid-column: 1 / -1;
+    grid-template-columns: 3fr 2fr;
+    margin-top: var(--space-xs);
+  }
+
+  /* 4: texto a un lado y los rodillos de cerca hasta el borde. */
+  .cuatro {
+    position: relative;
+    display: grid;
+    background: var(--color-hueso);
+  }
+
+  .cuatro .reticula {
+    align-content: center;
+    min-height: 620px;
+  }
+
+  .cuatro .dicho {
+    grid-column: 1 / 4;
+    padding-block: calc(var(--space-lg) + var(--space-md));
+  }
+
+  .cuatro .trato {
+    max-width: 640px;
+  }
+
+  .cuatro .trato div {
+    background: var(--color-crema);
+  }
+
+  .cerca {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Después de la entrega, dónde y el plazo. */
+  .despues {
+    --color-foco: var(--color-hueso);
+
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .mantenimiento {
+    grid-column: 1 / 4;
+  }
+
+  /* En columnas y con la letra ampliada, «demostración» y «mantenimiento» caben enteras. */
+  @media (min-width: 901px) {
+    .paso h2 {
+      font-size: min(clamp(1.875rem, 3.6vw, 3.25rem), 5vw);
+    }
+
+    .mantenimiento h2 {
+      font-size: min(var(--cuerpo-h2), 5vw);
+    }
+
+    /* Y en inglés, «conversation» en el titular. */
+    h1:lang(en) {
+      font-size: min(clamp(min(2.125rem, (100vw - 40px) / 8.6), 4.2vw, 3.75rem), 6.2vw);
+    }
+  }
+
+  .mantenimiento p {
+    max-width: 54ch;
+    margin-top: calc(var(--space-md) - var(--space-sm) + 4px);
+    font-size: 1.1875rem;
+  }
+
+  .mantenimiento :global(img) {
+    width: 72%;
+    margin-top: var(--space-md);
+  }
+
+  .cajas {
+    display: grid;
+    grid-column: 4 / -1;
+    align-content: center;
+    gap: var(--space-sm);
+  }
+
+  .cajas section {
+    padding: calc(var(--space-md) - 4px);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+  }
+
+  .cajas h2 {
+    font-family: var(--font-subtitulo-family);
+    font-size: clamp(1.25rem, 1.7vw, var(--font-subtitulo-size));
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+    letter-spacing: -0.01em;
+  }
+
+  /* Con la letra al doble a 320 px, «throughout» cabe en su caja. */
+  .cajas h2:lang(en) {
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 9vw);
+  }
+
+  .cajas p {
+    margin-top: calc(var(--space-sm) - var(--space-xs) + 2px);
+  }
+
+  .preguntas {
+    display: inline-block;
+    min-height: 44px;
+    margin-top: var(--space-sm);
+    padding-block: var(--space-xs);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  /* Cierre */
+  .fin {
+    overflow: clip;
+    padding-top: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .fin .dicho {
+    display: grid;
+    grid-column: 1 / 4;
+    align-self: center;
+    justify-items: start;
+    padding-bottom: calc(var(--space-lg) + var(--space-md));
+  }
+
+  .fin p {
+    max-width: 44ch;
+    margin-block: calc(var(--space-md) - var(--space-xs)) var(--space-md);
+    font-size: 1.25rem;
+  }
+
+  .fin .figura {
+    grid-column: 4 / -1;
+    align-self: end;
+  }
+
+  .fin .figura :global(img) {
+    width: 100%;
+    margin-bottom: -4%;
+  }
+
+  @media (max-width: 900px) {
+    .reticula {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reticula > * {
+      grid-column: 1 / -1 !important;
+    }
+
+    .chapa {
+      padding-top: calc(var(--space-lg) - var(--space-sm));
+    }
+
+    .tornillo:nth-of-type(3) {
+      display: none;
+    }
+
+    .chapa .dicho {
+      padding-bottom: calc(var(--space-md) + var(--space-xs));
+    }
+
+    .hoja-salida :global(.recibe) {
+      padding-bottom: calc(var(--space-md) + 4px);
+    }
+
+    .uno,
+    .dos,
+    .tres {
+      padding-top: var(--space-lg);
+    }
+
+    .uno .dicho {
+      padding-bottom: var(--space-md);
+    }
+
+    .uno .figura {
+      grid-row: 2;
+      justify-self: center;
+      width: 250px;
+    }
+
+    .uno .boca {
+      width: 190px;
+    }
+
+    .uno .trato,
+    .dos .trato,
+    .tres .trato {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dos {
+      padding-bottom: var(--space-lg);
+    }
+
+    .demo {
+      margin-top: calc(var(--space-lg) - var(--space-md) + var(--space-xs));
+    }
+
+    .rueda {
+      display: none;
+    }
+
+    .tres p {
+      margin-top: var(--space-xs);
+    }
+
+    .maquina {
+      width: calc(100% + 36px);
+      max-width: none;
+      margin-inline: -18px;
+    }
+
+    .cuatro .reticula {
+      min-height: 0;
+    }
+
+    .cuatro .dicho {
+      padding-block: var(--space-lg) calc(var(--space-md) + var(--space-xs));
+    }
+
+    .cerca {
+      position: static;
+      width: 100%;
+      height: 280px;
+    }
+
+    .despues {
+      padding-block: var(--space-lg);
+    }
+
+    .cajas {
+      margin-top: var(--space-md);
+    }
+
+    .cajas section {
+      padding: calc(var(--space-md) - 10px) calc(var(--space-md) - 12px);
+    }
+
+    .fin {
+      padding-top: var(--space-lg);
+    }
+
+    .fin .dicho {
+      padding-bottom: calc(var(--space-md) + var(--space-xs));
+    }
+
+    .fin .figura {
+      justify-self: center;
+      width: 280px;
+    }
+  }
+
+  /* Pantalla estrecha para la letra (solo ampliada): la hoja de notas cede sus márgenes y «observaciones» cabe. */
+  @media (max-width: 14em) {
+    .notas {
+      margin-inline: 0;
+      padding-inline: var(--space-xs);
+    }
+
+    .notas li {
+      padding-left: 22px;
+      font-size: min(1.125rem, (100vw - 80px) / 7.2);
+    }
+  }
+
+  /* En tableta la columna de la hoja es estrecha para las notas al lado. */
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .notas {
+      margin-inline: var(--space-xs);
+      padding-inline: var(--space-sm);
+    }
+
+    .notas li {
+      font-size: min(clamp(1.125rem, 1.6vw, 1.375rem), 3.6vw);
+    }
+
+    .uno .trato,
+    .dos .trato {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+/** El cierre de las guías: la demo de Expedienta sobre rosa y, en la hoja que sale de la ranura, el diagnóstico. */
+import '../blog/comun.css';
+import type { Diagnostico } from '../../data/textos/tipos';
+import Boton from '../Boton.astro';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  textos: { titulo: string; texto: string; enlace: { texto: string; ruta: string }; otra: string };
+  demo: { boton: string; ruta: string };
+  diagnostico: Diagnostico;
+}
+
+const { textos, demo, diagnostico } = Astro.props;
+---
+
+<section class="cierre" aria-labelledby="cierre-titulo">
+  <div class="reticula-blog">
+    <div class="dicho">
+      <h2 id="cierre-titulo">{textos.titulo}</h2>
+      <p>{textos.texto}</p>
+      <Boton href={demo.ruta} variante="sobre-rosa">{demo.boton}</Boton>
+      <a href={textos.enlace.ruta}>{textos.enlace.texto}</a>
+    </div>
+    <div class="salida">
+      <Ranura class="ranura" />
+      <div class="hoja">
+        <p>{textos.otra}</p>
+        <Boton href={diagnostico.ruta} variante="secundario" cta="diagnostico">{diagnostico.boton}</Boton>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre {
+    --color-foco: var(--color-hueso);
+
+    overflow: clip;
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .reticula-blog {
+    align-items: center;
+    row-gap: var(--space-lg);
+  }
+
+  .dicho {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-md);
+    overflow-wrap: break-word;
+  }
+
+  .reticula-blog > .dicho {
+    grid-column: 1 / 4;
+  }
+
+  h2 {
+    font-size: min(clamp(1.75rem, 3.9vw, 3.5rem), 9.5cqi);
+  }
+
+  .dicho p {
+    max-width: 46ch;
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.55;
+  }
+
+  .dicho > a:not(:global(.boton)) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .reticula-blog > .salida {
+    grid-column: 4 / -1;
+  }
+
+  .hoja {
+    --color-foco: var(--color-papel-tinta);
+
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-md);
+    margin: -2px var(--space-sm) 0;
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+    overflow-wrap: break-word;
+  }
+
+  .hoja p {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 7cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 900px) {
+    .cierre {
+      padding-block: var(--space-lg);
+    }
+
+    .reticula-blog > .dicho,
+    .reticula-blog > .salida {
+      grid-column: 1 / -1;
+    }
+
+    .hoja {
+      margin-inline: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+    }
+  }
+</style>

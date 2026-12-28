@@ -1,0 +1,52 @@
+---
+/**
+ * El detalle firma: la ranura negra de 14 px. Con «hoja», va colgada de la unión entre dos bandas y asoma por ella una
+ * hoja. La hoja grande de cada sitio (formulario, carta, logos del pie…) va aparte, con su contenido.
+ *
+ * Quien la usa la coloca con su clase. El estilo de aquí no pesa (:where), así que cualquier regla suya le gana.
+ * Con «hoja» se puede mover con --ranura-izquierda, --ranura-ancho y --hoja-alto.
+ */
+interface Props {
+  hoja?: boolean;
+  class?: string;
+}
+
+// El resto lleva el atributo de ámbito de quien la usa: sin él, sus reglas no llegan.
+const { hoja = false, class: clase, ...resto } = Astro.props;
+---
+
+<span class:list={['firma-ranura', { 'con-hoja': hoja }, clase]} aria-hidden="true" {...resto}><slot /></span>
+
+<style is:global>
+  :where(.firma-ranura) {
+    display: block;
+    height: 14px;
+    background: var(--color-tinta);
+  }
+
+  :where(.firma-ranura.con-hoja) {
+    position: absolute;
+    top: -7px;
+    left: var(--ranura-izquierda, 44%);
+    z-index: 2;
+    width: var(--ranura-ancho, 240px);
+  }
+
+  :where(.firma-ranura.con-hoja)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    right: var(--space-sm);
+    left: var(--space-sm);
+    height: var(--hoja-alto, 44px);
+    background: var(--color-hueso);
+  }
+
+  @media (max-width: 900px) {
+    :where(.firma-ranura.con-hoja) {
+      right: var(--space-md);
+      left: auto;
+      width: 150px;
+    }
+  }
+</style>

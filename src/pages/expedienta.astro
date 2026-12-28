@@ -1,0 +1,23 @@
+---
+// Lámina «expedienta-a». Textos: docs/textos/expedienta.md. Producto propio: no es una ficha de servicio.
+import '../components/fichas/fichas.css';
+import CierreDemo from '../components/expedienta/CierreDemo.astro';
+import Manos from '../components/expedienta/Manos.astro';
+import Pantalla from '../components/expedienta/Pantalla.astro';
+import ParaQuien from '../components/expedienta/ParaQuien.astro';
+import Responde from '../components/expedienta/Responde.astro';
+import Sitios from '../components/expedienta/Sitios.astro';
+import { textos } from '../data/textos/expedienta';
+import Base from '../layouts/Base.astro';
+
+const { demo, ejemplo } = textos;
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} ruta={textos.ruta}>
+  <Pantalla textos={textos.cabecera} demo={demo.ruta} ejemplo={ejemplo} />
+  <Sitios textos={textos.donde} ejemplo={ejemplo} />
+  <Responde textos={textos.como} ejemplo={ejemplo} />
+  <Manos textos={textos.manos} />
+  <ParaQuien textos={textos.quien} />
+  <CierreDemo textos={textos.cierre} demo={demo.ruta} />
+</Base>

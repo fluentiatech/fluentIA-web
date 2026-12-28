@@ -1,0 +1,138 @@
+---
+/** La segunda ilustración con su ficha de ejemplo y, al lado, lo que se cuenta de ella. */
+import '../fichas/fichas.css';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Banda } from '../../data/textos/sectores/tipos';
+import type { DestinosConNombre } from '../../data/textos/tipos';
+import Ejemplo from '../fichas/Ejemplo.astro';
+import Modulo from '../servicios/Modulo.astro';
+import Ficha from './Ficha.astro';
+import Parrafo from './Parrafo.astro';
+import Resuelve from './Resuelve.astro';
+
+interface Props {
+  id: string;
+  banda: Extract<Banda, { tipo: 'ficha' }>;
+  imagen: ImageMetadata;
+  ejemplo: string;
+  destinos: DestinosConNombre;
+  loResuelve: string;
+  varios: { antes: string; y: string };
+}
+
+const { id, banda, imagen, ejemplo, destinos, loResuelve, varios } = Astro.props;
+const { ficha, resuelve, enlace, modulo } = banda;
+---
+
+<section class="banda-ficha detalle" aria-labelledby={id}>
+  <div class="reticula-ficha">
+    <div class:list={['visto', { 'con-ficha': ficha }]}>
+      <Image src={imagen} alt="" widths={[360, 640, 960, imagen.width]} sizes="(max-width: 900px) 92vw, 760px" />
+      {
+        ficha && (
+          <div class="tarjeta" data-escena>
+            <Ficha ficha={ficha} />
+            <Ejemplo texto={ejemplo} />
+          </div>
+        )
+      }
+    </div>
+    <div class="columna dicho partible">
+      <h2 id={id}>{banda.titulo}</h2>
+      {banda.parrafos.map((parrafo) => <Parrafo parrafo={parrafo} />)}
+      {resuelve && <Resuelve servicios={[resuelve]} destinos={destinos} loResuelve={loResuelve} varios={varios} />}
+      {enlace && <a class="enlace-suelto" href={enlace.ruta}>{enlace.texto}</a>}
+      {
+        modulo && (
+          <span class="pieza" aria-hidden="true">
+            <Modulo servicio={modulo} sizes="150px" />
+          </span>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .detalle {
+    --color-foco: var(--color-hueso);
+
+    container: detalle / inline-size;
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .visto {
+    grid-column: 1 / 4;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .visto > :global(img) {
+    width: 100%;
+  }
+
+  .con-ficha > :global(img) {
+    width: 88%;
+  }
+
+  /* La ficha se apoya en la ilustración, hacia el texto. */
+  .tarjeta {
+    position: relative;
+    width: 70%;
+    margin: calc(-1 * var(--space-md)) 0 0 auto;
+  }
+
+  .tarjeta > :global(.ejemplo) {
+    margin-top: var(--space-xs);
+  }
+
+  .dicho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 4 / -1;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .dicho h2 {
+    font-size: min(clamp(1.75rem, 3vw, 2.75rem), 10cqi);
+  }
+
+  .pieza {
+    justify-self: end;
+    width: 150px;
+    margin-top: var(--space-sm);
+  }
+
+  @container detalle (max-width: 54em) {
+    .visto,
+    .dicho {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      order: -1;
+      margin-bottom: var(--space-md);
+    }
+
+    .con-ficha > :global(img) {
+      width: 100%;
+    }
+
+    .tarjeta {
+      width: 100%;
+      margin-top: calc(-1 * var(--space-sm));
+    }
+
+    .pieza {
+      display: none;
+    }
+  }
+</style>

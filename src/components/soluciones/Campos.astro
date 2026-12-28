@@ -1,0 +1,57 @@
+---
+/** Nombre y estado de cada campo de una escena. */
+import '../fichas/fichas.css';
+interface Props {
+  campos: { nombre: string; valor: string; marcado: boolean }[];
+}
+---
+
+<dl>
+  {
+    Astro.props.campos.map((campo) => (
+      <div>
+        <dt>{campo.nombre}</dt>
+        <dd>{campo.marcado ? <mark class="resaltado">{campo.valor}</mark> : campo.valor}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    container-type: inline-size;
+    display: grid;
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: var(--space-xs);
+    align-content: center;
+    min-width: 0;
+    padding-block: 9px;
+    border-bottom: 2px solid var(--color-crema);
+  }
+
+  dt {
+    color: var(--color-papel-gris);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  dt,
+  dd {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  @container (max-width: 17em) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

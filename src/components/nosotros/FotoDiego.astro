@@ -1,0 +1,35 @@
+---
+/** La foto de Diego, en las tres páginas. Para cambiarla basta sustituir «assets/foto-diego.jpg». */
+import { Image } from 'astro:assets';
+import foto from '../../assets/foto-diego.jpg';
+
+interface Props {
+  alt: string;
+  /** Ancho máximo al que se pinta, en píxeles de CSS. Nunca más que el original. */
+  ancho: number;
+  clase?: string;
+  prioritaria?: boolean;
+}
+
+const { alt, ancho, clase, prioritaria = false } = Astro.props;
+---
+
+<Image
+  class:list={['foto', clase]}
+  src={foto}
+  alt={alt}
+  widths={[ancho, foto.width]}
+  sizes={`${ancho}px`}
+  quality="max"
+  loading={prioritaria ? 'eager' : 'lazy'}
+/>
+
+<style>
+  /* Cuadrada sea cual sea la proporción del fichero. */
+  .foto {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+</style>

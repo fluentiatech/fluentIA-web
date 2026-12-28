@@ -1,0 +1,95 @@
+---
+interface Props {
+  /** Sin dirección es el botón que envía un formulario. */
+  href?: string;
+  variante?: 'principal' | 'secundario' | 'sobre-rosa' | 'sobre-claro';
+  /** A qué lleva el botón principal; se pinta como data-cta. */
+  cta?: string;
+  /** El enlace lleva a la página en la que ya se está. */
+  actual?: boolean;
+}
+
+const { href, variante = 'principal', cta, actual } = Astro.props;
+---
+
+{
+  href ? (
+    <a class:list={['boton', variante]} href={href} data-cta={cta} aria-current={actual ? 'page' : undefined}><slot /></a>
+  ) : (
+    <button type="submit" class:list={['boton', variante]} data-cta={cta}><slot /></button>
+  )
+}
+
+<style>
+  .boton {
+    display: inline-block;
+    padding: var(--boton-principal-padding);
+    border: 2px solid transparent;
+    border-radius: var(--radius-base);
+    /* Un <button> no hereda la letra. */
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .principal {
+    border-color: var(--boton-principal-bg);
+    background: var(--boton-principal-bg);
+    color: var(--boton-principal-text);
+  }
+
+  .principal:hover {
+    border-color: var(--color-hueso);
+    background: var(--color-hueso);
+    color: var(--color-tinta);
+  }
+
+  .sobre-rosa {
+    border-color: var(--color-hueso);
+    background: var(--color-hueso);
+    color: var(--color-tinta);
+  }
+
+  .sobre-rosa:hover {
+    border-color: var(--color-tinta);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .sobre-rosa:focus-visible {
+    outline-color: var(--color-hueso);
+  }
+
+  /* Sobre una superficie clara: «principal» se vuelve hueso al pasar y desaparece. */
+  .sobre-claro {
+    border-color: var(--color-rosa);
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .sobre-claro:hover {
+    border-color: var(--color-tinta);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .sobre-claro:focus-visible {
+    outline-color: var(--color-papel-tinta);
+  }
+
+  .secundario {
+    border-color: currentColor;
+  }
+
+  .secundario:hover {
+    text-decoration: underline 2px;
+  }
+
+  /* El texto del botón es claro: sobre una banda clara el foco no se vería. En tinta se pasa --color-foco. */
+  .principal:focus-visible {
+    outline-color: var(--color-foco, var(--color-rosa));
+  }
+</style>

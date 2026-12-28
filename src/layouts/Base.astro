@@ -1,0 +1,72 @@
+---
+import '../styles/tokens.css';
+import '../styles/fuentes.css';
+import '../styles/base.css';
+import logoMarca from '../assets/logo-color.png';
+import BarraMovil from '../components/BarraMovil.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { TEXTOS } from '../data/textos';
+import { datosOrganizacion, metadatos, type DatosPagina } from '../lib/seo';
+
+type Props = DatosPagina & {
+  /** El acceso a WhatsApp de la barra de móvil. */
+  accesoWhatsapp?: boolean;
+  /**
+   * Arranque del pie. «rosa», solo si la última banda de la página no es rosa;
+   * «sin-maquina», pálido y sin ella, si esa banda ya la enseña entera.
+   */
+  pie?: 'rosa' | 'palido' | 'sin-maquina';
+};
+
+const m = metadatos(Astro.props);
+const textos = TEXTOS[m.idioma].comun;
+// La 404 sale en cualquier dirección que no exista: no tiene una propia que anunciar.
+const conDireccion = Astro.props.ruta !== '/404';
+const organizacion = Astro.props.ruta === '/' && datosOrganizacion({ descripcion: m.descripcion, logo: logoMarca.src });
+---
+
+<!doctype html>
+<html lang={m.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{m.titulo}</title>
+    <meta name="description" content={m.descripcion} />
+    {conDireccion && <link rel="canonical" href={m.canonical} />}
+    {m.alternativas.map(({ idioma, href }) => <link rel="alternate" hreflang={idioma} href={href} />)}
+    {!m.indexar && <meta name="robots" content="noindex" />}
+    <link rel="preload" href="/fuentes/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content={m.articulo ? 'article' : 'website'} />
+    <meta property="og:site_name" content="fluentIA" />
+    <meta property="og:locale" content={m.ogLocale} />
+    <meta property="og:title" content={m.titulo} />
+    <meta property="og:description" content={m.descripcion} />
+    {conDireccion && <meta property="og:url" content={m.canonical} />}
+    <meta property="og:image" content={m.imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {organizacion && <script is:inline type="application/ld+json" set:html={JSON.stringify(organizacion).replace(/</g, '\\u003c')} />}
+    {
+      m.articulo && (
+        <>
+          <meta property="og:image:width" content={String(m.articulo.imagen.ancho)} />
+          <meta property="og:image:height" content={String(m.articulo.imagen.alto)} />
+          <meta property="og:image:alt" content={m.articulo.imagen.alt} />
+          <meta property="article:published_time" content={m.articulo.publicado} />
+          <meta property="article:section" content={m.articulo.seccion} />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(m.articulo.datos).replace(/</g, '\\u003c')} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{textos.saltar}</a>
+    <Cabecera textos={textos} idioma={m.idioma} ruta={Astro.props.ruta} />
+    <BarraMovil textos={textos} idioma={m.idioma} ruta={Astro.props.ruta} accesoWhatsapp={Astro.props.accesoWhatsapp} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie textos={textos} idioma={m.idioma} tono={Astro.props.pie} />
+  </body>
+</html>

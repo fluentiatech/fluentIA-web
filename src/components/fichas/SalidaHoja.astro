@@ -1,0 +1,29 @@
+---
+/** El módulo de salida con su hoja: la figura con la que se cierra una página. Decorativa. */
+import { Image } from 'astro:assets';
+import hoja from '../../assets/maquina/g/hoja.webp';
+import salida from '../../assets/maquina/g/salida.webp';
+---
+
+<div class="pila">
+  <Image src={salida} alt="" widths={[360, 640, 912]} sizes="(max-width: 900px) 300px, 520px" />
+  <Image class="hoja" src={hoja} alt="" widths={[200, 345]} sizes="(max-width: 900px) 120px, 200px" />
+</div>
+
+<style>
+  .pila {
+    position: relative;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  /* Con «.pila» delante gana al ancho completo que el cierre da a sus figuras. */
+  .pila .hoja {
+    position: absolute;
+    top: 62%;
+    left: 52%;
+    width: 38%;
+  }
+</style>

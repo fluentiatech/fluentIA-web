@@ -1,0 +1,49 @@
+---
+/** En móvil los tres grupos quedan arriba mientras se recorren los problemas. */
+interface Props {
+  etiqueta: string;
+  grupos: { corto: string; ancla: string }[];
+}
+
+const { etiqueta, grupos } = Astro.props;
+---
+
+<nav class="atajos" aria-label={etiqueta}>
+  {grupos.map((grupo) => <a href={`#${grupo.ancla}`}>{grupo.corto}</a>)}
+</nav>
+
+<style>
+  .atajos {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .atajos {
+      position: sticky;
+      top: var(--cabecera-alto);
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--color-rosa);
+      background: var(--color-hueso);
+    }
+
+    a {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding-inline: var(--space-xs);
+      /* El tope solo actúa con la letra ampliada: así la barra sigue en una línea. */
+      font-size: min(1em, 6.4vw);
+      font-weight: 700;
+      text-underline-offset: var(--space-xs);
+    }
+
+    /* Por dentro: por fuera, el foco de los enlaces de los lados se salía de la pantalla. */
+    a:focus-visible {
+      outline-offset: calc(-2 * var(--trazo-foco));
+    }
+  }
+</style>

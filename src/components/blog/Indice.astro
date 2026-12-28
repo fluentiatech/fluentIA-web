@@ -1,0 +1,26 @@
+---
+/** El índice del blog (lámina «blog-b»): la pregunta de portada, las demás en fichas y el cierre. */
+import type { blog } from '../../data/textos/blog';
+import type { Diagnostico } from '../../data/textos/tipos';
+import CierreFicha from '../fichas/CierreFicha.astro';
+import SalidaHoja from '../fichas/SalidaHoja.astro';
+import Fichas from './Fichas.astro';
+import Portada from './Portada.astro';
+import type { Resumen } from './tipos';
+
+interface Props {
+  textos: typeof blog;
+  /** Del más nuevo al más antiguo. */
+  articulos: Resumen[];
+  diagnostico: Diagnostico;
+}
+
+const { textos, articulos, diagnostico } = Astro.props;
+const [primero, ...demas] = articulos;
+---
+
+{primero && <Portada pregunta={textos.pregunta} leer={textos.leer} articulo={primero} />}
+{demas.length > 0 && <Fichas leer={textos.leer} articulos={demas} />}
+<CierreFicha titulo={textos.cierre.titulo} texto={textos.cierre.texto} diagnostico={diagnostico} tono="grafito">
+  <SalidaHoja />
+</CierreFicha>

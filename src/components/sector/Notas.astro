@@ -1,0 +1,197 @@
+---
+/** De dos a tres notas a la par; en asesorías, tres preguntas como notas de una carpeta de expediente. */
+import '../fichas/fichas.css';
+import type { Banda } from '../../data/textos/sectores/tipos';
+import type { DestinosConNombre } from '../../data/textos/tipos';
+import Ejemplo from '../fichas/Ejemplo.astro';
+import Parrafo from './Parrafo.astro';
+import Resuelve from './Resuelve.astro';
+
+interface Props {
+  id: string;
+  banda: Extract<Banda, { tipo: 'notas' }>;
+  ejemplo: string;
+  destinos: DestinosConNombre;
+  loResuelve: string;
+  varios: { antes: string; y: string };
+}
+
+const { id, banda, ejemplo, destinos, loResuelve, varios } = Astro.props;
+const { titulo, notas, pie, carpeta = false } = banda;
+// Sin titular de banda, cada nota es un apartado.
+const Nivel = titulo ? 'h3' : 'h2';
+---
+
+<section class="banda-ficha notas" aria-labelledby={titulo ? id : `${id}-1`}>
+  <div class="reticula-ficha">
+    {
+      titulo && (
+        <div class="columna encabezado">
+          <h2 id={id}>{titulo}</h2>
+        </div>
+      )
+    }
+    <div class:list={['conjunto', { carpeta }]} data-escena={carpeta ? true : undefined}>
+      {carpeta && <Ejemplo texto={ejemplo} />}
+      <div class:list={['lista', { tres: notas.length === 3 }]}>
+        {
+          notas.map((nota, i) => (
+            <div class="nota partible">
+              <Nivel id={titulo ? undefined : `${id}-${i + 1}`}>{nota.titulo}</Nivel>
+              {nota.parrafos.map((parrafo) => (
+                <Parrafo parrafo={parrafo} />
+              ))}
+              {nota.resuelve && (
+                <Resuelve servicios={[nota.resuelve]} destinos={destinos} loResuelve={loResuelve} varios={varios} />
+              )}
+              {nota.ver && (
+                <ul>
+                  {nota.ver.map((servicio) => (
+                    <li>
+                      <a class="enlace-suelto" href={destinos[servicio].ruta}>
+                        {destinos[servicio].ver}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    {
+      pie && (
+        <div class="columna remate partible">
+          <p>{pie}</p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .notas {
+    --color-foco: var(--color-papel-tinta);
+
+    background: var(--color-crema);
+  }
+
+  .encabezado {
+    grid-column: 1 / 5;
+    margin-bottom: calc(var(--space-lg) - var(--space-sm));
+  }
+
+  .lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .nota {
+    container-type: inline-size;
+    display: grid;
+    flex: 1 1 18rem;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: calc(var(--space-sm) - 4px);
+    min-width: 0;
+    padding-top: calc(var(--space-md) - var(--space-xs));
+    border-top: 14px solid var(--color-rosa);
+  }
+
+  .nota h2,
+  .nota h3 {
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-subtitulo-family);
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 9cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+    letter-spacing: -0.01em;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* La carpeta: la pestaña con el rótulo y las tres preguntas en hojas sueltas. */
+  .carpeta > :global(.ejemplo) {
+    padding: var(--space-xs) var(--space-md);
+    border-top: 14px solid var(--color-tinta);
+  }
+
+  .carpeta .lista {
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+    background: var(--color-rosa-palido);
+  }
+
+  .carpeta .nota {
+    padding: var(--space-md) calc(var(--space-md) - var(--space-xs));
+    border-top: 0;
+    background: white;
+    rotate: -1deg;
+  }
+
+  .carpeta .nota:nth-child(2) {
+    translate: 0 var(--space-sm);
+    rotate: 1deg;
+  }
+
+  .remate {
+    grid-column: 1 / -1;
+    margin-top: var(--space-lg);
+  }
+
+  .remate p {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(clamp(1.25rem, 2.3vw, 2.125rem), 8cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  @media (max-width: 900px) {
+    /* Tres no caben a la par y dos y una queda coja: en columna. */
+    .tres .nota {
+      flex-basis: 100%;
+    }
+
+    .encabezado,
+    .remate {
+      grid-column: 1 / -1;
+    }
+
+    .encabezado {
+      margin-bottom: var(--space-md);
+    }
+
+    .remate {
+      margin-top: var(--space-md);
+    }
+
+    .carpeta .lista {
+      padding: var(--space-sm) var(--space-sm) var(--space-md);
+    }
+
+    .carpeta .nota {
+      padding: var(--space-md) var(--space-sm);
+      translate: none;
+      rotate: none;
+    }
+  }
+
+  /* Poco ancho o letra muy grande: los márgenes de la carpeta restan y «requerimiento» se partiría. */
+  @media (max-width: 25em) {
+    .carpeta .lista {
+      padding-inline: var(--space-xs);
+    }
+
+    .carpeta .nota {
+      padding-inline: var(--space-xs);
+    }
+  }
+</style>

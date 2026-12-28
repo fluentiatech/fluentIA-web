@@ -1,0 +1,39 @@
+---
+/** Quién resuelve una tarea: uno o dos servicios, cada uno con su enlace. */
+import type { DestinosConNombre, Servicio } from '../../data/textos/tipos';
+
+interface Props {
+  servicios: Servicio[];
+  destinos: DestinosConNombre;
+  loResuelve: string;
+  varios: { antes: string; y: string };
+}
+
+const { servicios, destinos, loResuelve, varios } = Astro.props;
+---
+
+<p class="resuelve">
+  {/* Con el espacio dentro: Astro recorta el que quede entre dos expresiones. */}
+  {`${servicios.length > 1 ? varios.antes : loResuelve} `}
+  {
+    servicios.map((servicio, i) => (
+      <>
+        {i > 0 && ` ${varios.y} `}
+        <a href={destinos[servicio].ruta}>{destinos[servicio].nombre}</a>
+      </>
+    ))
+  }
+</p>
+
+<style>
+  .resuelve {
+    max-width: 100%;
+    font-weight: 700;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    text-underline-offset: 6px;
+  }
+</style>

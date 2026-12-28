@@ -1,0 +1,48 @@
+---
+/** El módulo de la máquina que corresponde a cada servicio. Decorativo: el nombre va siempre en texto. */
+import { Image } from 'astro:assets';
+import engranaje from '../../assets/maquina/engranaje-grande.webp';
+import entrada from '../../assets/maquina/g/entrada.webp';
+import lente from '../../assets/maquina/g/lente.webp';
+import rodillos from '../../assets/maquina/g/rodillos.webp';
+import rueda from '../../assets/maquina/g/rueda.webp';
+
+interface Props {
+  servicio: 'web' | 'automatizacion' | 'ia' | 'medida';
+  /** El ancho al que se ve, para elegir fichero. */
+  sizes: string;
+  /** En la cabecera se ve sin desplazarse. */
+  urgente?: boolean;
+}
+
+const { servicio, sizes, urgente = false } = Astro.props;
+const piezas = { web: entrada, automatizacion: rueda, ia: lente, medida: rodillos };
+const pieza = piezas[servicio];
+const carga = urgente ? 'eager' : 'lazy';
+---
+
+<span class="modulo">
+  <Image src={pieza} alt="" widths={[360, pieza.width]} sizes={sizes} quality="high" loading={carga} />
+  {servicio === 'automatizacion' && <Image class="eje" src={engranaje} alt="" widths={[240, 480]} sizes={sizes} quality="high" loading={carga} />}
+</span>
+
+<style>
+  .modulo {
+    position: relative;
+    display: block;
+  }
+
+  img {
+    width: 100%;
+  }
+
+  /* El engranaje, sobre el hueco de la rueda. */
+  .eje {
+    position: absolute;
+    top: 52%;
+    left: 33.5%;
+    width: 61%;
+    max-width: none;
+    translate: -50% -50%;
+  }
+</style>

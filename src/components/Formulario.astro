@@ -1,0 +1,572 @@
+---
+/**
+ * El único formulario: lo que se necesita se elige pulsando una pieza de la máquina.
+ * Funciona como POST normal y el script lo mejora. Uno por página, dentro de una sección con id="formulario".
+ * En su hoja, que sale por la ranura, el título entra por el hueco; «suelto», va sobre el fondo de la sección.
+ */
+import { Image } from 'astro:assets';
+import entrada from '../assets/maquina/g/entrada.webp';
+import hoja from '../assets/maquina/g/hoja.webp';
+import lente from '../assets/maquina/g/lente.webp';
+import rodillos from '../assets/maquina/g/rodillos.webp';
+import sobre from '../assets/maquina/g/sobre.webp';
+import rueda from '../assets/metodo/rueda-engranaje.webp';
+import { CORREO, enlaceWhatsApp, telefono } from '../data/contacto';
+import type { es } from '../data/textos/es';
+import { direccionEnvio, direccionRetorno } from '../lib/envio';
+import { CAMPOS_TECNICOS, LIMITES, PATRON_EMAIL } from '../lib/formulario';
+import type { Idioma } from '../lib/seo';
+import Boton from './Boton.astro';
+import Ranura from './Ranura.astro';
+
+interface Props {
+  textos: (typeof es)['formulario'];
+  peticion: 'diagnostico' | 'contacto';
+  idioma: Idioma;
+  /** Texto del botón de enviar. */
+  boton: string;
+  /** Con qué mensaje se abre WhatsApp si el envío falla. */
+  mensajeWhatsapp: string;
+  /** Sin hoja ni ranura. */
+  suelto?: boolean;
+}
+
+const { textos, peticion, idioma, boton, mensajeWhatsapp, suelto = false } = Astro.props;
+const { campos, necesidades, rutas } = textos;
+
+/** Cada necesidad, con su pieza: el módulo de su servicio, la hoja o el sobre. */
+const PIEZAS: Record<string, ImageMetadata> = {
+  web: entrada,
+  automatizacion: rueda,
+  ia: lente,
+  programa: rodillos,
+  'demo-expedienta': hoja,
+  'no-lo-tengo-claro': sobre,
+};
+const opciones = necesidades.map((opcion) => {
+  const pieza = PIEZAS[opcion.valor];
+  if (!pieza) throw new Error(`Formulario: la necesidad «${opcion.valor}» no tiene pieza`);
+  return { ...opcion, pieza };
+});
+
+const modo = import.meta.env.MODE;
+const accion = direccionEnvio({ modo, url: import.meta.env.PUBLIC_ENVIO_URL });
+const retorno = direccionRetorno({ modo, ruta: rutas.recibido });
+---
+
+<div class:list={['salida', { suelto }]}>
+  {!suelto && <Ranura class="ranura" />}
+  <div class="hoja">
+    <slot />
+    <form method="post" action={accion} data-recibido={rutas.recibido} data-enviando={textos.enviando} data-peticion-pagina={peticion}>
+      <fieldset id="campo-necesidad" class="campo necesidad" role="radiogroup" aria-labelledby="etiqueta-necesidad" aria-describedby="error-necesidad">
+        <legend id="etiqueta-necesidad">{campos.necesidad.etiqueta}</legend>
+        {/* Encima de las piezas: debajo, en móvil, queda fuera de la pantalla. */}
+        <p
+          id="error-necesidad"
+          class="error"
+          data-error
+          data-obligatorio={campos.necesidad.errores.obligatorio}
+          hidden
+        ></p>
+        <div class="opciones">
+          {
+            opciones.map(({ valor, texto, pieza, ...opcion }) => (
+              <label class="opcion">
+                <input
+                  type="radio"
+                  name="necesidad"
+                  value={valor}
+                  required
+                  data-peticion={'peticion' in opcion ? opcion.peticion : undefined}
+                />
+                <Image class:list={['pieza', { tumbada: pieza.width > pieza.height }]} src={pieza} alt="" widths={[140, 280]} sizes="140px" />
+                <span>{texto}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="campo corto nombre">
+        <label for="campo-nombre">{campos.nombre.etiqueta}</label>
+        <input
+          id="campo-nombre"
+          name="nombre"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength={LIMITES.nombre}
+          aria-describedby="error-nombre"
+        />
+        <p
+          id="error-nombre"
+          class="error"
+          data-error
+          data-obligatorio={campos.nombre.errores.obligatorio}
+          data-largo={campos.nombre.errores.largo}
+          hidden
+        ></p>
+      </div>
+
+      <div class="campo corto email">
+        <label for="campo-email">{campos.email.etiqueta}</label>
+        <input
+          id="campo-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength={LIMITES.email}
+          pattern={PATRON_EMAIL}
+          title={campos.email.errores.formato}
+          aria-describedby="error-email"
+        />
+        <p
+          id="error-email"
+          class="error"
+          data-error
+          data-obligatorio={campos.email.errores.obligatorio}
+          data-formato={campos.email.errores.formato}
+          data-largo={campos.email.errores.largo}
+          hidden
+        ></p>
+      </div>
+
+      <div class="campo mensaje">
+        <label for="campo-mensaje">{campos.mensaje.etiqueta}</label>
+        <p id="ayuda-mensaje" class="ayuda">{campos.mensaje.ayuda}</p>
+        <textarea
+          id="campo-mensaje"
+          name="mensaje"
+          rows="6"
+          required
+          maxlength={LIMITES.mensaje}
+          aria-describedby="ayuda-mensaje error-mensaje"></textarea>
+        <p
+          id="error-mensaje"
+          class="error"
+          data-error
+          data-obligatorio={campos.mensaje.errores.obligatorio}
+          data-largo={campos.mensaje.errores.largo}
+          hidden
+        ></p>
+      </div>
+
+      <div class="campo casilla">
+        <input
+          id="campo-privacidad"
+          name="privacidad"
+          type="checkbox"
+          value="si"
+          required
+          aria-describedby="error-privacidad"
+        />
+        <label for="campo-privacidad">
+          <!-- Los espacios, escritos: al compilar se pierden los saltos de línea junto al enlace. -->
+          {campos.privacidad.antes}{' '}
+          <a href={rutas.privacidad} target="_blank" hreflang={campos.privacidad.hreflang}>{campos.privacidad.enlace}</a>{' '}
+          {campos.privacidad.despues}
+        </label>
+        <p
+          id="error-privacidad"
+          class="error"
+          data-error
+          data-obligatorio={campos.privacidad.errores.obligatorio}
+          hidden
+        ></p>
+      </div>
+
+      <input type="hidden" name={CAMPOS_TECNICOS.peticion} value={peticion} data-tecnico />
+      <input type="hidden" name={CAMPOS_TECNICOS.idioma} value={idioma} data-tecnico />
+      <input type="hidden" name={CAMPOS_TECNICOS.retorno} value={retorno} data-tecnico />
+
+      <!-- La trampa: fuera de la vista y de la lectura. Solo la rellena un robot. -->
+      <div class="trampa" aria-hidden="true" data-trampa>
+        <label for="campo-trampa">{textos.trampa}</label>
+        <input id="campo-trampa" name={CAMPOS_TECNICOS.trampa} type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <p class="aviso">{textos.aviso} <a href={`mailto:${CORREO}`}>{CORREO}</a>.</p>
+      <p class="estado" role="status" data-estado></p>
+      <div class="fallo" data-fallo tabindex="-1" hidden>
+        <p>{textos.fallo}</p>
+        <p class="vias">
+          <a href={enlaceWhatsApp(mensajeWhatsapp)}>{textos.whatsapp} <span translate="no">{telefono(idioma)}</span></a>
+          <a href={`mailto:${CORREO}`}>{textos.correo} <span translate="no">{CORREO}</span></a>
+        </p>
+      </div>
+      <div class="envio">
+        <Boton variante="sobre-claro">{boton}</Boton>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  import { iniciarFormulario } from '../scripts/formulario';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-recibido]').forEach(iniciarFormulario);
+</script>
+
+<style>
+  /* El detalle firma: la ranura, y la hoja que sale de ella con el formulario. */
+  .ranura {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hoja {
+    container-type: inline-size;
+    margin-inline: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+  }
+
+  .suelto .hoja {
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  /* El rosa no se lee bien sobre rosa pálido: el aviso lleva el fondo de la hoja. */
+  .suelto .error {
+    justify-self: start;
+    align-self: flex-start;
+    width: fit-content;
+    padding: var(--space-xs);
+    background: var(--color-hueso);
+  }
+
+  .hoja :global(h2) {
+    margin-bottom: var(--space-md);
+    /* El tope por ancho solo actúa con la letra ampliada: «diagnóstico» cabe entero. */
+    font-size: min(clamp(1.75rem, 3vw, 2.625rem), (100vw - 72px) / 8);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .campo,
+  .aviso,
+  .estado,
+  .fallo,
+  .envio {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .corto {
+    grid-column: auto;
+  }
+
+  label {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .ayuda,
+  .aviso {
+    color: var(--color-papel-gris);
+    font-size: var(--font-pie-size);
+    line-height: var(--font-pie-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  input:not([type='checkbox'], [type='radio']),
+  textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: var(--campo-padding);
+    border: 2px solid var(--color-papel-gris);
+    border-radius: var(--campo-radius);
+    background: var(--campo-bg);
+    color: var(--campo-text);
+    font: inherit;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--space-xs);
+    padding: 0;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* Las medidas van en em para que, con la letra ampliada, haya menos piezas por fila. */
+  .opciones {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .opcion {
+    --color-foco: var(--color-tinta);
+
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 172px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    padding: 12px;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+    line-height: 1.25;
+    cursor: pointer;
+  }
+
+  .opcion:hover {
+    background: var(--color-grafito);
+  }
+
+  .opcion:has(:checked) {
+    background: var(--color-rosa);
+    box-shadow: inset 0 0 0 4px var(--color-tinta);
+  }
+
+  .opcion:has(:focus-visible) {
+    outline: var(--trazo-foco) solid var(--color-foco);
+    outline-offset: 3px;
+  }
+
+  .opcion span {
+    overflow-wrap: anywhere;
+  }
+
+  .opcion .pieza {
+    align-self: flex-end;
+    width: auto;
+    height: 84px;
+  }
+
+  .opcion .tumbada {
+    width: min(64%, 130px);
+    height: auto;
+    margin-block: 14px;
+  }
+
+  /* La marca cuadrada de la casa, hueca hasta que se elige. */
+  .opcion input {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 20px;
+    min-height: 0;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--color-hueso);
+    background: transparent;
+    outline: none;
+    appearance: none;
+  }
+
+  .opcion input:checked {
+    background: var(--color-hueso);
+    box-shadow: inset 0 0 0 3px var(--color-rosa);
+  }
+
+  .necesidad[aria-invalid='true'] .opciones {
+    outline: 4px solid var(--color-rosa);
+    outline-offset: 4px;
+  }
+
+  .necesidad .error {
+    margin-bottom: 12px;
+  }
+
+  @media (forced-colors: active) {
+    .opcion {
+      border: 2px solid;
+    }
+
+    .opcion input {
+      appearance: auto;
+    }
+  }
+
+  @container (min-width: 16em) {
+    .opciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 30em) {
+    .opciones {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .opcion {
+      padding: var(--space-sm);
+    }
+
+    .opcion input {
+      top: var(--space-sm);
+      left: var(--space-sm);
+    }
+  }
+
+  /* A todo el ancho: las seis en fila, y el mensaje al lado de los datos. */
+  @container (min-width: 60em) {
+    .opciones {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .opcion {
+      min-height: 250px;
+    }
+
+    .opcion .pieza:not(.tumbada) {
+      height: 132px;
+    }
+
+    form {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .nombre,
+    .email {
+      grid-column: 1 / 3;
+    }
+
+    .mensaje {
+      grid-column: 3 / -1;
+      grid-row: 2 / 4;
+    }
+
+    .mensaje textarea {
+      flex: 1;
+    }
+
+    .casilla,
+    .aviso {
+      max-width: 80ch;
+    }
+  }
+
+  /* Al recibir el foco, la etiqueta queda a la vista bajo la cabecera pegada. */
+  input,
+  textarea {
+    scroll-margin-top: var(--space-xl);
+  }
+
+  /* El borde crece hacia dentro: el texto del campo no se mueve. */
+  input:not([type='checkbox'])[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    padding: 12px 14px;
+    border: 4px solid var(--color-rosa);
+  }
+
+  .casilla {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  .casilla input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--color-rosa);
+  }
+
+  .casilla label {
+    font-weight: var(--font-texto-weight);
+  }
+
+  .casilla .error {
+    grid-column: 1 / -1;
+  }
+
+  .error {
+    color: var(--color-rosa);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* La caja no crece con la letra: ampliada, asomaba y tapaba el primer campo. */
+  .trampa {
+    position: absolute;
+    left: -200vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Vacío no ocupa, pero sigue en la página para que el lector de pantalla lo anuncie. */
+  .estado {
+    font-weight: 700;
+  }
+
+  .estado:empty {
+    position: absolute;
+  }
+
+  .fallo {
+    padding: var(--space-sm);
+    border: 4px solid var(--color-rosa);
+  }
+
+  .fallo:not([hidden]) {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .fallo > p:first-child {
+    font-weight: 700;
+  }
+
+  .vias {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    overflow-wrap: anywhere;
+  }
+
+  .vias a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-xs);
+    min-height: 44px;
+  }
+
+  @media (max-width: 900px) {
+    .corto {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .salida:not(.suelto) .hoja {
+      margin-inline: 0;
+      padding: calc(var(--space-md) + var(--space-xs)) var(--space-sm);
+    }
+
+    .envio :global(.boton) {
+      width: 100%;
+    }
+  }
+</style>

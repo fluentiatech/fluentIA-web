@@ -1,0 +1,156 @@
+---
+/** Cuando pasa esto, se hace esto otro: cada fila cruza un engranaje. */
+import './fichas.css';
+import { Image } from 'astro:assets';
+import engranaje from '../../assets/maquina/engranaje-grande.webp';
+import type { textos as Textos } from '../../data/textos/servicios/automatizacion';
+
+interface Props {
+  textos: (typeof Textos)['tareas'];
+}
+
+const { textos } = Astro.props;
+---
+
+<section class="banda-ficha tareas" aria-labelledby="tareas-titulo">
+  <div class="reticula-ficha">
+    <div class="columna">
+      <h2 id="tareas-titulo">{textos.titulo}</h2>
+    </div>
+    <div class="lista">
+      <p class="cabezas"><b>{textos.cuando}</b><b>{textos.puede}</b></p>
+      <ul>
+        {
+          textos.lista.map((tarea) => (
+            <li>
+              <p class="cuando">{tarea.cuando}</p>
+              <span class="eje" aria-hidden="true">
+                <Image src={engranaje} alt="" width={112} loading="lazy" />
+              </span>
+              <p class="puede">{tarea.puede}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tareas {
+    background: var(--color-crema);
+  }
+
+  h2 {
+    max-width: 17em;
+    margin-bottom: calc(var(--space-md) + var(--space-sm));
+  }
+
+  .lista {
+    container-type: inline-size;
+  }
+
+  .cabezas,
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 88px minmax(0, 3fr);
+    column-gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .cabezas {
+    margin-bottom: calc(var(--space-sm) - 4px);
+  }
+
+  .cabezas b:last-child {
+    grid-column: 3;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li p {
+    display: flex;
+    align-items: center;
+    padding: calc(var(--space-sm) + 4px) calc(var(--space-sm) + 8px);
+  }
+
+  .cuando {
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.125rem;
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.35;
+  }
+
+  .puede {
+    background: white;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .eje {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  /* La cinta que une las dos mitades. */
+  .eje::before {
+    content: '';
+    position: absolute;
+    right: calc(-1 * (var(--space-md) - var(--space-xs)));
+    left: calc(-1 * (var(--space-md) - var(--space-xs)));
+    height: 14px;
+    background: var(--color-rosa-palido);
+  }
+
+  .eje :global(img) {
+    position: relative;
+    width: 56px;
+  }
+
+  li:nth-child(even) .eje :global(img) {
+    rotate: 11deg;
+  }
+
+  @container (max-width: 46em) {
+    /* Las cabeceras siguen para quien lee con lector de pantalla. */
+    .cabezas {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    ul {
+      gap: calc(var(--space-sm) + 4px);
+    }
+
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eje {
+      display: none;
+    }
+
+    li p {
+      padding: var(--space-sm) calc(var(--space-sm) + 2px);
+    }
+
+    .cuando {
+      font-size: min(1.125rem, 6cqi);
+    }
+
+    .puede {
+      font-size: var(--font-texto-size);
+    }
+  }
+</style>

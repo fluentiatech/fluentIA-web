@@ -1,0 +1,64 @@
+---
+/**
+ * La plantilla de artículo (lámina «articulo-b»), que sirve también a las guías: cabecera, apartados con el título al
+ * margen, el dato que cruza la página, autor, «Sigue leyendo» y el cierre. Todo llega por propiedades.
+ */
+import type { ImageMetadata } from 'astro';
+import { etiquetarTablas, partirEnTramos } from '../../lib/articulo';
+import type { articulo } from '../../data/textos/articulo';
+import Autor from './Autor.astro';
+import Cabecera from './Cabecera.astro';
+import Cuerpo from './Cuerpo.astro';
+import Siguientes, { type Enlazado } from './Siguientes.astro';
+import '../blog/comun.css';
+
+interface Props {
+  textos: typeof articulo;
+  titulo: string;
+  entradilla: string;
+  /** Tipo, fecha, lectura y autor, en una línea. */
+  firma: string;
+  /** Sin ilustración, la cabecera reparte entradilla e índice. */
+  imagen?: ImageMetadata;
+  alt?: string;
+  migas?: { rotulo: string; pasos: { texto: string; ruta?: string }[] };
+  /** La ilustración viene recortada, sin su fondo de tinta. */
+  recortada?: boolean;
+  /** La entrada es un resumen y va en una hoja. */
+  hoja?: boolean;
+  /** El cuerpo, ya en HTML, salido del Markdown del repositorio. */
+  html: string;
+  dato?: { valor: string; texto: string; fuente?: { nombre: string; url: string } };
+  servicios?: { nombre: string; ruta: string }[];
+  autor?: (typeof articulo)['autor'];
+  siguientes: Enlazado[];
+}
+
+// El cierre entra por el hueco «cierre»: cada tipo de página pone el suyo.
+const { textos, titulo, entradilla, firma, imagen, alt, migas, recortada, hoja, html, dato, servicios = [], autor, siguientes } = Astro.props;
+const { entrada, tramos } = partirEnTramos(etiquetarTablas(html));
+---
+
+<Cabecera
+  titulo={titulo}
+  entradilla={entradilla}
+  firma={firma}
+  imagen={imagen}
+  alt={alt}
+  migas={migas}
+  recortada={recortada}
+  rotuloIndice={textos.indice}
+  indice={tramos}
+/>
+<Cuerpo
+  entrada={entrada}
+  tramos={tramos}
+  dato={dato}
+  rotuloFuente={textos.fuente}
+  rotuloCapacidades={textos.capacidades}
+  servicios={servicios}
+  hoja={hoja}
+/>
+{autor && <Autor autor={autor} />}
+{siguientes.length > 0 && <Siguientes titulo={textos.sigueLeyendo} articulos={siguientes} />}
+<slot name="cierre" />

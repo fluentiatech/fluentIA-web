@@ -18,8 +18,6 @@ fluentia/
 
 # Dependencias y configuración local
 node_modules/
-package.json
-package-lock.json
 .mcp.json
 .claude/
 
@@ -42,3 +40,11 @@ pagina3.png
 # OS
 .DS_Store
 Thumbs.db
+
+# Web nueva (Astro)
+node_modules/
+dist/
+dist-local/
+.astro/
+.env
+.env.*

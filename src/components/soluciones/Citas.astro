@@ -1,0 +1,252 @@
+---
+/** Segundo grupo: cuatro móviles, cada uno junto a su problema. */
+import type { PropsGrupo } from './tipos';
+import { Image } from 'astro:assets';
+import lente from '../../assets/maquina/g/lente-encendida.webp';
+import Ejemplo from '../fichas/Ejemplo.astro';
+import Campos from './Campos.astro';
+import Problema from './Problema.astro';
+
+type Props = PropsGrupo;
+
+const { id, titulo, problemas, escenas, loResuelve, ejemplo, destinos } = Astro.props;
+const { reserva, recordatorio, pregunta, mensajes } = escenas;
+---
+
+<section class="citas" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="eje">
+    <h2 id={`${id}-titulo`}>{titulo}</h2>
+    <div class="muro">
+      {
+        problemas.map((p, i) => (
+          <div class="pareja">
+            <Problema {...p} loResuelve={loResuelve} destino={destinos[p.resuelve.servicio]} />
+            <div class="movil" data-escena>
+              {i === 0 && (
+                <>
+                  <p class="nombre">{reserva.titulo}</p>
+                  <ul>
+                    {reserva.huecos.map((hueco) => (
+                      <li class={hueco.estado}>{hueco.texto}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  <p class="globo">{recordatorio.mensaje}</p>
+                  <p class="globo mio">{recordatorio.respuesta}</p>
+                </>
+              )}
+              {i === 2 && (
+                <>
+                  <p class="globo mio">{pregunta.mensaje}</p>
+                  {/* Aviso para quien atiende, no un mensaje enviado al cliente. */}
+                  <div class="aviso">
+                    <Image class="lente" src={lente} alt="" widths={[168, 300]} sizes="60px" />
+                    <p>{pregunta.respuesta}</p>
+                  </div>
+                </>
+              )}
+              {i === 3 && (
+                <>
+                  <p class="nombre">{mensajes.titulo}</p>
+                  <Campos campos={mensajes.campos} />
+                </>
+              )}
+              <Ejemplo texto={ejemplo} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .citas {
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-crema);
+  }
+
+  .eje {
+    container-type: inline-size;
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  h2 {
+    margin-bottom: calc(var(--space-lg) - var(--space-xs));
+    font-size: min(var(--cuerpo-h2), 9cqi);
+  }
+
+  .muro {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--space-lg) - var(--space-xs)) calc(var(--space-lg) - var(--space-sm));
+  }
+
+  .pareja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    align-items: center;
+    min-width: 0;
+  }
+
+  .movil {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: calc(var(--space-sm) - 4px);
+    align-self: stretch;
+    min-width: 0;
+    min-height: 380px;
+    padding: var(--space-md) calc(var(--space-sm) + 4px);
+    /* El marco del teléfono: más alto arriba y abajo. */
+    border: solid var(--color-tinta);
+    border-width: 40px 12px;
+    background: var(--color-rosa-palido);
+  }
+
+  .nombre {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 7.5vw);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.2;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(5.5em, 40%)), 1fr));
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: calc(var(--space-sm) + 2px) 4px;
+    border: 2px solid var(--color-papel-gris);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .ocupado {
+    background: var(--color-crema);
+    color: var(--color-papel-gris);
+  }
+
+  .elegido {
+    border-color: var(--color-rosa);
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .globo {
+    justify-self: start;
+    max-width: calc(100% - var(--space-md));
+    padding: calc(var(--space-sm) - 2px);
+    background: white;
+    /* El tope solo actúa con la letra ampliada: «Respuesta» no se parte. */
+    font-size: min(1em, 9vw);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .mio {
+    justify-self: end;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  /* Sin fondo de globo, a todo el ancho y con borde de trazos: es de la aplicación, no de la conversación. */
+  .aviso {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-xs);
+    padding: var(--space-xs);
+    border: 2px dashed var(--color-tinta);
+    font-size: min(1em, 9vw);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .aviso :global(.lente) {
+    width: 36px;
+  }
+
+  @container (max-width: 12em) {
+    .globo {
+      max-width: 100%;
+      padding-inline: var(--space-xs);
+    }
+
+    .aviso {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .movil :global(dl > div) {
+    grid-template-columns: minmax(0, 1fr);
+    border-color: white;
+  }
+
+  /* El resaltado es rosa pálido, como el móvil: aquí va relleno, como los globos propios. */
+  .movil :global(.resaltado) {
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  /* En escritorio estrecho cada móvil baja bajo su problema: al lado quedaba apretado o cuadrado. */
+  @media (max-width: 1250px) {
+    .pareja {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      row-gap: var(--space-sm);
+    }
+
+    .movil {
+      justify-self: center;
+      width: min(100%, 20em);
+    }
+  }
+
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 56em) {
+    .citas {
+      padding-block: var(--space-lg);
+    }
+
+    h2 {
+      margin-bottom: var(--space-md);
+    }
+
+    .muro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pareja {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-sm);
+    }
+
+    .movil {
+      justify-self: center;
+      width: min(100%, 20em);
+      min-height: 0;
+      border-width: 28px 10px;
+      padding-block: calc(var(--space-sm) + 4px);
+    }
+  }
+
+  @media (min-width: 601px) and (max-width: 900px) and (min-width: 37.5625em) {
+    .pareja {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

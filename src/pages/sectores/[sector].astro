@@ -1,0 +1,56 @@
+---
+// Lámina «sector-a»: una plantilla, cuatro contenidos. Textos: docs/textos/sector-*.md.
+import type { ImageMetadata } from 'astro';
+import asesorias1 from '../../assets/sectores/asesorias-1.webp';
+import asesorias2 from '../../assets/sectores/asesorias-2.webp';
+import citas1 from '../../assets/sectores/citas-1.webp';
+import citas2 from '../../assets/sectores/citas-2.webp';
+import comercio1 from '../../assets/sectores/comercio-1.webp';
+import comercio2 from '../../assets/sectores/comercio-2.webp';
+import industria1 from '../../assets/sectores/industria-1.webp';
+import industria2 from '../../assets/sectores/industria-2.webp';
+import Estante from '../../components/guias/Estante.astro';
+import { listaDeGuias } from '../../components/guias/lista';
+import Sector from '../../components/sector/Sector.astro';
+import { TEXTOS } from '../../data/textos';
+import { textos as guiasTextos } from '../../data/textos/guias';
+import { sectores } from '../../data/textos/sectores';
+import type { TextosSector } from '../../data/textos/sectores/tipos';
+import Base from '../../layouts/Base.astro';
+import type { Idioma } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return sectores.map(({ documento, textos }) => ({
+    params: { sector: textos.ruta.replace('/sectores/', '') },
+    props: { documento, textos },
+  }));
+}
+
+interface Props {
+  idioma?: Idioma;
+  documento: (typeof sectores)[number]['documento'];
+  textos: TextosSector;
+}
+
+const ilustraciones: Record<(typeof sectores)[number]['documento'], [ImageMetadata, ImageMetadata]> = {
+  comercio: [comercio1, comercio2],
+  industria: [industria1, industria2],
+  citas: [citas1, citas2],
+  asesorias: [asesorias1, asesorias2],
+};
+const { documento, textos, idioma = 'es' } = Astro.props;
+const { comun, fichas } = TEXTOS[idioma];
+const publicadas = textos.guias ? await listaDeGuias() : [];
+// El nombre de cada enlace es el del documento del sector; el resumen y el dibujo, los de la guía.
+const guias = (textos.guias?.lista ?? []).map((enlace) => {
+  const guia = publicadas.find((g) => g.ruta === enlace.ruta);
+  if (!guia) throw new Error(`El sector enlaza una guía que no existe: ${enlace.ruta}`);
+  return { ...enlace, resumen: guia.resumen, imagen: guia.imagen };
+});
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={textos.ruta}>
+  <Sector textos={textos} imagenes={ilustraciones[documento]} diagnostico={comun.diagnostico} destinos={fichas}>
+    {textos.guias && <Estante titulo={textos.guias.titulo} todas={{ texto: guiasTextos.verTodas, ruta: guiasTextos.ruta }} guias={guias} />}
+  </Sector>
+</Base>

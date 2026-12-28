@@ -1,0 +1,90 @@
+---
+// Lámina B «Entra por tu problema». Textos: docs/textos/servicios.md.
+import Cartel from '../components/servicios/Cartel.astro';
+import CierreFicha from '../components/fichas/CierreFicha.astro';
+import SalidaHoja from '../components/fichas/SalidaHoja.astro';
+import Mosaico from '../components/servicios/Mosaico.astro';
+import Recorrido from '../components/servicios/Recorrido.astro';
+import Base from '../layouts/Base.astro';
+import { TEXTOS } from '../data/textos';
+import { RUTAS } from '../lib/rutas';
+import type { Idioma } from '../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, enlaces } = TEXTOS[idioma];
+const textos = es.paginaServicios;
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.servicios[idioma]} pie="rosa">
+  <Cartel textos={textos} diagnostico={es.diagnostico} />
+  <Mosaico textos={textos.problemas} mas={enlaces.solucionesServicios} />
+  <Recorrido textos={textos.recorrido} />
+
+  <section class="tienes" aria-labelledby="tienes-titulo">
+    <div class="reticula">
+      <h2 id="tienes-titulo">{textos.tienes.titulo}</h2>
+      <p>{textos.tienes.parrafos[0]}</p>
+      <div>
+        <p>{textos.tienes.parrafos[1]}</p>
+        <a href={textos.tienes.ruta}>{textos.tienes.enlace}</a>
+      </div>
+    </div>
+  </section>
+
+  <CierreFicha titulo={textos.cierre.titulo} texto={textos.cierre.texto} diagnostico={es.diagnostico} tono="palido">
+    <SalidaHoja />
+  </CierreFicha>
+</Base>
+
+<style>
+  .tienes {
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-hueso);
+  }
+
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 2fr 1.5fr 1.5fr;
+    column-gap: calc(var(--space-md) + var(--space-sm));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .reticula > * {
+    min-width: 0;
+  }
+
+  h2 {
+    font-size: clamp(min(1.875rem, (100vw - 40px) / 10.1), 2.8vw, 2.625rem);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-sm);
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  /* Móvil y tableta; también escritorio con letra muy grande, que en columnas parte palabras. */
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 56em) {
+    .tienes {
+      padding-block: var(--space-lg);
+    }
+
+    .reticula {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-sm);
+    }
+
+    h2 {
+      margin-bottom: var(--space-xs);
+    }
+  }
+</style>

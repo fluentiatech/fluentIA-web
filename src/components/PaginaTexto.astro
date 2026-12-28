@@ -1,0 +1,271 @@
+---
+/**
+ * Una página de texto largo: cabecera con su módulo de la máquina, índice que acompaña y apartados.
+ * El rótulo, si lo hay, sale en una hoja por la ranura. Lo que vaya después entra por el hueco.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { es } from '../data/textos/es';
+import type { Apartado, Bloque } from '../lib/legal';
+import Bloques from './Bloques.astro';
+import Ranura from './Ranura.astro';
+
+interface Props {
+  titular: string;
+  rotulo?: string;
+  cabecera: Bloque[];
+  apartados: Apartado[];
+  modulo: ImageMetadata;
+}
+
+const { titular, rotulo, cabecera, apartados, modulo } = Astro.props;
+---
+
+<div class="presentacion">
+  <div class="reticula">
+    {
+      rotulo && (
+        <div class="salida-hoja">
+          <Ranura class="ranura" />
+          <p class="rotulo">{rotulo}</p>
+        </div>
+      )
+    }
+    <div class="dicho">
+      <h1>{titular}</h1>
+      <div class="entradilla">
+        <Bloques bloques={cabecera} />
+      </div>
+    </div>
+    <Image class="modulo" src={modulo} alt="" widths={[360, 558]} sizes="(max-width: 760px) 130px, 420px" loading="eager" />
+  </div>
+</div>
+
+<div class="cuerpo">
+  <div class="reticula">
+    <nav class="indice" aria-labelledby="indice-titulo">
+      <p id="indice-titulo">{es.legal.indice}</p>
+      <ul>
+        {
+          apartados.map(({ id, titulo }) => (
+            <li>
+              <a href={`#${id}`}>{titulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="texto">
+      {
+        apartados.map(({ id, titulo, bloques }) => (
+          <section aria-labelledby={id}>
+            <h2 id={id}>{titulo}</h2>
+            <Bloques bloques={bloques} />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<slot />
+
+<style>
+  /* Las cinco columnas de la marca, con 24 px de separación. */
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .presentacion {
+    --fondo-hueco: var(--color-hueso);
+
+    overflow: clip;
+    background: var(--color-rosa-palido);
+  }
+
+  .salida-hoja {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 40%;
+    margin-top: var(--space-md);
+  }
+
+  .rotulo {
+    margin-inline: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    /* Blanco puro, como la hoja de los logos del pie. */
+    background: white;
+    font-family: var(--font-subtitulo-family);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  .dicho {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    align-self: center;
+    z-index: 1;
+    padding-block: var(--space-lg);
+  }
+
+  h1 {
+    /* «Política de privacidad» y «Esta web no usa cookies» no caben al tamaño de la portada. */
+    font-size: clamp(min(2.125rem, (100vw - 40px) / 10.1), 5vw, var(--font-display-size));
+  }
+
+  .entradilla {
+    max-width: 50ch;
+    margin-top: var(--space-md);
+    font-size: 1.25rem;
+  }
+
+  .modulo {
+    grid-column: 5;
+    grid-row: 1 / 3;
+    align-self: end;
+    justify-self: end;
+    width: 135%;
+    max-width: none;
+    /* Apoyado en el borde de la banda. */
+    margin-bottom: -8px;
+  }
+
+  .cuerpo {
+    padding-block: var(--space-lg) var(--space-xl);
+    background: var(--color-crema);
+  }
+
+  .indice {
+    position: sticky;
+    top: calc(var(--cabecera-alto) + var(--space-md));
+    grid-column: 1 / 3;
+    align-self: start;
+    max-height: calc(100vh - var(--cabecera-alto) - var(--space-lg));
+    overflow-y: auto;
+    padding-right: var(--space-lg);
+  }
+
+  .indice p {
+    padding-top: var(--space-sm);
+    border-top: 14px solid var(--color-tinta);
+    font-family: var(--font-subtitulo-family);
+    font-size: var(--font-subtitulo-size);
+    font-weight: var(--font-subtitulo-weight);
+  }
+
+  .indice ul {
+    margin: var(--space-xs) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .indice a {
+    display: inline-block;
+    padding-block: 6px;
+    text-underline-offset: 4px;
+  }
+
+  .indice a:hover {
+    color: var(--color-rosa);
+  }
+
+  .texto {
+    grid-column: 3 / -1;
+    min-width: 0;
+  }
+
+  section + section {
+    margin-top: var(--space-lg);
+  }
+
+  h2 {
+    margin-bottom: var(--space-md);
+    font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  @media (max-width: 960px) {
+    .indice {
+      padding-right: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .dicho,
+    .indice,
+    .texto {
+      grid-column: 1 / -1;
+    }
+
+    /* La hoja, a lo ancho: el rótulo no se parte en tres líneas ni se come la pantalla. */
+    .salida-hoja {
+      justify-self: stretch;
+      margin-top: var(--space-sm);
+    }
+
+    .rotulo {
+      margin-inline: var(--space-xs);
+      padding: 12px var(--space-sm);
+      font-size: var(--font-pie-size);
+    }
+
+    .dicho {
+      padding-block: var(--space-md);
+    }
+
+    h1 {
+      font-size: min(2.125rem, (100vw - 40px) / 10.1);
+    }
+
+    .entradilla {
+      font-size: var(--font-texto-size);
+    }
+
+    .modulo {
+      grid-column: 3 / -1;
+      grid-row: 3;
+      width: 100%;
+      max-width: 130px;
+    }
+
+    .cuerpo {
+      padding-block: var(--space-lg);
+    }
+
+    .indice {
+      position: static;
+      max-height: none;
+      margin-bottom: var(--space-lg);
+    }
+
+    .indice a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    h2 {
+      margin-bottom: var(--space-sm);
+      /* El tope por ancho solo actúa con la letra ampliada: «automáticas» cabe entera. */
+      font-size: min(clamp(1.5rem, 2.8vw, 2.5rem), (100vw - 40px) / 8.4);
+    }
+  }
+
+  @media print {
+    .indice,
+    .modulo {
+      display: none;
+    }
+
+    .texto {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

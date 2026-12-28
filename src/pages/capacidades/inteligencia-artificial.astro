@@ -1,0 +1,260 @@
+---
+// Lámina «ficha-ia». Textos: docs/textos/ia.md.
+import '../../components/fichas/fichas.css';
+import CierreFicha from '../../components/fichas/CierreFicha.astro';
+import Decides from '../../components/fichas/ia/Decides.astro';
+import Falla from '../../components/fichas/ia/Falla.astro';
+import Lente from '../../components/fichas/ia/Lente.astro';
+import Trabajos from '../../components/fichas/ia/Trabajos.astro';
+import HojaEjemplo from '../../components/HojaEjemplo.astro';
+import Modulo from '../../components/servicios/Modulo.astro';
+import Base from '../../layouts/Base.astro';
+import { TEXTOS } from '../../data/textos';
+import { RUTAS } from '../../lib/rutas';
+import type { Idioma } from '../../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, fichas, ia: textos, enlaces } = TEXTOS[idioma];
+const { automatizacion, consultas } = textos.conexiones;
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.ia[idioma]}>
+  <Lente cabecera={textos.cabecera} escena={textos.escena} diagnostico={es.diagnostico} />
+  <Trabajos textos={textos.trabajos} escena={textos.escena} />
+  <Decides textos={textos.decides} escena={textos.escena} />
+  <Falla textos={textos.falla} escena={textos.escena} />
+
+  <section class="banda-ficha modelo" aria-labelledby="modelo-titulo">
+    <div class="reticula-ficha">
+      <div class="columna titulo">
+        <h2 id="modelo-titulo">{textos.modelo.titulo}</h2>
+      </div>
+      <p>{textos.modelo.texto}</p>
+    </div>
+  </section>
+
+  <div class="banda-ficha juntas">
+    <div class="reticula-ficha">
+      <section class="columna incluye" aria-labelledby="incluye-titulo">
+        <h2 id="incluye-titulo">{textos.incluye.titulo}</h2>
+        <ul>
+          {textos.incluye.lista.map((punto) => <li>{punto}</li>)}
+        </ul>
+      </section>
+      <section class="columna conecta" aria-labelledby="conexiones-titulo">
+        <h2 id="conexiones-titulo">{textos.conexiones.titulo}</h2>
+        <div class="caja">
+          <div class="piezas">
+            <Modulo servicio="automatizacion" sizes="80px" />
+          </div>
+          <div class="dentro">
+            <p>{automatizacion.antes}<b>{automatizacion.fuerte}</b>{automatizacion.despues}</p>
+            <p class="enlaces"><a href={fichas.automatizacion.ruta}>{fichas.automatizacion.ver}</a></p>
+          </div>
+        </div>
+        <div class="caja">
+          <div class="piezas">
+            <Modulo servicio="web" sizes="80px" />
+            <Modulo servicio="medida" sizes="80px" />
+          </div>
+          <div class="dentro">
+            <p>
+              {consultas.antes}<b>{consultas.fuerte}</b>{consultas.medio}<b>{consultas.segundo}</b>{consultas.despues}
+            </p>
+            <p class="enlaces">
+              <a href={fichas.web.ruta}>{fichas.web.ver}</a>
+              <a href={fichas.medida.ruta}>{fichas.medida.ver}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <CierreFicha
+    titulo={textos.cierre.titulo}
+    texto={textos.cierre.texto}
+    diagnostico={es.diagnostico}
+    enlace={enlaces.solucionesFicha}
+    figura="hoja"
+  >
+    <div class="sale" data-escena>
+      <HojaEjemplo textos={textos.escena.hoja} nivel="h3" />
+    </div>
+  </CierreFicha>
+</Base>
+
+<style>
+  .modelo {
+    background: var(--color-hueso);
+  }
+
+  .modelo .titulo {
+    grid-column: 1 / 4;
+  }
+
+  .modelo p {
+    grid-column: 4 / -1;
+    align-self: center;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .juntas {
+    background: var(--color-crema);
+  }
+
+  .incluye {
+    grid-column: 1 / 3;
+  }
+
+  .conecta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    grid-column: 3 / -1;
+    gap: var(--space-sm);
+  }
+
+  .juntas h2 {
+    font-size: min(clamp(1.75rem, 2.8vw, 2.5rem), 9.5cqi);
+  }
+
+  .conecta h2 {
+    max-width: 16em;
+    margin-bottom: var(--space-sm);
+  }
+
+  ul {
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: calc(var(--space-sm) - 2px) 0 calc(var(--space-sm) - 2px) var(--space-md);
+    border-top: 2px solid var(--color-tinta);
+    overflow-wrap: break-word;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 1.35em;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--color-rosa);
+  }
+
+  .caja {
+    --color-foco: var(--color-hueso);
+
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--space-md) - var(--space-xs));
+    padding: calc(var(--space-md) - var(--space-xs));
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .piezas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .piezas :global(.modulo) {
+    width: 72px;
+  }
+
+  .piezas :global(.modulo:not(:only-child)) {
+    width: 52px;
+  }
+
+  /* Dos piezas, dos servicios: una al lado de la otra, sin montarse. */
+  .piezas :global(.modulo + .modulo) {
+    width: 52px;
+  }
+
+  .caja p {
+    font-size: min(1.125rem, 7vw);
+    line-height: 1.5;
+  }
+
+  .caja .enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    margin-top: var(--space-xs);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .sale {
+    margin-inline: auto;
+    max-width: 420px;
+    border-top: 14px solid var(--color-tinta);
+    rotate: 2deg;
+  }
+
+  @media (max-width: 900px) {
+    .modelo .titulo,
+    .modelo p,
+    .incluye,
+    .conecta {
+      grid-column: 1 / -1;
+    }
+
+    .modelo p {
+      margin-top: var(--space-md);
+      font-size: 1.125rem;
+    }
+
+    .conecta {
+      margin-top: var(--space-lg);
+    }
+
+    .caja {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+    }
+
+    .piezas :global(.modulo) {
+      width: 56px;
+    }
+
+    .piezas :global(.modulo + .modulo) {
+      display: none;
+    }
+  }
+
+  /* Va al final: manda sobre la rejilla de móvil cuando no cabe (320 px o letra grande). */
+  @container (max-width: 17em) {
+    .caja {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--space-sm);
+    }
+
+    .piezas {
+      justify-content: flex-start;
+    }
+
+    .caja p {
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+</style>

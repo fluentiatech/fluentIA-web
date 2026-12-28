@@ -1,0 +1,81 @@
+---
+/** Una ficha en blanco: su nombre y sus campos. */
+import type { Campo } from '../../data/textos/sectores/tipos';
+
+interface Props {
+  ficha: { titulo: string; campos: Campo[] };
+  class?: string;
+}
+
+const { ficha, class: clase } = Astro.props;
+---
+
+<div class:list={['ficha', 'partible', clase]}>
+  <p class="nombre">{ficha.titulo}</p>
+  <dl>
+    {
+      ficha.campos.map((campo) => (
+        <div>
+          <dt>{campo.nombre}</dt>
+          <dd>
+            {campo.tachado && <s>{campo.tachado}</s>} {campo.valor}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .ficha {
+    container-type: inline-size;
+    padding: var(--space-sm);
+    border-top: 14px solid var(--color-tinta);
+    background: white;
+    color: var(--color-papel-tinta);
+  }
+
+  .nombre {
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.125rem, 9cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--space-sm);
+    padding-block: calc(var(--space-xs) / 2);
+    border-bottom: 2px solid var(--color-crema);
+    line-height: 1.45;
+  }
+
+  /* En la columna del ejemplo, todos los campos igual: el nombre arriba y el valor debajo. */
+  @container (max-width: 17em) {
+    .apilada dl > div {
+      flex-direction: column;
+    }
+  }
+
+  dt {
+    color: var(--color-papel-gris);
+  }
+
+  dd {
+    min-width: 0;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  s {
+    color: var(--color-papel-gris);
+    font-weight: 400;
+  }
+</style>

@@ -1,0 +1,414 @@
+---
+/** La cabecera de Programas a medida: tres hojas de cálculo entran en los rodillos y sale una sola pantalla. */
+import '../fichas.css';
+import type { textos as Textos } from '../../../data/textos/servicios/medida';
+import type { Diagnostico } from '../../../data/textos/tipos';
+import Boton from '../../Boton.astro';
+import Modulo from '../../servicios/Modulo.astro';
+import Ejemplo from '../Ejemplo.astro';
+
+interface Props {
+  cabecera: (typeof Textos)['cabecera'];
+  escena: (typeof Textos)['escena'];
+  diagnostico: Diagnostico;
+}
+
+const { cabecera, escena, diagnostico } = Astro.props;
+const { hojas, pantalla, rotulo } = escena;
+// Las celdas de la hoja recargada: los colores que solo entiende una persona.
+const fila = ['', 'a', '', '', '', '', 'b', '', 'a', '', '', '', 'c', '', '', 'b', '', 'a', '', ''];
+const celdas = [...fila, ...fila];
+---
+
+<div class="portico">
+  <div class="reticula-ficha">
+    <div class="columna titular">
+      <h1>{cabecera.titular}</h1>
+    </div>
+    <div class="columna dicho">
+      <p>{cabecera.texto}</p>
+      <Boton href={diagnostico.ruta} variante="sobre-claro" cta="diagnostico">{diagnostico.boton}</Boton>
+    </div>
+  </div>
+
+  <div class="marco">
+    <div class="paso" data-escena>
+      <div class="hojas">
+        {
+          hojas.map((nombre) => (
+            <div class="xls">
+              <p translate="no">{nombre}</p>
+              <div aria-hidden="true">
+                {celdas.map((c) => (
+                  <i class={c} />
+                ))}
+              </div>
+            </div>
+          ))
+        }
+        <Ejemplo texto={rotulo} />
+      </div>
+      <div class="rodillos" aria-hidden="true">
+        <Modulo servicio="medida" sizes="(max-width: 900px) 190px, 300px" urgente />
+      </div>
+      <div class="pantalla">
+        <ul>
+          {pantalla.menu.map((entrada, i) => <li class={i === 0 ? 'activa' : undefined}>{entrada}</li>)}
+        </ul>
+        <div class="lista">
+          <div class="cabeza">
+            <p>{pantalla.titulo}</p>
+            <Ejemplo texto={rotulo} />
+          </div>
+          <table role="table" aria-label={pantalla.titulo}>
+            <thead role="rowgroup">
+              <tr role="row">{pantalla.columnas.map((c) => <th role="columnheader" scope="col">{c}</th>)}</tr>
+            </thead>
+            <tbody role="rowgroup">
+              {
+                pantalla.filas.map(([trabajo, responsable, estado]) => (
+                  <tr role="row">
+                    <td role="cell" data-columna={pantalla.columnas[0]}>
+                      {trabajo}
+                    </td>
+                    <td role="cell" data-columna={pantalla.columnas[1]}>
+                      {responsable}
+                    </td>
+                    <td role="cell" data-columna={pantalla.columnas[2]}>
+                      <mark class="resaltado">{estado}</mark>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .portico {
+    --color-foco: var(--color-papel-tinta);
+
+    overflow: clip;
+    padding-top: var(--space-lg);
+    background: var(--color-rosa-palido);
+  }
+
+  .titular {
+    grid-column: 1 / 4;
+  }
+
+  h1 {
+    font-size: min(clamp(2.375rem, 4.6vw, 4.25rem), 11cqi);
+    line-height: 1.04;
+  }
+
+  .dicho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-self: end;
+    grid-column: 4 / -1;
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .dicho p {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  .marco {
+    container-type: inline-size;
+    width: 100%;
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin: var(--space-lg) auto 0;
+    padding-inline: var(--margen);
+  }
+
+  .paso {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 6fr) minmax(0, 11fr);
+    align-items: center;
+    min-height: 500px;
+  }
+
+  /* Las tres copias, torcidas y montadas unas sobre otras; se salen por abajo. */
+  .hojas {
+    position: relative;
+    z-index: 2;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .xls {
+    position: absolute;
+    width: 92%;
+    /* Cero sin muesca. En apaisado, los nombres de fichero quedan fuera de ella. */
+    margin-left: calc(env(safe-area-inset-left, 0px) / 2);
+    padding: 10px;
+    border: 2px solid var(--color-tinta);
+    background: white;
+  }
+
+  .xls:nth-child(1) {
+    top: 0;
+    left: -2%;
+    rotate: -6deg;
+  }
+
+  .xls:nth-child(2) {
+    top: 100px;
+    left: 15%;
+    rotate: 4deg;
+  }
+
+  .xls:nth-child(3) {
+    top: 205px;
+    left: 1%;
+    rotate: -2deg;
+  }
+
+  .xls p {
+    margin-bottom: var(--space-xs);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .xls > div {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    border: 2px solid var(--color-gris);
+    background: var(--color-gris);
+  }
+
+  .xls i {
+    height: 28px;
+    background: var(--color-hueso);
+  }
+
+  .xls i.a {
+    background: var(--color-rosa);
+  }
+
+  .xls i.b {
+    background: var(--color-grafito);
+  }
+
+  .xls i.c {
+    background: var(--color-rosa-palido);
+  }
+
+  .hojas > :global(.ejemplo) {
+    position: absolute;
+    bottom: var(--space-md);
+    left: 0;
+    z-index: 3;
+  }
+
+  .rodillos {
+    position: relative;
+    z-index: 3;
+    justify-self: center;
+    width: min(300px, 116%);
+    margin-left: -16%;
+  }
+
+  .pantalla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    align-self: center;
+    min-width: 0;
+    min-height: 360px;
+    border-top: 14px solid var(--color-tinta);
+    background: var(--color-hueso);
+  }
+
+  ul {
+    margin: 0;
+    padding: var(--space-sm) 0;
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+    list-style: none;
+  }
+
+  li {
+    padding: calc(var(--space-sm) - 4px) var(--space-sm);
+  }
+
+  .activa {
+    background: var(--color-rosa);
+    font-weight: 700;
+  }
+
+  .lista {
+    container-type: inline-size;
+    min-width: 0;
+    padding: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .cabeza > p:first-child {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 8cqi);
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--space-sm) var(--space-xs);
+    border-bottom: 2px solid var(--color-crema);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    color: var(--color-papel-gris);
+    font-size: var(--font-pie-size);
+  }
+
+  /* Sin sitio en fila: las hojas, los rodillos debajo pisándolas y la pantalla a lo ancho. */
+  @container (max-width: 56em) {
+    .paso {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-bottom: var(--space-md);
+    }
+
+    .hojas {
+      height: 420px;
+      overflow: hidden;
+      margin-inline: calc(-1 * var(--margen));
+      padding-inline: var(--margen);
+    }
+
+    .xls {
+      width: 74%;
+      max-width: 440px;
+    }
+
+    .xls:nth-child(1) {
+      top: var(--space-sm);
+      left: 4%;
+    }
+
+    .xls:nth-child(2) {
+      top: 110px;
+      left: 20%;
+    }
+
+    .xls:nth-child(3) {
+      top: 205px;
+      left: 6%;
+    }
+
+    .hojas > :global(.ejemplo) {
+      left: var(--margen);
+    }
+
+    .rodillos {
+      width: 190px;
+      margin: -120px 0 calc(-1 * var(--space-sm));
+    }
+
+    .pantalla {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0;
+    }
+
+    .lista {
+      padding: var(--space-sm) calc(var(--space-sm) - 4px);
+    }
+  }
+
+  @container (max-width: 21em) {
+    th,
+    td {
+      padding: var(--space-xs) 4px;
+      font-size: var(--font-pie-size);
+    }
+
+    mark {
+      padding-inline: 2px;
+    }
+  }
+
+  /* Con la letra muy grande, tres columnas parten palabras: cada fila, una ficha. */
+  @container (max-width: 16em) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid var(--color-gris);
+    }
+
+    td {
+      padding-block: 2px;
+      border: 0;
+      overflow-wrap: anywhere;
+    }
+
+    td::before {
+      content: attr(data-columna) ': ';
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .portico {
+      padding-top: var(--space-md);
+    }
+
+    .titular,
+    .dicho {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      margin-top: var(--space-sm);
+      gap: var(--space-sm);
+    }
+
+    .marco {
+      margin-top: var(--space-lg);
+    }
+  }
+</style>

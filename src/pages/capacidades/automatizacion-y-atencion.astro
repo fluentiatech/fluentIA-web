@@ -1,0 +1,144 @@
+---
+// Lámina «ficha-b», la cinta. Textos: docs/textos/automatizacion.md.
+import '../../components/fichas/fichas.css';
+import { Image } from 'astro:assets';
+import rueda from '../../assets/fichas/modulo-rueda.webp';
+import montada from '../../assets/maquina/carteles/montada-1393.webp';
+import CierreFicha from '../../components/fichas/CierreFicha.astro';
+import Cinta from '../../components/fichas/Cinta.astro';
+import Conexiones from '../../components/fichas/Conexiones.astro';
+import Dudoso from '../../components/fichas/Dudoso.astro';
+import SalidaHoja from '../../components/fichas/SalidaHoja.astro';
+import Tareas from '../../components/fichas/Tareas.astro';
+import Base from '../../layouts/Base.astro';
+import { TEXTOS } from '../../data/textos';
+import { RUTAS } from '../../lib/rutas';
+import type { Idioma } from '../../lib/seo';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es, fichas, automatizacion: textos, enlaces } = TEXTOS[idioma];
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.automatizacion[idioma]}>
+  <Cinta cabecera={textos.cabecera} escena={textos.escena} diagnostico={es.diagnostico} />
+  <Tareas textos={textos.tareas} />
+  <Dudoso textos={textos.dudoso} escena={textos.escena} />
+
+  <section class="incluye" aria-labelledby="incluye-titulo">
+    <div class="columna dicho">
+      <h2 id="incluye-titulo">{textos.incluye.titulo}</h2>
+      {textos.incluye.parrafos.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="detalle">
+      <Image src={rueda} alt="" widths={[360, 640]} sizes="(max-width: 900px) 100vw, 40vw" />
+    </div>
+  </section>
+
+  <section class="banda-ficha a-mano" aria-labelledby="a-mano-titulo">
+    <div class="reticula-ficha">
+      <div class="columna titulo">
+        <h2 id="a-mano-titulo">{textos.aMano.titulo}</h2>
+      </div>
+      <p>{textos.aMano.texto}</p>
+    </div>
+  </section>
+
+  <Conexiones titulo={textos.conexiones.titulo} lista={textos.conexiones.lista} destinos={fichas} fondo="crema">
+    <Image class="montada" src={montada} alt="" widths={[640, 1393]} sizes="(max-width: 900px) 100vw, 520px" />
+  </Conexiones>
+
+  <CierreFicha
+    titulo={textos.cierre.titulo}
+    texto={textos.cierre.texto}
+    diagnostico={es.diagnostico}
+    enlace={enlaces.solucionesAutomatizacion}
+  >
+    <SalidaHoja />
+  </CierreFicha>
+</Base>
+
+<style>
+  .incluye {
+    --color-foco: var(--color-hueso);
+
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .incluye .dicho {
+    padding-block: calc(var(--space-lg) + var(--space-md));
+    /* El texto arranca donde arranca la retícula. */
+    padding-inline: max(var(--margen), (100vw - var(--ancho)) / 2) calc(var(--space-lg) - var(--space-xs));
+  }
+
+  .incluye p {
+    max-width: 56ch;
+    margin-top: var(--space-md);
+    font-size: 1.1875rem;
+  }
+
+  .incluye p + p {
+    margin-top: var(--space-sm);
+  }
+
+  .detalle {
+    position: relative;
+    min-height: 0;
+  }
+
+  .detalle :global(img) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .a-mano {
+    background: var(--color-hueso);
+  }
+
+  .a-mano .titulo {
+    grid-column: 1 / 4;
+  }
+
+  .a-mano p {
+    grid-column: 4 / -1;
+    align-self: end;
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+
+  .montada {
+    width: 100%;
+    margin-top: var(--space-md);
+  }
+
+  @media (max-width: 900px) {
+    .incluye {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .incluye .dicho {
+      padding: var(--space-lg) var(--margen) calc(var(--space-lg) - var(--space-md) + var(--space-xs));
+    }
+
+    .detalle {
+      height: clamp(260px, 50vw, 420px);
+    }
+
+    .a-mano .titulo,
+    .a-mano p {
+      grid-column: 1 / -1;
+    }
+
+    .a-mano p {
+      margin-top: var(--space-md);
+      font-size: 1.125rem;
+    }
+  }
+</style>

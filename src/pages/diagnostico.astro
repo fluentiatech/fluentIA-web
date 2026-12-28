@@ -1,0 +1,476 @@
+---
+// Lámina B: primero la hoja que se recibe; después los pasos por la máquina y el formulario.
+import { Image } from 'astro:assets';
+import entrada from '../assets/maquina/g/entrada.webp';
+import hoja from '../assets/maquina/g/hoja.webp';
+import lente from '../assets/maquina/g/lente.webp';
+import rodillos from '../assets/maquina/g/rodillos.webp';
+import salida from '../assets/maquina/g/salida.webp';
+import sobre from '../assets/maquina/g/sobre.webp';
+import Boton from '../components/Boton.astro';
+import Formulario from '../components/Formulario.astro';
+import HojaEjemplo from '../components/HojaEjemplo.astro';
+import { enlaceWhatsApp } from '../data/contacto';
+import Base from '../layouts/Base.astro';
+import { TEXTOS } from '../data/textos';
+import { RUTAS } from '../lib/rutas';
+import type { Idioma } from '../lib/seo';
+import Ranura from '../components/Ranura.astro';
+
+interface Props {
+  idioma?: Idioma;
+}
+const { idioma = 'es' } = Astro.props;
+const { comun: es } = TEXTOS[idioma];
+const textos = es.paginaDiagnostico;
+const { pasos, preparar } = textos;
+---
+
+<Base titulo={textos.titulo} descripcion={textos.descripcion} idioma={idioma} ruta={RUTAS.diagnostico[idioma]} accesoWhatsapp={false} pie="rosa">
+  <div class="pagina">
+    <div class="presentacion">
+      <div class="reticula">
+        <div class="dicho">
+          <h1><span class="grande">{textos.titular.grande}</span> <span class="resto">{textos.titular.resto}</span></h1>
+          <p class="entradilla">{textos.entradilla}</p>
+          <p class="acciones">
+            <Boton href="#formulario" variante="secundario">{textos.irFormulario}</Boton>
+            <Boton href={enlaceWhatsApp(es.diagnostico.mensaje)} variante="secundario">{textos.whatsapp}</Boton>
+          </p>
+        </div>
+        <div class="entrega">
+          <Ranura class="ranura" />
+          <HojaEjemplo textos={es.hojaEjemplo} />
+        </div>
+      </div>
+    </div>
+
+    <section class="ruta" aria-labelledby="pasos-titulo">
+      <div class="reticula">
+        <h2 id="pasos-titulo">{pasos.titulo}</h2>
+        <ol>
+          <li class="paso escribes">
+            <div class="figura" aria-hidden="true">
+              <Image class="modulo" src={entrada} alt="" widths={[200, 400]} sizes="200px" />
+              <Image class="sobre" src={sobre} alt="" widths={[190, 332]} sizes="190px" />
+            </div>
+            <div class="texto">
+              <h3>{pasos.escribes.titulo}</h3>
+              <p>{pasos.escribes.texto}</p>
+            </div>
+          </li>
+          <li class="paso hablamos">
+            <div class="figura" aria-hidden="true">
+              <Image class="modulo" src={lente} alt="" widths={[280, 560]} sizes="280px" />
+            </div>
+            <div class="texto">
+              <h3>{pasos.hablamos.titulo}</h3>
+              <p>{pasos.hablamos.texto}</p>
+            </div>
+          </li>
+          <li class="paso recibes">
+            <div class="figura" aria-hidden="true">
+              <span class="bandeja">
+                <Image class="modulo" src={salida} alt="" widths={[390, 780]} sizes="390px" />
+                <Image class="papel" src={hoja} alt="" widths={[150, 300]} sizes="150px" />
+              </span>
+            </div>
+            <div class="texto">
+              <h3>{pasos.recibes.titulo}</h3>
+              <p>{pasos.recibes.texto}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="formulario" class="zona" aria-labelledby="formulario-titulo">
+      <div class="reticula">
+        <div class="pliego">
+          <Formulario
+            textos={es.formulario}
+            peticion="diagnostico"
+            idioma={idioma}
+            boton={textos.boton}
+            mensajeWhatsapp={es.diagnostico.mensaje}
+          >
+            <h2 id="formulario-titulo">{textos.formulario}</h2>
+          </Formulario>
+        </div>
+        <div class="preparar">
+          <h2>{preparar.titulo}</h2>
+          <p>{preparar.texto}</p>
+          <ul>
+            {
+              preparar.lista.map(({ titulo, texto }) => (
+                <li>
+                  <h3>{titulo}</h3>
+                  <p>{texto}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <Image class="rodillos" src={rodillos} alt="" widths={[270, 540]} sizes="270px" />
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pagina {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reticula {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .presentacion {
+    --color-foco: var(--color-hueso);
+
+    overflow: hidden;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .dicho {
+    grid-column: 1 / 4;
+    padding-block: var(--space-lg);
+  }
+
+  .grande {
+    display: block;
+    font-size: clamp(min(2.875rem, (100vw - 40px) / 7.3), 7vw, 6.25rem);
+    white-space: nowrap;
+  }
+
+  .resto {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: clamp(1.625rem, 3vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .entradilla {
+    max-width: 44ch;
+    margin-top: var(--space-md);
+    color: var(--color-gris);
+    font-size: 1.25rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+
+  /* La hoja sale de la ranura sobre una plancha rosa que llega al borde de la ventana. */
+  .entrega {
+    display: flex;
+    grid-column: 4 / -1;
+    flex-direction: column;
+    margin-right: calc(-1 * var(--margen) - max(0px, (100vw - var(--ancho) - 2 * var(--margen)) / 2));
+    padding: var(--space-lg) var(--margen) 0 var(--space-md);
+    background: var(--color-rosa);
+  }
+
+  .ranura {
+    margin-inline: calc(-1 * var(--space-sm));
+  }
+
+  .entrega :global(.recibe) {
+    flex: 1;
+  }
+
+  .entrega :global(.titulo) {
+    font-size: min(clamp(1.75rem, 3.4vw, 3rem), 100cqi / 6.4);
+  }
+
+  .entrega :global(li) {
+    margin-bottom: calc(var(--space-md) - var(--space-xs));
+    font-size: 1.3125rem;
+  }
+
+  .ruta {
+    padding-top: calc(var(--space-lg) + var(--space-md));
+    background: var(--color-crema);
+  }
+
+  .ruta h2,
+  ol {
+    grid-column: 1 / -1;
+  }
+
+  /* Los tres pasos recorren la máquina de izquierda a derecha, cada uno con su módulo. */
+  ol {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    column-gap: calc(var(--space-md) - var(--space-xs));
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .escribes {
+    grid-column: 1 / 4;
+  }
+
+  .hablamos {
+    grid-column: 4 / 9;
+  }
+
+  .recibes {
+    grid-column: 9 / -1;
+  }
+
+  .figura {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 400px;
+    margin-bottom: var(--space-sm);
+    border-bottom: 14px solid var(--color-tinta);
+  }
+
+  .escribes .modulo {
+    width: 200px;
+  }
+
+  .sobre {
+    position: absolute;
+    top: 200px;
+    left: -24px;
+    width: 190px;
+  }
+
+  .hablamos .figura {
+    justify-content: center;
+  }
+
+  .hablamos .modulo {
+    width: 280px;
+  }
+
+  .recibes .figura {
+    justify-content: flex-end;
+  }
+
+  .bandeja {
+    position: relative;
+    width: min(390px, 100%);
+  }
+
+  .bandeja .modulo {
+    width: 100%;
+  }
+
+  .papel {
+    position: absolute;
+    top: 62%;
+    left: 59.7%;
+    width: 37.8%;
+  }
+
+  .texto {
+    padding-bottom: calc(var(--space-lg) + var(--space-sm));
+  }
+
+  .texto h3 {
+    margin-bottom: var(--space-xs);
+    font-size: clamp(1.375rem, 2.3vw, 2.125rem);
+  }
+
+  .hablamos .texto {
+    padding-inline: 8%;
+  }
+
+  .zona {
+    padding-block: calc(var(--space-lg) - var(--space-xs)) calc(var(--space-lg) + var(--space-md));
+    background: var(--color-rosa-palido);
+  }
+
+  .pliego {
+    display: flex;
+    grid-column: 1 / 4;
+    flex-direction: column;
+  }
+
+  .pliego :global(.salida) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .pliego :global(.hoja) {
+    flex: 1;
+  }
+
+  .preparar {
+    container-type: inline-size;
+    display: flex;
+    grid-column: 4 / -1;
+    flex-direction: column;
+    overflow: hidden;
+    padding: calc(var(--space-md) + var(--space-xs)) var(--space-md) 0;
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .preparar h2 {
+    /* El tope por ancho solo actúa con la letra ampliada: «prepararlo» cabe entero. */
+    font-size: min(clamp(1.75rem, 2.8vw, 2.5rem), 100cqi / 6.9);
+  }
+
+  .preparar > p {
+    margin-top: var(--space-sm);
+  }
+
+  .preparar ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .preparar li {
+    padding: calc(var(--space-md) - var(--space-xs)) calc(var(--space-md) - var(--space-xs));
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+  }
+
+  .preparar li h3 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .rodillos {
+    width: min(270px, 100%);
+    margin: auto auto -20px;
+    padding-top: var(--space-lg);
+  }
+
+  /* Móvil y tableta; también escritorio con letra muy grande, que en columnas parte palabras. */
+  @media (max-width: 900px), (min-width: 901px) and (max-width: 40em) {
+    .dicho,
+    .entrega,
+    .pliego,
+    .preparar {
+      grid-column: 1 / -1;
+    }
+
+    .dicho {
+      padding-block: calc(var(--space-md) + var(--space-xs)) calc(var(--space-md) + var(--space-sm));
+    }
+
+    .grande {
+      white-space: normal;
+    }
+
+    .entrega {
+      margin-inline: calc(-1 * var(--margen));
+      padding: calc(var(--space-md) + var(--space-xs)) var(--margen) 0;
+    }
+
+    .entrega .ranura {
+      margin-inline: calc(-1 * var(--space-sm));
+    }
+
+    .entrega :global(li) {
+      margin-bottom: var(--space-sm);
+      font-size: 1.125rem;
+    }
+
+    /* DEC-41: en una columna, el formulario va antes que los pasos. */
+    .ruta {
+      order: 1;
+      padding-top: var(--space-lg);
+    }
+
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-md);
+    }
+
+    .paso {
+      display: flex;
+      flex-wrap: wrap;
+      grid-column: 1;
+      align-items: center;
+      gap: calc(var(--space-md) - var(--space-xs));
+      padding-block: calc(var(--space-md) - var(--space-xs));
+      border-bottom: 14px solid var(--color-tinta);
+    }
+
+    .paso:last-child {
+      border-bottom: 0;
+    }
+
+    /* Con la letra muy grande, el texto pasa debajo del módulo. */
+    .paso .texto {
+      flex: 1 1 8rem;
+      min-width: 0;
+    }
+
+    .figura {
+      flex: 0 0 104px;
+      justify-content: center;
+      height: auto;
+      margin: 0;
+      border: 0;
+    }
+
+    .escribes .modulo {
+      width: 80px;
+    }
+
+    .sobre {
+      top: 48px;
+      left: -8px;
+      width: 80px;
+    }
+
+    .hablamos .modulo {
+      width: 104px;
+    }
+
+    .bandeja {
+      flex: none;
+      width: 112px;
+    }
+
+    .texto,
+    .hablamos .texto {
+      padding: 0;
+    }
+
+    .zona {
+      padding-block: calc(var(--space-md) + var(--space-xs)) var(--space-lg);
+    }
+
+    .preparar {
+      margin-top: calc(var(--space-md) + var(--space-xs));
+      padding-inline: calc(var(--space-md) - var(--space-xs));
+    }
+
+    .preparar .rodillos {
+      width: 240px;
+    }
+  }
+
+  /* La hoja del formulario llega casi a los bordes. */
+  @media (max-width: 760px) {
+    .pliego {
+      margin-inline: calc(-1 * var(--space-sm) + var(--space-xs) / 2);
+    }
+  }
+</style>

@@ -1,0 +1,313 @@
+{
+ "unidad": {
+  "pxRueda": 2.7211,
+  "nota": "1 unidad = 1/K px de hero-rueda-original.png; (0,0) = esquina de entrada montada"
+ },
+ "juegos": {
+  "m": 1.4,
+  "g": 2.5
+ },
+ "montada": {
+  "ancho": 995,
+  "alto": 483
+ },
+ "lienzo": [
+  0,
+  0,
+  995,
+  483
+ ],
+ "piezas": {
+  "entrada": {
+   "x": 0,
+   "y": 0,
+   "ancho": 223,
+   "alto": 349
+  },
+  "rueda": {
+   "x": 136,
+   "y": 23,
+   "ancho": 252,
+   "alto": 356
+  },
+  "lente": {
+   "x": 301,
+   "y": 53,
+   "ancho": 251,
+   "alto": 355
+  },
+  "rodillos": {
+   "x": 465,
+   "y": 83,
+   "ancho": 252,
+   "alto": 355
+  },
+  "salida": {
+   "x": 630,
+   "y": 110,
+   "ancho": 365,
+   "alto": 373
+  },
+  "lente-encendida": {
+   "x": 324,
+   "y": 172,
+   "ancho": 120,
+   "alto": 135
+  },
+  "engranaje": {
+   "x": 142.6,
+   "y": 129.4,
+   "ancho": 158,
+   "alto": 158
+  },
+  "sobre": {
+   "x": 25.1,
+   "y": 44.9,
+   "ancho": 133,
+   "alto": 48
+  },
+  "hoja": {
+   "x": 848.0,
+   "y": 341.7,
+   "ancho": 138,
+   "alto": 89
+  }
+ },
+ "separacion": [
+  96.0,
+  17.3
+ ],
+ "capas": [
+  "entrada",
+  "sobre",
+  "rueda",
+  "engranaje-canto",
+  "engranaje",
+  "lente",
+  "lente-encendida",
+  "rodillos",
+  "salida",
+  "hoja-1",
+  "hoja-2",
+  "hoja-3"
+ ],
+ "engranaje": {
+  "matriz": [
+   0.902,
+   0.162,
+   0.0,
+   1.0
+  ],
+  "centro": [
+   221.6,
+   208.4
+  ],
+  "radioPunta": 76.8,
+  "radioHueco": 85.6,
+  "canto": {
+   "desplazamiento": [
+    4.0,
+    -2.9
+   ],
+   "brillo": 0.5
+  }
+ },
+ "sobre": {
+  "ancho": 133,
+  "alto": 48,
+  "posiciones": {
+   "reposo": [
+    25.1,
+    44.9
+   ],
+   "antesBoca": [
+    -115.1,
+    149.9
+   ],
+   "asomando": [
+    -41.6,
+    163.1
+   ],
+   "medio": [
+    -10.4,
+    168.7
+   ],
+   "dentro": [
+    79.7,
+    184.9
+   ]
+  },
+  "recorte": [
+   [
+    -390.6,
+    -153.8
+   ],
+   [
+    2.9,
+    -184.0
+   ],
+   [
+    2.9,
+    134.8
+   ],
+   [
+    62.8,
+    144.3
+   ],
+   [
+    67.9,
+    149.3
+   ],
+   [
+    68.3,
+    204.3
+   ],
+   [
+    65.2,
+    208.4
+   ],
+   [
+    7.0,
+    199.8
+   ],
+   [
+    2.9,
+    202.3
+   ],
+   [
+    2.9,
+    435.9
+   ],
+   [
+    -390.6,
+    449.0
+   ]
+  ]
+ },
+ "hoja": {
+  "ancho": 138,
+  "alto": 89,
+  "inicio": [
+   776.2,
+   259.9
+  ],
+  "finales": [
+   [
+    848.0,
+    341.7
+   ],
+   [
+    848.0,
+    337.7
+   ],
+   [
+    848.0,
+    333.6
+   ]
+  ],
+  "recorte": [
+   [
+    818.0,
+    332.1
+   ],
+   [
+    868.8,
+    306.8
+   ],
+   [
+    975.3,
+    414.5
+   ],
+   [
+    898.4,
+    437.7
+   ]
+  ]
+ },
+ "carteles": {
+  "arranque-movil": {
+   "px": [
+    860,
+    553
+   ],
+   "lienzo": [
+    0,
+    0,
+    860,
+    553
+   ],
+   "bytes": 27798,
+   "calidad": 86
+  },
+  "arranque-1931": {
+   "px": [
+    1931,
+    774
+   ],
+   "lienzo": [
+    0,
+    0,
+    1379,
+    553
+   ],
+   "bytes": 46230,
+   "calidad": 76
+  },
+  "arranque-3448": {
+   "px": [
+    3448,
+    1382
+   ],
+   "lienzo": [
+    0,
+    0,
+    1379,
+    553
+   ],
+   "bytes": 99958,
+   "calidad": 76
+  },
+  "montada-796": {
+   "px": [
+    796,
+    386
+   ],
+   "lienzo": [
+    0,
+    0,
+    995,
+    483
+   ],
+   "bytes": 26202,
+   "calidad": 86
+  },
+  "montada-1393": {
+   "px": [
+    1393,
+    676
+   ],
+   "lienzo": [
+    0,
+    0,
+    995,
+    483
+   ],
+   "bytes": 43812,
+   "calidad": 80
+  },
+  "montada-2488": {
+   "px": [
+    2488,
+    1208
+   ],
+   "lienzo": [
+    0,
+    0,
+    995,
+    483
+   ],
+   "bytes": 83086,
+   "calidad": 76
+  }
+ }
+}

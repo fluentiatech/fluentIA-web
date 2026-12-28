@@ -1,0 +1,14 @@
+---
+import { TEXTOS } from '../../../data/textos';
+import Pagina from '../../sectores/[sector].astro';
+
+export function getStaticPaths() {
+  const sectores = TEXTOS.en.sectores;
+  return (Object.keys(sectores) as (keyof typeof sectores)[]).map((documento) => ({
+    params: { sector: sectores[documento].ruta.replace('/en/sectors/', '') },
+    props: { documento, textos: sectores[documento] },
+  }));
+}
+---
+
+<Pagina idioma="en" {...Astro.props} />

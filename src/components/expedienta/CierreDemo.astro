@@ -1,0 +1,131 @@
+---
+/** El cierre en rosa: pide la demo, con la hoja en blanco para la pregunta que se traiga. */
+import type { textos as Textos } from '../../data/textos/expedienta';
+import Boton from '../Boton.astro';
+import Ranura from '../Ranura.astro';
+
+interface Props {
+  textos: (typeof Textos)['cierre'];
+  demo: string;
+}
+
+const { textos, demo } = Astro.props;
+---
+
+<section class="banda-ficha cierre" aria-labelledby="cierre-titulo">
+  <Ranura class="ranura" hoja />
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="cierre-titulo">{textos.titulo}</h2>
+      <p>{textos.texto}</p>
+      <Boton href={demo} variante="sobre-rosa">{textos.boton}</Boton>
+      <p class="otra">
+        {textos.otra.pregunta} <a href={textos.otra.ruta}>{textos.otra.texto}</a>
+      </p>
+    </div>
+    <div class="columna sale">
+      <div class="nota">
+        <p>{textos.nota}</p>
+        <i aria-hidden="true"></i>
+        <i aria-hidden="true"></i>
+        <i aria-hidden="true"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cierre {
+    --color-foco: var(--color-hueso);
+
+    container: cierre / inline-size;
+    overflow: clip;
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  /* La ranura con la hoja va dentro de la banda, sin montarse en la de arriba. */
+  .ranura {
+    top: 0;
+    z-index: auto;
+  }
+
+  .dicho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / 4;
+    justify-items: start;
+    align-content: start;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .dicho p {
+    max-width: 44ch;
+    margin: var(--space-md) 0;
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.55;
+  }
+
+  .dicho .otra {
+    margin-bottom: 0;
+    font-size: min(var(--font-texto-size), 8cqi);
+  }
+
+  .otra a {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    font-weight: 700;
+    text-underline-offset: 6px;
+  }
+
+  .sale {
+    grid-column: 4 / -1;
+    align-self: center;
+  }
+
+  .nota {
+    padding: var(--space-md) var(--space-md) calc(var(--space-md) + var(--space-sm));
+    border-top: 14px solid var(--color-tinta);
+    background: var(--color-hueso);
+    color: var(--color-papel-tinta);
+    rotate: 3deg;
+  }
+
+  .nota p {
+    font-family: var(--font-subtitulo-family);
+    font-size: min(1.25rem, 8cqi);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  i {
+    display: block;
+    height: 56px;
+    border-bottom: 3px solid var(--color-gris);
+  }
+
+  @container cierre (max-width: 54em) {
+    .ranura {
+      right: var(--space-md);
+      left: auto;
+      width: 150px;
+    }
+
+    .dicho,
+    .sale {
+      grid-column: 1 / -1;
+    }
+
+    .sale {
+      margin-top: var(--space-lg);
+    }
+
+    .nota {
+      margin-inline: var(--space-sm);
+      rotate: 2deg;
+    }
+  }
+</style>

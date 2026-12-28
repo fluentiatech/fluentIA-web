@@ -1,0 +1,20 @@
+---
+/** Un párrafo, con su arranque en negrita si lo tiene. */
+import type { Parrafo } from '../../data/textos/sectores/tipos';
+
+interface Props {
+  parrafo: Parrafo;
+}
+
+const { parrafo } = Astro.props;
+---
+
+{
+  typeof parrafo === 'string' ? (
+    <p>{parrafo}</p>
+  ) : (
+    <p>
+      <b>{parrafo.fuerte}</b> {parrafo.texto}
+    </p>
+  )
+}

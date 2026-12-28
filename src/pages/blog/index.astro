@@ -1,0 +1,24 @@
+---
+// Lámina «blog-b»: el artículo más nuevo ocupa la portada sin que nadie lo elija.
+import { getCollection } from 'astro:content';
+import Indice from '../../components/blog/Indice.astro';
+import { articulo } from '../../data/textos/articulo';
+import { blog } from '../../data/textos/blog';
+import { es } from '../../data/textos/es';
+import Base from '../../layouts/Base.astro';
+import { firma, porFecha } from '../../lib/articulo';
+
+const articulos = (await getCollection('blog')).sort(porFecha).map(({ id, data }) => ({
+  ruta: `/blog/${id}`,
+  pregunta: data.pregunta,
+  titulo: data.titulo,
+  descripcion: data.descripcion,
+  firma: firma(data, articulo.lectura),
+  imagen: data.imagen,
+  alt: data.alt,
+}));
+---
+
+<Base titulo={blog.titulo} descripcion={blog.descripcion} ruta="/blog" pie="rosa">
+  <Indice textos={blog} articulos={articulos} diagnostico={es.diagnostico} />
+</Base>

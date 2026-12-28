@@ -1,0 +1,242 @@
+---
+/** Las cuatro cosas que la web recoge: una grande y tres menores, cada una con su forma. */
+import './fichas.css';
+import { Image } from 'astro:assets';
+import boca from '../../assets/fichas/modulo-boca.webp';
+import type { textos as Textos } from '../../data/textos/servicios/web';
+import Ejemplo from './Ejemplo.astro';
+
+interface Props {
+  textos: (typeof Textos)['recoge'];
+  escena: (typeof Textos)['escena'];
+}
+
+const { textos, escena } = Astro.props;
+const { pedidos, reservas, presupuestos, consultas } = textos;
+// En la tarjeta el nombre es un titular: va sin el punto que lleva en el documento.
+const sinPunto = (t: string) => t.replace(/\.$/, '');
+// Los huecos de la agenda dibujada: libres, ocupados y el que se está reservando.
+const huecos = ['', 'ocupado', '', '', 'ocupado', '', 'suyo', ''];
+---
+
+<section class="banda-ficha recoge" aria-labelledby="recoge-titulo">
+  <div class="reticula-ficha">
+    <div class="columna">
+      <h2 id="recoge-titulo">{textos.titulo}</h2>
+    </div>
+    <article class="columna grande">
+      <h3>{sinPunto(pedidos.titulo)}</h3>
+      <p>{pedidos.texto}</p>
+      <Image src={boca} alt="" widths={[360, 640]} sizes="(max-width: 900px) 100vw, 460px" />
+    </article>
+    <div class="otras">
+      <article class="columna" data-escena>
+        <h3>{sinPunto(reservas.titulo)}</h3>
+        <p>{reservas.texto}</p>
+        <div class="agenda" aria-hidden="true">
+          {huecos.map((estado) => <span class={estado}></span>)}
+        </div>
+        <Ejemplo texto={escena.rotulo} />
+      </article>
+      <article class="columna palido" data-escena>
+        <h3>{sinPunto(presupuestos.titulo)}</h3>
+        <p>{presupuestos.texto}</p>
+        <ul aria-hidden="true">
+          {escena.presupuesto.map((campo) => <li>{campo}</li>)}
+        </ul>
+        <Ejemplo texto={escena.rotulo} />
+      </article>
+      <article class="columna ancha">
+        <div class="dentro">
+          <h3>{sinPunto(consultas.titulo)}</h3>
+          <p>{consultas.texto}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recoge {
+    container-type: inline-size;
+    background: var(--color-crema);
+  }
+
+  h2 {
+    max-width: 17em;
+    margin-bottom: calc(var(--space-md) + var(--space-sm));
+  }
+
+  h3 {
+    margin-bottom: calc(var(--space-sm) - 4px);
+    font-size: min(clamp(1.25rem, 1.7vw, var(--font-subtitulo-size)), 9cqi);
+  }
+
+  .grande {
+    --color-foco: var(--color-hueso);
+    --dentro: calc(var(--space-md) + var(--space-xs));
+
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / 3;
+    padding: var(--dentro) var(--dentro) 0;
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .grande h3 {
+    margin-bottom: var(--space-sm);
+    font-size: min(clamp(1.875rem, 4vw, var(--font-titulo-size)), 14cqi);
+  }
+
+  .grande p {
+    font-size: 1.25rem;
+  }
+
+  .grande p {
+    margin-bottom: var(--space-md);
+  }
+
+  /* La foto llega a los bordes de la tarjeta y «lighten» iguala su negro a la tinta: no se ve el recuadro. */
+  .grande :global(img) {
+    width: calc(100% + 2 * var(--dentro));
+    max-width: none;
+    margin: auto calc(-1 * var(--dentro)) 0;
+    /* Se recorta el negro de arriba: la tarjeta no crece de más y las de al lado la igualan sin huecos. */
+    aspect-ratio: 16 / 15;
+    object-fit: cover;
+    object-position: bottom;
+    mix-blend-mode: lighten;
+  }
+
+  /* Dos tarjetas y una ancha debajo, hasta igualar «Pedidos»; sin sitio (letra grande), una por fila. */
+  .otras {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 3 / -1;
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .otras article {
+    flex: 2 1 11em;
+    min-width: 0;
+    padding: calc(var(--space-md) - 4px);
+    background: white;
+  }
+
+  .otras .palido {
+    flex: 3 1 13em;
+    background: var(--color-rosa-palido);
+  }
+
+  .otras .ancha {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 100%;
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .dentro {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: var(--space-xs) calc(var(--space-md) - var(--space-xs));
+  }
+
+  .ancha h3 {
+    margin: 0;
+  }
+
+  /* Con la letra al doble a 320 px, «measurements» cabe entera. */
+  .otras p:lang(en) {
+    font-size: min(1em, 9vw);
+  }
+
+  @container (max-width: 30em) {
+    .dentro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .agenda {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-block: var(--space-md) var(--space-sm);
+  }
+
+  .agenda span {
+    height: 40px;
+    border: 2px solid var(--color-tinta);
+  }
+
+  .agenda .ocupado {
+    border-color: var(--color-gris);
+    background: var(--color-gris);
+  }
+
+  .agenda .suyo {
+    border-color: var(--color-rosa);
+    background: var(--color-rosa);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-md) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: var(--space-xs) calc(var(--space-sm) - 2px);
+    background: white;
+    font-weight: 700;
+  }
+
+  /* Con la letra muy grande, dos columnas parten palabras: una debajo de otra. */
+  @container (max-width: 34em) {
+    .grande,
+    .otras {
+      grid-column: 1 / -1;
+    }
+
+    .otras {
+      margin-top: var(--space-sm);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .grande {
+      --dentro: calc(var(--space-md) - 4px);
+
+      grid-column: 1 / -1;
+    }
+
+    .grande p {
+      font-size: 1.125rem;
+    }
+
+    /* A lo ancho de la tableta no crece sin fin: se apoya en la esquina. */
+    .grande :global(img) {
+      width: min(420px, calc(100% + 2 * var(--dentro)));
+      align-self: flex-end;
+      margin-inline: 0 calc(-1 * var(--dentro));
+    }
+
+    .otras {
+      grid-column: 1 / -1;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+  }
+
+  @media (max-width: 360px) {
+    .grande {
+      --dentro: var(--space-sm);
+    }
+  }
+</style>

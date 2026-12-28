@@ -1,0 +1,66 @@
+---
+/** A quién le sirve, con el cajón de archivo de la familia de la máquina. La ilustración es decorativa. */
+import { Image } from 'astro:assets';
+import cajon from '../../assets/expedienta/cajon.webp';
+import type { textos as Textos } from '../../data/textos/expedienta';
+
+interface Props {
+  textos: (typeof Textos)['quien'];
+}
+
+const { textos } = Astro.props;
+---
+
+<section class="banda-ficha quien" aria-labelledby="quien-titulo">
+  <div class="reticula-ficha">
+    <div class="columna dicho">
+      <h2 id="quien-titulo">{textos.titulo}</h2>
+      <p>{textos.texto}</p>
+    </div>
+    <div class="figura">
+      <Image src={cajon} alt="" widths={[360, 640, 960, 1130]} sizes="(max-width: 900px) 92vw, 540px" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .quien {
+    container-type: inline-size;
+    background: var(--color-rosa-palido);
+  }
+
+  .dicho {
+    grid-column: 1 / 4;
+    align-self: center;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  p {
+    max-width: 56ch;
+    margin-top: var(--space-md);
+    font-size: min(1.25rem, 8cqi);
+    line-height: 1.55;
+  }
+
+  .figura {
+    grid-column: 4 / -1;
+    align-self: center;
+  }
+
+  .figura :global(img) {
+    width: 100%;
+  }
+
+  @container (max-width: 54em) {
+    .dicho,
+    .figura {
+      grid-column: 1 / -1;
+    }
+
+    .figura {
+      width: min(440px, 100%);
+      margin: var(--space-md) auto 0;
+    }
+  }
+</style>

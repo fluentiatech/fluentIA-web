@@ -1,0 +1,62 @@
+---
+// Lámina «articulo-b»: una plantilla; entre artículos solo cambian textos e imagen.
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import logo from '../../assets/logo-icon.png';
+import Articulo from '../../components/articulo/Articulo.astro';
+import SalidaHoja from '../../components/fichas/SalidaHoja.astro';
+import CierreFicha from '../../components/fichas/CierreFicha.astro';
+import { articulo } from '../../data/textos/articulo';
+import { es, fichas } from '../../data/textos/es';
+import { nosotros } from '../../data/textos/nosotros';
+import Base from '../../layouts/Base.astro';
+import { contarPalabras, firma, porFecha, siguientes } from '../../lib/articulo';
+
+export async function getStaticPaths() {
+  const lista = (await getCollection('blog')).sort(porFecha);
+  return lista.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada, otros: siguientes(lista, entrada.id) } }));
+}
+
+const { entrada, otros } = Astro.props;
+const { data } = entrada;
+// Sin cuerpo no se publica: mejor que falle la compilación.
+if (!entrada.rendered?.html) throw new Error(`El artículo «${entrada.id}» no tiene texto`);
+// Al compartir va su ilustración, en JPG: no todas las redes leen WebP.
+const compartir = await getImage({ src: data.imagen, format: 'jpg', width: data.imagen.width });
+const cierre = data.cierre ?? articulo.cierre;
+---
+
+<Base
+  titulo={`${data.titulo} | Blog fluentIA`}
+  descripcion={data.descripcion}
+  ruta={`/blog/${entrada.id}`}
+  imagen={compartir.src}
+  articulo={{
+    titular: data.titulo,
+    publicado: data.fecha,
+    seccion: data.categoria,
+    minutos: data.minutos,
+    palabras: contarPalabras(entrada.rendered.html),
+    imagen: { ancho: data.imagen.width, alto: data.imagen.height, alt: data.alt },
+    autor: { nombre: articulo.autor.nombre, texto: articulo.autor.texto, url: nosotros.linkedin.url },
+    logo: logo.src,
+  }}
+>
+  <Articulo
+    textos={articulo}
+    titulo={data.titulo}
+    entradilla={data.descripcion}
+    firma={`${firma(data, articulo.lectura)} ${articulo.por} ${articulo.autor.nombre}.`}
+    imagen={data.imagen}
+    alt={data.alt}
+    html={entrada.rendered.html}
+    dato={data.dato}
+    servicios={data.servicios.map((s) => fichas[s])}
+    autor={articulo.autor}
+    siguientes={otros.map((o) => ({ ruta: `/blog/${o.id}`, titulo: o.data.titulo, imagen: o.data.imagen, alt: o.data.alt }))}
+  >
+    <CierreFicha slot="cierre" titulo={cierre.titulo} texto={cierre.texto} diagnostico={es.diagnostico} figura="pieza">
+      <SalidaHoja />
+    </CierreFicha>
+  </Articulo>
+</Base>

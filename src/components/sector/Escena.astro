@@ -1,0 +1,97 @@
+---
+/** El ejemplo de la cabecera: una ficha, una conversación o el parte en papel y en tableta. */
+import type { Escena } from '../../data/textos/sectores/tipos';
+import Ejemplo from '../fichas/Ejemplo.astro';
+import Ficha from './Ficha.astro';
+
+interface Props {
+  escena: Escena;
+  ejemplo: string;
+}
+
+const { escena, ejemplo } = Astro.props;
+---
+
+<div class:list={['escena', `de-${escena.tipo}`]}>
+  <Ejemplo texto={ejemplo} />
+  {escena.tipo === 'ficha' && <Ficha ficha={escena} class="apilada" />}
+  {
+    escena.tipo === 'chat' &&
+      escena.turnos.map((turno) => (
+        <p class:list={['turno', 'partible', { propio: turno.propio }]}>
+          <b>{turno.quien}</b> {turno.texto}
+        </p>
+      ))
+  }
+  {escena.tipo === 'parte' && escena.hojas.map((hoja, i) => <Ficha ficha={hoja} class={i === 1 ? 'tableta' : 'papel'} />)}
+</div>
+
+<style>
+  .escena {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-sm) - 4px);
+  }
+
+  .escena > :global(.ejemplo) {
+    align-self: flex-start;
+  }
+
+  .turno {
+    max-width: 92%;
+    padding: calc(var(--space-xs) + 2px) calc(var(--space-sm) - 2px);
+    background: white;
+    color: var(--color-papel-tinta);
+    line-height: 1.4;
+  }
+
+  .turno b {
+    display: block;
+    font-size: var(--font-pie-size);
+  }
+
+  .propio {
+    align-self: flex-end;
+    background: var(--color-grafito);
+    color: var(--color-hueso);
+  }
+
+  .escena > :global(.tableta) {
+    border: 8px solid var(--color-grafito);
+  }
+
+  /* A lo ancho: las dos hojas, lado a lado; la conversación, cliente a la izquierda y negocio a la derecha, en
+     el mismo orden de lectura; la ficha, con sus campos en dos columnas. */
+  @container (min-width: 36em) {
+    .escena {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-sm);
+    }
+
+    .escena > :global(.ejemplo) {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .de-chat > .turno {
+      max-width: 100%;
+      align-self: start;
+      justify-self: start;
+    }
+
+    .de-chat > .propio {
+      justify-self: end;
+    }
+
+    .de-ficha > :global(.ficha) {
+      grid-column: 1 / -1;
+    }
+
+    .de-ficha :global(dl) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-md);
+    }
+  }
+</style>

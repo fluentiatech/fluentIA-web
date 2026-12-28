@@ -1,0 +1,387 @@
+---
+// Lámina B del pie: la máquina entera entre los contactos y los enlaces.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-icon.png';
+import logoClm from '../assets/logo-clm.png';
+import logoMinisterio from '../assets/logo-ministerio-fondos.png';
+import logoUe from '../assets/logo-ue.png';
+import maquina from '../assets/maquina/carteles/montada-1393.webp';
+import { CORREO, enlaceWhatsApp, telefono } from '../data/contacto';
+import { LEGALES } from '../data/legales';
+import type { es } from '../data/textos/es';
+import { RUTAS } from '../lib/rutas';
+import { esPaginaActual, type Idioma } from '../lib/seo';
+
+interface Props {
+  textos: typeof es;
+  idioma: Idioma;
+  tono?: 'rosa' | 'palido' | 'sin-maquina';
+}
+
+const { textos, idioma, tono = 'palido' } = Astro.props;
+const { pie } = textos;
+const contacto = RUTAS.contacto[idioma];
+// Los legales solo existen en español: desde otro idioma se avisa también con el atributo.
+const idiomaLegales = idioma === 'es' ? undefined : 'es';
+const [usuario, dominio] = CORREO.split('@');
+const columnas = [
+  { titulo: pie.servicios, enlaces: pie.fichas.map(({ nombre, ruta }) => ({ texto: nombre, ruta })) },
+  { titulo: pie.sectores.etiqueta, enlaces: pie.sectores.lista.map(({ nombre, ruta }) => ({ texto: nombre, ruta })) },
+  { titulo: 'fluentIA', enlaces: [...pie.otros, { texto: textos.contacto, ruta: contacto }] },
+];
+const actual = (ruta: string) => (esPaginaActual(Astro.url.pathname, ruta) ? 'page' : undefined);
+---
+
+<footer class:list={['pie', tono]}>
+  <div class="arriba">
+    <div class="ancho">
+      <p class="lema">{pie.lema}</p>
+      <div class="vias">
+        <p>
+          <span class="rotulo">{textos.formulario.whatsapp}</span>
+          <a class="telefono" href={enlaceWhatsApp(textos.paginaContacto.mensaje)} translate="no">{telefono(idioma)}</a>
+        </p>
+        <p>
+          <span class="rotulo">{textos.formulario.correo}</span>
+          <a class="correo" href={`mailto:${CORREO}`} translate="no">{usuario}@<wbr />{dominio}</a>
+        </p>
+      </div>
+    </div>
+    {
+      tono !== 'sin-maquina' && (
+        <Image class="maquina" src={maquina} alt="" widths={[480, 960, 1393]} sizes="(max-width: 760px) 108vw, min(66vw, 960px)" />
+      )
+    }
+  </div>
+
+  <div class="abajo">
+    <div class="ancho">
+      <div class="marca">
+        <Image class="logo" src={logo} alt="fluentIA" width={440} format="webp" quality="max" />
+        <p class="lugar">{pie.lugar}</p>
+      </div>
+      <div class="columnas">
+        {
+          columnas.map(({ titulo, enlaces }) => (
+            <nav aria-label={titulo}>
+              <p class="titulo">{titulo}</p>
+              <ul>
+                {enlaces.map(({ texto, ruta }) => (
+                  <li>
+                    <a href={ruta} aria-current={actual(ruta)}>
+                      {texto}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+      <nav class="legales" aria-label={textos.legal.enPie}>
+        <ul>
+          {
+            LEGALES.map(({ slug }) => (
+              <li>
+                <a href={`/${slug}`} hreflang={idiomaLegales} aria-current={actual(`/${slug}`)}>
+                  {pie.legales[slug]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <section class="ayuda" aria-label={pie.financiacion}>
+    <div class="ancho">
+      <Image src={logoUe} alt={pie.logoUe} format="png" />
+      <Image class="ministerio" src={logoMinisterio} alt={pie.logoMinisterio} format="png" />
+      <Image class="junta" src={logoClm} alt={pie.logoJunta} format="png" />
+    </div>
+  </section>
+</footer>
+
+<style>
+  .pie {
+    /* El ancho de la máquina y su alto (1393 x 676) mandan en el aire de encima y de debajo. */
+    --maquina: min(66vw, 960px);
+    --alto: calc(var(--maquina) * 0.4853);
+
+    overflow: clip;
+  }
+
+  .ancho {
+    width: 100%;
+    max-width: calc(var(--ancho) + 2 * var(--margen));
+    margin-inline: auto;
+    padding-inline: var(--margen);
+  }
+
+  .arriba {
+    position: relative;
+    padding-block: calc(var(--space-lg) + var(--space-xs)) calc(var(--alto) * 0.62);
+    background: var(--color-rosa-palido);
+    color: var(--color-papel-tinta);
+  }
+
+  .rosa .arriba {
+    --color-foco: var(--color-hueso);
+
+    background: var(--color-rosa);
+    color: var(--color-hueso);
+  }
+
+  .sin-maquina .arriba {
+    padding-bottom: var(--space-lg);
+  }
+
+
+  .arriba .ancho {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    gap: var(--space-lg);
+  }
+
+  .lema,
+  .telefono {
+    font-family: var(--font-titulo-family);
+    font-weight: var(--font-titulo-weight);
+    line-height: var(--font-titulo-line-height);
+    letter-spacing: var(--font-titulo-letter-spacing);
+  }
+
+  .lema {
+    font-size: clamp(min(1.6875rem, (100vw - 40px) / 11), 3.7vw, 3.3125rem);
+    text-wrap: balance;
+  }
+
+  .vias {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+  }
+
+  .rotulo {
+    display: block;
+    font-weight: 700;
+  }
+
+  .telefono {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    font-size: clamp(min(1.75rem, (100vw - 40px) / 9), 3.2vw, 2.875rem);
+    text-decoration-thickness: 3px;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .correo {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    font-family: var(--font-subtitulo-family);
+    font-size: clamp(min(1rem, (100vw - 40px) / 13), 1.8vw, 1.5rem);
+    font-weight: var(--font-subtitulo-weight);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .vias a:hover {
+    text-decoration-thickness: 5px;
+  }
+
+  /* A caballo entre los dos fondos. */
+  .maquina {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: calc(var(--alto) * -0.42);
+    width: var(--maquina);
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .abajo {
+    --color-foco: var(--color-hueso);
+
+    padding-block: calc(var(--alto) * 0.42 + var(--space-md)) var(--space-md);
+    background: var(--color-tinta);
+    color: var(--color-hueso);
+  }
+
+  .sin-maquina .abajo {
+    padding-top: var(--space-lg);
+  }
+
+  .abajo .ancho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-md) var(--space-lg);
+  }
+
+  .marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--space-md) - var(--space-xs));
+  }
+
+  .logo {
+    width: 210px;
+  }
+
+  .lugar {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-rosa);
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.125rem;
+    font-weight: var(--font-subtitulo-weight);
+    line-height: var(--font-subtitulo-line-height);
+  }
+
+  .columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-md) var(--space-sm);
+  }
+
+  .titulo {
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-subtitulo-family);
+    font-size: 1.1875rem;
+    font-weight: var(--font-titulo-weight);
+    line-height: 1.2;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.3;
+    text-decoration-color: transparent;
+    text-underline-offset: 6px;
+  }
+
+  li a:hover,
+  li a[aria-current='page'] {
+    color: var(--color-rosa-vivo);
+    text-decoration-color: currentColor;
+  }
+
+  .legales {
+    grid-column: 2;
+  }
+
+  .legales ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    font-size: 0.9375rem;
+  }
+
+  /* Blanco puro, no hueso: es el fondo de los logos originales, que se ven tal cual. */
+  .ayuda {
+    padding-block: var(--space-sm);
+    background: white;
+  }
+
+  .ayuda .ancho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .ayuda img {
+    width: auto;
+    max-width: 100%;
+    height: 48px;
+  }
+
+  .ayuda .junta {
+    height: 64px;
+  }
+
+  @media (max-width: 900px), (max-width: 56em) {
+    .arriba .ancho,
+    .abajo .ancho {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .marca {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+
+    .legales {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .pie {
+      --maquina: 108vw;
+    }
+
+    .arriba {
+      padding-top: calc(var(--space-md) + var(--space-sm));
+    }
+
+    .maquina {
+      right: -6vw;
+    }
+
+    /* La tercera va a lo ancho, con sus enlaces repartidos. */
+    .columnas nav:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .columnas nav:last-child ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+      column-gap: var(--space-sm);
+    }
+
+    .marca {
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .logo {
+      width: 128px;
+    }
+
+    .lugar {
+      padding: var(--space-xs);
+      font-size: 0.875rem;
+    }
+
+    .ayuda .ancho {
+      justify-content: space-around;
+    }
+
+    .ayuda img {
+      height: 40px;
+    }
+
+    .ayuda .junta {
+      height: 56px;
+    }
+
+    /* El más ancho ocupa toda la tira: es el que peor se lee en pequeño. */
+    .ayuda .ministerio {
+      order: -1;
+      width: 100%;
+      height: auto;
+    }
+  }
+</style>
