@@ -1,7 +1,5 @@
 # Política de privacidad · `/privacidad`
 
-**Rótulo que se publica arriba:** Borrador pendiente de revisión legal
-
 ## Buscadores
 - **Título:** Política de privacidad | fluentIA
 - **Descripción:** Qué datos pide el formulario de fluentIA, para qué se usa cada uno, cuánto tiempo se guardan y cómo pedir que los borremos.
@@ -14,14 +12,12 @@
 ### Cabecera
 Usamos los datos que nos das para contestarte y atender lo que pides. Si no llegamos a trabajar juntos, borramos las peticiones del formulario a los 12 meses.
 
-Última actualización: [PENDIENTE: por completar]
+Última actualización: 28 de diciembre de 2026
 
 ### Quién es responsable de tus datos
 FLUENTIA DIGITAL, S.L., con NIF B88938808 y domicilio en C/ Padre Romano 41, 1º Dcha., 02005 Albacete (España).
 
 Para cualquier asunto sobre tus datos, escribe a diego.morales@fluentiatech.es.
-
-[PENDIENTE: por completar]
 
 Aplicamos el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
 
@@ -46,7 +42,7 @@ El formulario está en las páginas de diagnóstico y de contacto. Los cinco dat
 | Idioma de la página | Contestarte en ese idioma | La misma que la de tu petición |
 | Página de vuelta | Mostrarte la confirmación. Solo se envía si tu navegador no ejecuta JavaScript | La misma que la de tu petición |
 
-Con cada petición queda registrada también la fecha en que se recibe. [PENDIENTE: por completar]
+Con cada petición queda registrada también la fecha en que se recibe. El servicio que la entrega recibe además los datos de conexión de tu navegador, como la dirección IP.
 
 En el mensaje, cuéntanos solo lo necesario. No incluyas datos de salud, contraseñas, números de cuenta ni datos de tus clientes.
 
@@ -55,41 +51,37 @@ Vemos tu número, el nombre y la foto que tengas visibles en tu perfil y lo que 
 
 WhatsApp es un servicio de Meta y trata tus datos según su propia política de privacidad. Si no quieres usarlo, tienes el formulario y el correo.
 
-[PENDIENTE: por completar]
-
-[PENDIENTE: por completar]
-
 ### Si nos escribes por correo
 Recibimos tu dirección, el nombre que muestre tu cuenta, lo que escribas y los archivos que adjuntes. Lo usamos para contestarte, con esas mismas bases jurídicas.
 
-[PENDIENTE: por completar]
-
-[PENDIENTE: por completar]
-
 ### Cuánto tiempo guardamos tus datos
-**Si no llegamos a trabajar juntos:** guardamos la petición del formulario en nuestro correo 12 meses y después la borramos. FormSubmit, el servicio que nos la entrega, indica que guarda una copia 30 días. [PENDIENTE: por completar]
+**Si no llegamos a trabajar juntos:** guardamos la petición del formulario en nuestro correo 12 meses desde que la recibimos y después la borramos. FormSubmit, el servicio que nos la entrega, indica que guarda una copia 30 días.
+
+**Si nos escribes por WhatsApp o por correo:** guardamos la conversación el tiempo necesario para atenderte.
 
 **Si empezamos a trabajar juntos:** guardamos tus datos mientras dure la relación y, después, durante los plazos que marque la ley.
 
-Puedes pedirnos que los borremos antes. [PENDIENTE: por completar] Si la ley nos obliga a conservar alguno, te diremos cuál y por qué.
+Puedes pedirnos que los borremos antes. Si FormSubmit todavía guarda su copia, le pediremos que la borre. Si la ley nos obliga a conservar alguno, te diremos cuál y por qué.
 
 ### Quién más puede ver tus datos
-No cedemos tus datos a terceros para sus propios fines comerciales. [PENDIENTE: por completar] Sí los tratan las empresas que nos prestan un servicio necesario para recibir y guardar tu petición:
+No cedemos tus datos a terceros para sus propios fines comerciales. Sí los tratan las empresas que nos prestan un servicio necesario para recibir y guardar tu petición:
 
-- **Envío del formulario:** FormSubmit, un servicio de Devro LABS que recibe lo que envías y nos lo manda por correo. [PENDIENTE: por completar]
-- **Correo electrónico:** [PENDIENTE: por completar]
-- **Alojamiento de la web:** [PENDIENTE: por completar]
-- **Otros encargados:** [PENDIENTE: por completar]
+- **Envío del formulario:** FormSubmit, un servicio de Devro LABS que recibe lo que envías y nos lo manda por correo.
+- **Correo electrónico:** Microsoft, donde está nuestro buzón.
+- **Alojamiento de la web:** Vercel Inc., que recibe los datos de conexión de quien la visita, como la dirección IP. Las peticiones del formulario no se guardan ahí.
 
 También podemos tener que entregar datos a una autoridad cuando la ley nos obligue.
 
 ### Si tus datos salen de la Unión Europea
-[PENDIENTE: por completar]
+Alguno de estos servicios puede tratar datos fuera del Espacio Económico Europeo:
+
+- **Vercel y Microsoft** son empresas de Estados Unidos. Las dos declaran que cumplen el Marco de Privacidad de Datos entre la Unión Europea y Estados Unidos y que usan las cláusulas contractuales tipo de la Comisión Europea.
+- **FormSubmit** no indica en qué país guarda los datos. Si prefieres que los tuyos no pasen por ese servicio, escríbenos por correo a diego.morales@fluentiatech.es.
 
 ### Analítica y decisiones automáticas
 Esta web no tiene analítica: no medimos tu visita ni hacemos perfiles con ella. La página de cookies lo explica.
 
-[PENDIENTE: por completar]
+Tampoco decide nada de forma automática con tus datos: solo nos hace llegar tu petición.
 
 Enlace: Leer la página de cookies → `/cookies`
 

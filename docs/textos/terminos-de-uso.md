@@ -1,7 +1,5 @@
 # Términos de uso · `/terminos-de-uso`
 
-**Rótulo que se publica arriba:** Borrador pendiente de revisión legal
-
 ## Buscadores
 - **Título:** Términos de uso | fluentIA
 - **Descripción:** Qué puedes hacer con los contenidos de la web de fluentIA, qué valor tiene la información y dónde se acuerdan los servicios.
@@ -14,17 +12,17 @@
 ### Cabecera
 Estas son las condiciones para usar la web de fluentIA, que publica FLUENTIA DIGITAL, S.L. Sus datos completos están en el aviso legal.
 
-Última actualización: [PENDIENTE: por completar]
+Última actualización: 28 de diciembre de 2026
 
 Enlace: Leer el aviso legal → `/aviso-legal`
 
 ### Qué cubren
-Se aplican a la visita y al uso de esta web. Los servicios que contrates y Expedienta tienen sus propias condiciones, que se acuerdan aparte. [PENDIENTE: por completar]
+Se aplican a la visita y al uso de esta web. Las condiciones de lo que contrates, también de Expedienta, se acuerdan aparte y por escrito.
 
 Puedes leer la web sin registrarte y sin darnos datos personales.
 
 ### Cómo puedes usarla
-Puedes leerla, enlazarla y guardar o imprimir páginas para tu uso. [PENDIENTE: por completar]
+Puedes leerla, enlazarla y guardar o imprimir páginas para tu uso.
 
 Te pedimos que no la uses para algo ilícito, que no intentes entrar en sus sistemas o saturarlos y que no envíes por el formulario publicidad, programas dañinos ni datos de otra persona sin su permiso.
 
@@ -42,12 +40,12 @@ Algunas ilustraciones están hechas con inteligencia artificial.
 Es una charla de 30 minutos, en persona o a distancia. Después recibes una hoja por escrito con lo que haríamos primero. Pedirlo no te obliga a contratar.
 
 ### Qué puedes hacer con los contenidos
-Puedes citar un fragmento si dices de dónde sale y enlazas la página. Para copiar un texto completo, una imagen o parte del diseño necesitas nuestra autorización por escrito, salvo en los casos que permite la ley. Pídela en diego.morales@fluentiatech.es. [PENDIENTE: por completar]
+Puedes citar un fragmento si dices de dónde sale y enlazas la página. Para copiar un texto completo, una imagen o parte del diseño necesitas nuestra autorización por escrito, salvo en los casos que permite la ley. Pídela en diego.morales@fluentiatech.es.
 
 Esto se refiere a los contenidos de la web. El código de un programa a medida es del cliente que lo encarga y se le entrega.
 
 ### Errores y cortes
-Revisamos lo que publicamos, pero puede haber errores o quedar algo desactualizado. Si encuentras uno, escríbenos y lo corregiremos. [PENDIENTE: por completar] La web también puede dejar de funcionar durante un tiempo por mantenimiento o por una avería.
+Revisamos lo que publicamos, pero puede haber errores o quedar algo desactualizado. Si encuentras uno, escríbenos y lo corregiremos. La web también puede dejar de funcionar durante un tiempo por mantenimiento o por una avería.
 
 Nada de esto limita la responsabilidad que la ley no permite excluir.
 

@@ -34,7 +34,8 @@ export interface TextoLegal {
   titulo: string;
   descripcion: string;
   titular: string;
-  rotulo: string;
+  /** Un aviso arriba, si el texto lo lleva: «Borrador», por ejemplo. */
+  rotulo?: string;
   cabecera: Bloque[];
   apartados: Apartado[];
 }
@@ -283,7 +284,7 @@ export function leerTexto(markdown: string, fichero = 'texto legal'): TextoLegal
     titulo: dato(/^- \*\*Título:\*\*(.+)$/m, 'Título'),
     descripcion: dato(/^- \*\*Descripción:\*\*(.+)$/m, 'Descripción'),
     titular: dato(/^\*\*Elegido:\*\*(.+)$/m, 'Titular'),
-    rotulo: dato(/^\*\*Rótulo que se publica arriba:\*\*(.+)$/m, 'Rótulo'),
+    rotulo: /^\*\*Rótulo que se publica arriba:\*\*(.+)$/m.exec(fuente)?.[1]?.trim(),
     cabecera,
     apartados,
   };
